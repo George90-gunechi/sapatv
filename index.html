@@ -448,6 +448,25 @@ background:radial-gradient(ellipse 150px 52px at 8% 72%,rgba(255,196,150,.5),rgb
 @keyframes sc-ant1{from{rotate:-19deg}to{rotate:-8deg}}
 @keyframes sc-ant2{from{rotate:9deg}to{rotate:19deg}}
 @keyframes sc-glow{from{filter:brightness(.85)}to{filter:brightness(1.3)}}
+/* ===== SAPA TV x Christmas night skyline (canvas hero) ===== */
+.sky{padding:60px 0 0;min-height:clamp(600px,96vh,860px);background:linear-gradient(#040713,#0b1533 55%,#172554)}
+#skyCv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.sky .skyin{pointer-events:none}
+.sky .lts{z-index:3}
+.skyhint{margin:12px auto 0;font-size:13px;font-weight:600;color:#c9d6c4;opacity:.85}
+.skydock{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.skydock button{display:inline-flex;align-items:center;gap:6px;background:rgba(12,26,14,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font:700 12.5px var(--fb,system-ui),sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.skydock button b{font-weight:700}
+.skydock button:hover{transform:translateY(-2px);border-color:var(--green)}
+.skydock button.active{border-color:var(--lime);background:rgba(108,197,29,.2);color:#e8ffc9}
+.skyclaim{position:absolute;left:50%;bottom:14px;z-index:4;translate:-50% 0;background:var(--green);color:#06140a;text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:99px;box-shadow:0 0 0 2px #fff3,0 6px 22px rgba(108,197,29,.45);animation:skpulse 2.4s ease-in-out infinite;white-space:nowrap}
+.skyclaim[hidden]{display:none}
+.skyclaim:hover{background:var(--lime)}
+@keyframes skpulse{50%{box-shadow:0 0 0 6px rgba(155,226,47,.18),0 6px 26px rgba(108,197,29,.6)}}
+.skytoast{position:absolute;left:50%;bottom:64px;z-index:5;transform:translate(-50%,8px);background:rgba(12,26,14,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);color:#f4ffe0;font-weight:700;font-size:13px;padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap}
+.skytoast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.skydock button b{display:none}.skydock button{padding:8px 11px;font-size:15px}.skyclaim{bottom:62px;font-size:12.5px;padding:8px 13px}.skytoast{bottom:112px;max-width:92vw;white-space:normal;text-align:center}}
+@media(prefers-reduced-motion:reduce){.skyclaim{animation:none}}
 /* ===== Typography: rounded, friendly display + highly readable body (brand logo left as is) ===== */
 :root{--fd:"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif;--fb:"Nunito","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 body,button,input,textarea,select,.snowbtn{font-family:var(--fb)}
@@ -473,42 +492,25 @@ h1,h2,h3{line-height:1.1}
 </div></nav>
 <div class="sky xm" id="sky">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58d55"/><stop offset=".62" stop-color="#c58d55"/><stop offset=".62" stop-color="#a8733f"/><stop offset="1" stop-color="#a8733f"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cf48"/><stop offset=".6" stop-color="#f6cf48"/><stop offset=".6" stop-color="#dba521"/><stop offset="1" stop-color="#dba521"/></linearGradient><linearGradient id="cf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8333c"/><stop offset=".6" stop-color="#e8333c"/><stop offset=".6" stop-color="#c4202a"/><stop offset="1" stop-color="#c4202a"/></linearGradient><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset=".7" stop-color="#dbe7f7"/><stop offset="1" stop-color="#dbe7f7"/></linearGradient><radialGradient id="rg"><stop offset="0" stop-color="#ff4040" stop-opacity=".85"/><stop offset="1" stop-color="#ff4040" stop-opacity="0"/></radialGradient><radialGradient id="lg"><stop offset="0" stop-color="#9eeeff" stop-opacity=".75"/><stop offset="1" stop-color="#9eeeff" stop-opacity="0"/></radialGradient><radialGradient id="pg"><stop offset="0" stop-color="#9ff3ff" stop-opacity=".9"/><stop offset="1" stop-color="#c69bff" stop-opacity="0"/></radialGradient><linearGradient id="lc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9eeeff" stop-opacity=".28"/><stop offset="1" stop-color="#9eeeff" stop-opacity="0"/></linearGradient><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98048"/><stop offset=".5" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5a3719"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee4550"/><stop offset="1" stop-color="#a8121b"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#9eeeff" stop-opacity=".4"/><stop offset="1" stop-color="#9eeeff" stop-opacity="0"/></radialGradient><radialGradient id="fg" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#fb9"/><stop offset=".97" stop-color="#fb9"/><stop offset=".97" stop-color="#fca"/><stop offset="1" stop-color="#fca"/></radialGradient><radialGradient id="ag0" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#63c46e"/><stop offset=".97" stop-color="#63c46e"/><stop offset=".97" stop-color="#8be28f"/><stop offset="1" stop-color="#8be28f"/></radialGradient><radialGradient id="ag1" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#55b9d6"/><stop offset=".97" stop-color="#55b9d6"/><stop offset=".97" stop-color="#7fd8ee"/><stop offset="1" stop-color="#7fd8ee"/></radialGradient><radialGradient id="ag2" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#f27fb6"/><stop offset=".97" stop-color="#f27fb6"/><stop offset=".97" stop-color="#ffa6cf"/><stop offset="1" stop-color="#ffa6cf"/></radialGradient><radialGradient id="ag3" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#a47be0"/><stop offset=".97" stop-color="#a47be0"/><stop offset=".97" stop-color="#c7a0f5"/><stop offset="1" stop-color="#c7a0f5"/></radialGradient><linearGradient id="ds0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a63ff"/><stop offset=".6" stop-color="#7a63ff"/><stop offset=".6" stop-color="#5b47d6"/><stop offset="1" stop-color="#5b47d6"/></linearGradient><linearGradient id="ds1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fcfc0"/><stop offset=".6" stop-color="#2fcfc0"/><stop offset=".6" stop-color="#20a79c"/><stop offset="1" stop-color="#20a79c"/></linearGradient><linearGradient id="ds2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e65ac0"/><stop offset=".6" stop-color="#e65ac0"/><stop offset=".6" stop-color="#bf3d9d"/><stop offset="1" stop-color="#bf3d9d"/></linearGradient><linearGradient id="ds3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8cff"/><stop offset=".6" stop-color="#4a8cff"/><stop offset=".6" stop-color="#2f6bd6"/><stop offset="1" stop-color="#2f6bd6"/></linearGradient><linearGradient id="uf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3dcf2"/><stop offset=".6" stop-color="#d3dcf2"/><stop offset=".6" stop-color="#9aa9cf"/><stop offset="1" stop-color="#9aa9cf"/></linearGradient><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35d9a9"/><stop offset=".6" stop-color="#35d9a9"/><stop offset=".6" stop-color="#1fae86"/><stop offset="1" stop-color="#1fae86"/></linearGradient><linearGradient id="ub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fe8ff" stop-opacity="0"/></linearGradient><radialGradient id="esh" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient><linearGradient id="ev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><pattern id="est" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="7" height="3.5" fill="#cc0000"/><rect y="3.5" width="7" height="3.5" fill="#eeeeee"/></pattern></defs></svg>
-<div class="lay" aria-hidden="true"><div class="aur a1"></div><div class="aur a2"></div></div><div class="skst" id="stars" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div><i class="shoot" aria-hidden="true"></i>
+<canvas id="skyCv" aria-hidden="true"></canvas>
 <div class="lts" id="lights" aria-hidden="true"></div>
-<div class="fly far" aria-hidden="true"><div class="arc"><svg viewBox="0 0 640 220" id="sleigh2"></svg></div></div>
-<div class="fly" aria-hidden="true"><div class="arc"><svg viewBox="0 0 640 220" id="sleigh"></svg></div></div>
 <div class="wrap skyin">
 <div class="gtxt">
 <p class="gr1">Merry Christmas<small>&amp; a Happy New Year</small></p>
 <p class="gr2">Krismasi Njema na Heri ya Mwaka Mpya from everyone at SAPA TV Kenya. Season’s greetings to you and your family.</p>
 <span class="cd" id="xcd"></span>
+<p class="skyhint">Tap the sky to steer Santa and drop a gift 🎁</p>
 </div>
 </div>
-<div class="cld c1" aria-hidden="true"></div><div class="cld c2" aria-hidden="true"></div>
-<div class="ground" aria-hidden="true"></div>
-<svg class="atree xm" viewBox="0 0 90 130" aria-hidden="true"><rect x="38" y="110" width="14" height="17" rx="2" fill="#8a5a3b" stroke="#111" stroke-width="2.4"/><path d="M45 58L7 113H83z" fill="url(#tg)" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 32L15 80H75z" fill="url(#tg)" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 12L23 52H67z" fill="url(#tg)" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><circle class="ul" cx="35" cy="46" r="4.2" fill="#ff5a5a" stroke="#111" stroke-width="1.8" style="animation-delay:-0.0s"/><circle cx="33" cy="44" r="1" fill="#fff"/><circle class="ul" cx="55" cy="42" r="4.2" fill="#ffd93b" stroke="#111" stroke-width="1.8" style="animation-delay:-0.2s"/><circle cx="53" cy="40" r="1" fill="#fff"/><circle class="ul" cx="29" cy="70" r="4.2" fill="#7cf0ff" stroke="#111" stroke-width="1.8" style="animation-delay:-0.5s"/><circle cx="27" cy="68" r="1" fill="#fff"/><circle class="ul" cx="47" cy="64" r="4.2" fill="#ff7ad9" stroke="#111" stroke-width="1.8" style="animation-delay:-0.8s"/><circle cx="45" cy="62" r="1" fill="#fff"/><circle class="ul" cx="63" cy="72" r="4.2" fill="#ff5a5a" stroke="#111" stroke-width="1.8" style="animation-delay:-1.0s"/><circle cx="61" cy="70" r="1" fill="#fff"/><circle class="ul" cx="21" cy="100" r="4.2" fill="#ffd93b" stroke="#111" stroke-width="1.8" style="animation-delay:-1.2s"/><circle cx="19" cy="98" r="1" fill="#fff"/><circle class="ul" cx="40" cy="94" r="4.2" fill="#7cf0ff" stroke="#111" stroke-width="1.8" style="animation-delay:-1.5s"/><circle cx="38" cy="92" r="1" fill="#fff"/><circle class="ul" cx="58" cy="102" r="4.2" fill="#ff7ad9" stroke="#111" stroke-width="1.8" style="animation-delay:-1.8s"/><circle cx="56" cy="100" r="1" fill="#fff"/><circle class="ul" cx="72" cy="98" r="4.2" fill="#9bff8a" stroke="#111" stroke-width="1.8" style="animation-delay:-2.0s"/><circle cx="70" cy="96" r="1" fill="#fff"/><g class="tstar"><circle class="ubg" cx="45" cy="10" r="13" fill="#ffd93b" opacity=".3"/><polygon points="45.0,0.0 47.6,6.4 54.5,6.9 49.2,11.4 50.9,18.1 45.0,14.4 39.1,18.1 40.8,11.4 35.5,6.9 42.4,6.4" fill="#ffd93b" stroke="#111" stroke-width="2" stroke-linejoin="round"/></g></svg>
-<svg class="aufo xm" viewBox="0 0 150 110" aria-hidden="true"><path class="beam" d="M46 66L104 66L130 108L20 108z" fill="url(#ub)"/><g class="aufob"><path d="M44 46Q46 6 75 6Q104 6 106 46z" fill="#bff3ff" fill-opacity=".35" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><g transform="rotate(-8 75 30)"><ellipse cx="75" cy="30" rx="12" ry="11" fill="url(#ag0)" stroke="#111" stroke-width="2"/></g><circle cx="70.5" cy="30" r="3" fill="#fff" stroke="#111" stroke-width="1.3"/><circle cx="80.5" cy="30" r="3" fill="#fff" stroke="#111" stroke-width="1.3"/><circle cx="69.6" cy="31" r="1.3" fill="#111"/><circle cx="79.6" cy="31" r="1.3" fill="#111"/><path d="M70 37q5 3 10 0" stroke="#111" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M64 24Q64 10 77 8Q86 8 88 15Q83 12 80 15Q78 21 82 24z" fill="#e8333c" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><rect x="62" y="22" width="22" height="5" rx="2.5" fill="#fff" stroke="#111" stroke-width="1.6"/><circle cx="89" cy="15" r="3.4" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M6 56Q6 44 75 42Q144 44 144 56Q144 76 75 78Q6 76 6 56z" fill="url(#uf)" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 52Q75 42 138 52" stroke="#e8333c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M15 51.4Q75 43 135 51.4" stroke="#fff" stroke-width="4" stroke-dasharray="6 9" fill="none"/><circle class="ul" cx="22" cy="57" r="3.4" fill="#ff5a5a" stroke="#111" stroke-width="1.6" style="animation-delay:-0.0s"/><circle class="ul" cx="39" cy="57" r="3.4" fill="#ffd93b" stroke="#111" stroke-width="1.6" style="animation-delay:-0.2s"/><circle class="ul" cx="56" cy="57" r="3.4" fill="#7cf0ff" stroke="#111" stroke-width="1.6" style="animation-delay:-0.4s"/><circle class="ul" cx="73" cy="57" r="3.4" fill="#ff7ad9" stroke="#111" stroke-width="1.6" style="animation-delay:-0.6s"/><circle class="ul" cx="90" cy="57" r="3.4" fill="#9bff8a" stroke="#111" stroke-width="1.6" style="animation-delay:-0.8s"/><circle class="ul" cx="107" cy="57" r="3.4" fill="#ffd93b" stroke="#111" stroke-width="1.6" style="animation-delay:-1.0s"/><circle class="ul" cx="124" cy="57" r="3.4" fill="#7cf0ff" stroke="#111" stroke-width="1.6" style="animation-delay:-1.2s"/></g></svg>
-<div class="eg l" id="egl" aria-hidden="true"></div><div class="eg r" id="egr" aria-hidden="true"></div>
-<div class="cartoon hb show-cap santa alien xm" role="img" aria-label="Cartoon alien in a Santa hat">
-  <div class="cap cap-lid"></div>
-  <div class="ear ear-back"></div>
-  <div class="neck"></div>
-  <div class="forehead"></div>
-  <div class="face"></div>
-  <div class="eyes"></div>
-  <div class="nose"></div>
-  <div class="mouth ha"></div>
-  <div class="eyebrow"></div>
-  <div class="eyebrow"></div>
-  <div class="ant a1"></div>
-  <div class="ant a2"></div>
-  <div class="cap-top"><div class="pom"></div></div>
-  <div class="ear ha hb"></div>
-  <div class="cap"></div>
+<a class="skyclaim" id="skyClaim" href="https://wa.me/254789535040?text=Hello%21%20I%20want%20to%20try%20SAPA%20TV%20free%20for%201%20week." target="_blank" rel="noopener" hidden>🎁 <b id="giftN">0</b> delivered · Claim 1 week free →</a>
+<div class="skydock" role="group" aria-label="Scene controls">
+<button type="button" id="btnGiftDrop"><span aria-hidden="true">🎁</span><b>Drop gift</b></button>
+<button type="button" id="btnSnow" class="active"><span aria-hidden="true">❄️</span><b id="snowLabel">Snow: Light</b></button>
+<button type="button" id="btnWind"><span aria-hidden="true">🌬️</span><b id="windLabel">Wind: Calm</b></button>
+<button type="button" id="btnAudio"><span id="audioIcon" aria-hidden="true">🔇</span><b id="audioLabel">Sound off</b></button>
 </div>
-
+<div class="skytoast" id="skyToast" role="status" aria-live="polite"></div>
 </div>
-
 
 <header class="hero" id="home"><div class="wrap">
 <div>
@@ -774,58 +776,8 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
        :'<g class="ey"><circle cx="25.6" cy="43.4" r="2.6" fill="#222"/><circle cx="34.4" cy="43.4" r="2.6" fill="#222"/><circle cx="24.7" cy="42.5" r=".85" fill="#fff"/><circle cx="33.5" cy="42.5" r=".85" fill="#fff"/></g><path d="M22.4 39.2q3-1.9 6-.4M31.6 38.8q3-1.5 6 .4" stroke="#800000" stroke-width="1.9" fill="none" stroke-linecap="round"/>')+
     '<path d="M28.2 48.4q1.8-2 3.6 0" stroke="#222" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M25.4 51h9.2q-.5 4.4-4.6 4.4t-4.6-4.4z" fill="#c00"/><path d="M25.5 51h9q-.1 1.5-.5 2.1h-8q-.4-.6-.5-2.1z" fill="#fff"/>'+
     '<g class="hat2">'+ant(28,11,23,1,21,-8,bc,SD)+ant(37,8,41,-2,46,-10,bc2,SD)+'<path d="'+CROWN+'" fill="'+a+'"/><path d="'+CROWN+'" fill="'+SH+'"/><path d="M32 5Q44 2 52 13L47 16Q40 12 37 16Q36 10 32 5z" fill="#000" opacity=".14"/><rect x="13" y="31" width="34" height="7" rx="3.5" fill="#eee"/><rect x="13" y="31" width="34" height="7" rx="3.5" fill="'+SH+'"/><g class="tip"><circle cx="51" cy="15" r="3.9" fill="'+G+'"/><circle cx="51" cy="15" r="3.9" fill="'+SH+'"/><circle cx="51.8" cy="15.2" r="1" fill="#ff8c00"/><rect x="51.3" y="15.8" width=".9" height="2.6" fill="#ff8c00"/></g></g></g></svg>'}
-  /* ---- reindeer: two-segment legs, head nod, antler lag, ear flick, tail, harness bells, breath ---- */
-  var K=.9;
-  function dleg(x,y,p,d){var dl='animation-delay:'+(-p*K).toFixed(2)+'s';return '<g transform="translate('+x+','+y+')"><g class="ku" style="'+dl+'"><path d="M-4 0Q-5 9-3 17H3Q5 9 4 0z" fill="'+(d?'#2b2468':'#5a4fd0')+'"/><g class="kl" style="'+dl+'"><path d="M-2.5 15L-2 33H2L2.5 15z" fill="'+(d?'#241d57':'#4338a8')+'"/><path d="M-3 32h6l1.4 5h-8.8z" fill="#1f130a"/></g></g></g>'}
-  function deer(x,y,s,d,i,ru){var f=d?'#2b2468':'url(#ds'+(i%4)+')';
-    return '<g transform="translate('+x+','+y+') scale('+s+')" data-ow="'+(2.6/s).toFixed(2)+'"'+(d?' opacity=".92"':'')+'><g class="kd" style="animation-delay:-'+(i*.11).toFixed(2)+'s">'+dleg(14,10,.12,1)+dleg(-18,10,.62,1)+
-    '<g class="kt"><path d="M-35 -6Q-45 -9-46 -18Q-38 -14-32 -12z" fill="#d9f8ff"/></g>'+
-    '<path d="M-36 -4Q-34 -20-10 -22Q16 -25 31 -14Q38 -6 34 8Q20 21-6 21Q-32 21-36 4z" fill="'+f+'"/><ellipse cx="0" cy="13" rx="22" ry="6" fill="#c9bfff" opacity=".3"/><circle cx="-24" cy="-6" r="1.2" fill="#fff"/><circle cx="-8" cy="-12" r="1.2" fill="#fff"/><circle cx="10" cy="-4" r="1.2" fill="#fff"/><circle cx="22" cy="4" r="1.2" fill="#fff"/><circle cx="-14" cy="8" r="1.2" fill="#fff"/><circle cx="2" cy="10" r="1.2" fill="#fff"/><path d="M-30 -15Q-6 -27 22 -19" stroke="#bfe3ff" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M26 -9Q20 4 28 17" stroke="#ff5ccf" stroke-width="2.4" fill="none"/>'+
-    dleg(24,10,0)+dleg(-26,10,.5)+
-    '<g class="kh"><path d="M22 -17Q34 -34 44 -40L51 -29Q41 -22 37 -6z" fill="'+f+'"/><path d="M24 -18Q35 -34 45 -41" stroke="#bfe3ff" stroke-opacity=".45" stroke-width="1.4" fill="none"/><path d="M30 -24Q38 -18 37 -6" stroke="#ff5ccf" stroke-width="3.2" fill="none"/><g class="kbl"><circle cx="37" cy="-4" r="3" fill="#8ff0ff"/></g>'+
-    '<path d="M42 -46Q56 -51 66 -43Q73 -39 71 -33Q61 -27 48 -32Q40 -37 42 -46z" fill="'+f+'"/><ellipse cx="67" cy="-37" rx="5.4" ry="4" fill="#a99bf5"/>'+
-    '<g class="kea"><path d="M45 -45Q37 -55 41 -61Q51 -55 52 -46z" fill="#5146c4"/><path d="M45 -47Q41 -54 43 -57Q49 -53 50 -47z" fill="#ff9ad5" opacity=".8"/></g>'+
-    '<g class="kbk3"><circle cx="55.6" cy="-41.6" r="3.9" fill="#fff"/><circle cx="56.8" cy="-41" r="1.9" fill="#120a05"/></g><path d="M50 -49.6Q56 -53 62 -48.4" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="52" cy="-37" r="2.8" fill="#ff7aa8" opacity=".5"/>'+
-    (ru?'<circle cx="71" cy="-37" r="10" fill="url(#rg)" class="kno"/><circle cx="71" cy="-37" r="2.8" fill="#ff3030" class="kno"/>':'<circle cx="71" cy="-37" r="2.6" fill="#2b2468"/>')+
-    '<circle class="kbr" cx="74" cy="-36" r="2" fill="#fff" style="animation-delay:-0s"/><circle class="kbr" cx="74" cy="-36" r="2" fill="#fff" style="animation-delay:-.6s"/><circle class="kbr" cx="74" cy="-36" r="2" fill="#fff" style="animation-delay:-1.2s"/>'+
-    '<g class="ka"><path d="M51 -48Q46 -66 57 -82M48 -58Q40 -62 35 -73M51 -67Q61 -67 65 -76M55 -78Q52 -86 58 -93" stroke="#111" stroke-width="6.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 -48Q58 -64 72 -74M60 -60Q70 -60 74 -68" stroke="#111" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 -48Q46 -66 57 -82M48 -58Q40 -62 35 -73M51 -67Q61 -67 65 -76M55 -78Q52 -86 58 -93" stroke="#bff6ff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M56 -48Q58 -64 72 -74M60 -60Q70 -60 74 -68" stroke="#9be8ff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="57" cy="-82" r="1.9" fill="#fff"/><circle class="ubg" cx="57" cy="-82" r="5.4" fill="#7cf0ff" opacity=".35"/><circle cx="35" cy="-73" r="1.9" fill="#fff"/><circle class="ubg" cx="35" cy="-73" r="5.4" fill="#7cf0ff" opacity=".35"/><circle cx="65" cy="-76" r="1.9" fill="#fff"/><circle class="ubg" cx="65" cy="-76" r="5.4" fill="#7cf0ff" opacity=".35"/><circle cx="58" cy="-93" r="1.9" fill="#fff"/><circle class="ubg" cx="58" cy="-93" r="5.4" fill="#7cf0ff" opacity=".35"/><circle cx="72" cy="-74" r="1.9" fill="#fff"/><circle class="ubg" cx="72" cy="-74" r="5.4" fill="#7cf0ff" opacity=".35"/><circle cx="74" cy="-68" r="1.9" fill="#fff"/><circle class="ubg" cx="74" cy="-68" r="5.4" fill="#7cf0ff" opacity=".35"/></g></g></g></g>'}
-  /* ---- Santa's golden sleigh with lantern, sack, waving Santa ---- */
-  function ufoL(){var c=['#ff5a5a','#ffd93b','#7cf0ff','#ff7ad9','#9bff8a'],t='';for(var q=0;q<7;q++)t+='<circle class="ul" cx="'+(14+q*33.7).toFixed(0)+'" cy="76" r="4.2" fill="'+c[q%5]+'" style="animation-delay:-'+(q*.19).toFixed(2)+'s"/>';return t}
-  function seye(cx,cy){return '<circle cx="'+cx+'" cy="'+cy+'" r="2.5" fill="#fff"/><circle cx="'+(cx-.9)+'" cy="'+(cy+.7)+'" r="1.1" fill="#111"/><path d="M'+(cx-2.5)+' '+(cy-.5)+'A2.6 2.6 0 0 1 '+(cx+2.5)+' '+(cy-.5)+'z" fill="#8be28f"/><circle cx="'+cx+'" cy="'+cy+'" r="2.5" fill="none" stroke="#111" stroke-width="1.1"/><path d="M'+(cx-2.7)+' '+(cy-.5)+'H'+(cx+2.7)+'" stroke="#111" stroke-width="1" stroke-linecap="round"/>'}
-  function sleigh(){return '<g transform="translate(14,66)"><g class="ksl">'+
-    '<path class="beam" d="M30 100L194 100L236 160L-12 160z" fill="url(#ub)"/>'+
-    '<g class="ksk"><path d="M-2 56Q-14 12 24 8Q60 10 50 56z" fill="url(#ds0)"/><path d="M14 12Q26 4 38 12" stroke="#ffd75e" stroke-width="2" fill="none"/><g class="kgf"><rect x="14" y="-8" width="15" height="14" rx="2" fill="#2a9d5c"/><path d="M21.5 -8v14M14 -1h15" stroke="#ffd75e" stroke-width="2"/></g><g class="kgf" style="animation-delay:-.4s"><rect x="32" y="-3" width="13" height="12" rx="2" fill="#3a8fe0"/><path d="M38.5 -3v12M32 3h13" stroke="#fff" stroke-width="2"/></g></g>'+
-    '<g class="ksa"><path d="M88 60Q84 26 112 22Q142 24 140 60z" fill="url(#cf)"/><path d="M112 24v36" stroke="#fff" stroke-width="3" opacity=".85"/><path d="M125 28Q138 36 138 58" stroke="#000" stroke-opacity=".2" stroke-width="6" fill="none"/>'+
-    '<g class="kwv"><path d="M96 36Q84 30 82 14" stroke="#111" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M96 36Q84 30 82 14" stroke="#c8202a" stroke-width="7.5" fill="none" stroke-linecap="round"/><circle cx="82" cy="10" r="4.4" fill="#fff"/></g>'+
-    '<g class="kar"><path d="M130 36Q142 40 152 38" stroke="#111" stroke-width="12.5" stroke-linecap="round" fill="none"/><path d="M130 36Q142 40 152 38" stroke="#b3121a" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="156" cy="37" r="4.5" fill="#fff"/></g>'+
-    '<ellipse cx="113" cy="6" rx="10" ry="11" fill="url(#ag0)" transform="rotate(-12 113 6)"/>'+
-    '<g class="kbk" data-ow="1.1">'+seye(109.6,5.4)+seye(117.4,5.4)+'</g><path d="M106 2.4q2.6-1.6 5.2-.2M115.6 2.2q2.6-1.4 5 .4" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/>'+
-    '<g class="kbd"><path d="M101 5Q100 30 113 38Q127 30 125 5Q119 17 113 17Q107 17 101 5z" fill="url(#bd)"/><path d="M104 22q3 4 5 0M112 27q3 4 5 0" stroke="#bccde4" fill="none" stroke-width="1"/></g><path d="M104 11Q108 8 113 11Q118 8 122 11Q118 16 113 13Q108 16 104 11z" fill="#fff"/>'+
-    '<ellipse cx="111.2" cy="9.6" rx="3.7" ry="3" fill="url(#ag0)" transform="rotate(-15 111.2 9.6)"/>'+
-    '<g class="kht">'+
-      '<path d="M108 -10Q102 -22 99 -34" stroke="#111" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M108 -10Q102 -22 99 -34" stroke="#63c46e" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle class="ubg" cx="99" cy="-34" r="8" fill="#7cf0ff" opacity=".35"/><circle cx="99" cy="-34" r="3.6" fill="#7cf0ff"/>'+
-      '<path d="M120 -12Q126 -24 130 -35" stroke="#111" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M120 -12Q126 -24 130 -35" stroke="#63c46e" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle class="ubg" cx="130" cy="-35" r="8" fill="#ff7ad9" opacity=".35" style="animation-delay:-.9s"/><circle cx="130" cy="-35" r="3.6" fill="#ff7ad9"/>'+
-      '<path d="M101 0Q101 -16 116 -19Q130 -20 138 -8Q140 -4 138 0Q132 -6 126 -4Q122 -3 123 0z" fill="url(#cf)"/><rect x="100" y="-3" width="26" height="7" rx="3.5" fill="#fff"/><g class="ktp"><circle cx="139" cy="-1" r="4.6" fill="#fff"/></g></g></g>'+
-    '<path d="M58 62Q62 -52 113 -52Q164 -52 168 62z" fill="#bff3ff" fill-opacity=".2"/><path d="M72 34Q76 -16 100 -38" stroke="#fff" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"/>'+
-    '<path d="M-6 70Q-6 53 112 51Q230 53 230 70Q230 97 112 101Q-6 97 -6 70z" fill="url(#uf)"/>'+
-    '<path d="M2 63Q112 48 222 63" stroke="#e8333c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 62Q112 49 218 62" stroke="#fff" stroke-width="5" stroke-dasharray="7 11" fill="none"/>'+
-    ufoL()+'<ellipse cx="112" cy="102" rx="46" ry="7" fill="#7a8bb8"/>'+
-    '<path d="M216 59L310 28V96z" fill="url(#lc)"/><g class="kln"><path d="M214 40v12" stroke="#8a5a08" stroke-width="1.5"/><rect x="209" y="52" width="10" height="14" rx="2" fill="#3a2a10"/><rect x="210.5" y="54" width="7" height="10" rx="1.5" fill="#ffe08a"/><circle cx="214" cy="59" r="26" fill="url(#lg)" class="kfl"/></g></g></g>'}
-  function glit(){var o='<g transform="translate(18,150)">';for(var q=0;q<42;q++)o+='<g class="gt" style="--dx:'+(-(80+Math.random()*190)).toFixed(0)+'px;--dy:'+(Math.random()*60-30).toFixed(0)+'px;animation-delay:-'+(Math.random()*3).toFixed(2)+'s;animation-duration:'+(1.8+Math.random()*1.4).toFixed(1)+'s"><circle r="'+(3+Math.random()*3).toFixed(1)+'" fill="url(#pg)"/><circle r="'+(.7+Math.random()*1.1).toFixed(1)+'" fill="#fff6c8"/></g>';return o+'</g>'}
-  var s='<ellipse cx="200" cy="120" rx="300" ry="80" fill="url(#gl)"/>'+glit()+
-    '<g stroke="#7cf0ff" stroke-width="1.5" fill="none" opacity=".85"><path d="M172 103Q270 96 392 116"/><path d="M240 100Q290 98 350 98"/><path d="M392 116H488"/><path d="M488 116H578"/><path d="M350 98H432"/><path d="M432 98H514"/></g>';
-  [[355,100],[437,100],[519,100]].forEach(function(p,n){s+=deer(p[0],p[1],.6,1,n+3)});
-  [[396,128],[478,128],[560,128]].forEach(function(p,n){s+=deer(p[0],p[1],.72,0,n,n==2)});
-  s+=sleigh();
-  $('sleigh').innerHTML=s;$('sleigh2').innerHTML=s;
-  function outline(root,w){root.querySelectorAll('path,circle,ellipse,rect').forEach(function(e){var f=e.getAttribute('fill');
-    if(!f||f=='none'||e.hasAttribute('opacity')||/#(pg|gl|lc|lg|rg|ub)\)/.test(f)||e.closest('.gt'))return;
-    var r=e.tagName=='circle'?+e.getAttribute('r'):e.tagName=='ellipse'?+e.getAttribute('rx'):9;if(r<2)return;
-    var g=e.closest('[data-ow]'),k=g?g.getAttribute('data-ow'):w;
-    e.setAttribute('stroke','#111');e.setAttribute('stroke-width',k);e.setAttribute('stroke-linejoin','round')})}
-  outline($('sleigh'),2.6);outline($('sleigh2'),2.6);
   lights();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(lights,200)});
-  function ew(i){return '<span class="ew" style="--sd:-'+(i*.17)+'s;animation-delay:'+(.9+i*.14)+'s">'+elf(i,1)+'</span>'}$('egl').innerHTML=ew(0)+ew(1);$('egr').innerHTML=ew(2)+ew(3);
+  function ew(i){return '<span class="ew" style="--sd:-'+(i*.17)+'s;animation-delay:'+(.9+i*.14)+'s">'+elf(i,1)+'</span>'}
   document.querySelectorAll('[data-elf]').forEach(function(e){var i=+e.getAttribute('data-elf');e.innerHTML=elf(i,e.classList.contains('belf'))});
   var t;
   var now=new Date(),y=now.getFullYear(),xm=new Date(y,11,25);
@@ -845,7 +797,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   sky.addEventListener('pointermove',function(e){var r=sky.getBoundingClientRect();sky.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);sky.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)});
   sky.addEventListener('pointerleave',function(){sky.style.setProperty('--px',0);sky.style.setProperty('--py',0)});
   for(var a=0;a<48;a++)st+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*78).toFixed(1)+'%;--s:'+(1+Math.random()*1.7).toFixed(1)+'px;--d:'+(2+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*5).toFixed(1)+'s"></i>';
-  $('stars').innerHTML=st;
+  
   /* snow: soft sprites, 3D depth (size, speed, opacity, drift all scale with depth) */
   var spr=document.createElement('canvas');spr.width=spr.height=32;var g=spr.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);
   gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);
@@ -866,6 +818,1962 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,k=Array.prototype.indexOf.call(el.parentNode.children,el);setTimeout(function(){el.classList.add('in')},Math.min(k,5)*90)})},{threshold:.1});
     document.querySelectorAll('section h2,section .sub,.banner,.grid>.card,.req,details,.rvform,.chips,.two>.card').forEach(function(e){if(e.closest('#pay'))return;e.classList.add('xr');io.observe(e)})}
+})();
+</script>
+<script>
+(function(){
+        if (document.documentElement.classList.contains('noxmas') || Date.now() >= new Date(2027, 0, 7).getTime()) return;
+
+        /**
+         * ============================================================================
+         * MAGICAL CHRISTMAS NIGHT SKYLINE ANIMATION
+         * Features:
+         * - Multi-layered parallax snowy skyline with flickering warm windows & smoke
+         * - Aurora Borealis dynamic light ribbons & glowing full moon
+         * - Santa's Sleigh with waving Santa, joyful Elves, overflowing gift sack,
+         *   and 5 galloping reindeer led by glowing-nosed Rudolph
+         * - Interactive sky clicks to steer Santa & parachute glowing gifts to chimneys
+         * - Synthesized Web Audio API sleigh bells & festive celesta chimes
+         * ============================================================================
+         */
+
+        const host = document.getElementById('sky');
+        const canvas = document.getElementById('skyCv');
+        const ctx = canvas.getContext('2d');
+
+        // Application State
+        const state = {
+            width: 1200,
+            height: 640,
+            dpr: Math.min(window.devicePixelRatio || 1, 2),
+            time: 0,
+            lastFrameTime: performance.now(),
+            snowLevel: 0, // 0: Light, 1: Cozy, 2: Blizzard
+            windLevel: 0, // 0: Calm, 1: Breezy, 2: Gusty
+            audioEnabled: false,
+            controlsVisible: true,
+            autoGiftTimer: 0
+        };
+
+        const TV_COLORS = ['#7dd3fc', '#86efac', '#e0f2fe']; // windows lit by a TV
+
+        // Snow & Wind Configurations
+        const SNOW_CONFIGS = [
+            { label: 'Snow: Light', count: 75, speedMult: 0.75 },
+            { label: 'Snow: Cozy', count: 180, speedMult: 1.0 },
+            { label: 'Snow: Blizzard', count: 380, speedMult: 1.65 }
+        ];
+
+        const WIND_CONFIGS = [
+            { label: 'Wind: Calm', force: 0.35 },
+            { label: 'Wind: Breezy', force: 1.45 },
+            { label: 'Wind: Gusty', force: 3.1 }
+        ];
+
+        // ============================================================================
+        // WEB AUDIO API - SYNTHESIZED SLEIGH BELLS & FESTIVE CHIMES
+        // ============================================================================
+        class FestiveAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.bellInterval = null;
+                this.melodyStep = 0;
+                // Jingle Bells & festive pentatonic notes (Hz)
+                this.notes = [
+                    659.25, 659.25, 659.25, 0,
+                    659.25, 659.25, 659.25, 0,
+                    659.25, 783.99, 523.25, 587.33, 659.25, 0, 0, 0,
+                    698.46, 698.46, 698.46, 698.46,
+                    698.46, 659.25, 659.25, 659.25,
+                    659.25, 587.33, 587.33, 659.25, 587.33, 0, 783.99, 0
+                ];
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggle() {
+                this.init();
+                this.isPlaying = !this.isPlaying;
+                if (this.isPlaying) {
+                    this.startLoop();
+                    this.playMagicSparkle();
+                } else {
+                    this.stopLoop();
+                }
+                return this.isPlaying;
+            }
+
+            playSleighBell(volume = 0.04) {
+                if (!this.isPlaying || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // Metallic jingle overtones
+                const freqs = [2637, 3136, 3951, 4698];
+                freqs.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f + (Math.random() * 40 - 20), now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(volume / (i + 1.5), now + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                });
+            }
+
+            playChimeNote(freq) {
+                if (!this.isPlaying || !this.ctx || !freq) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const overtone = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                overtone.type = 'sine';
+                overtone.frequency.setValueAtTime(freq * 2, now);
+
+                const overtoneGain = this.ctx.createGain();
+                overtoneGain.gain.setValueAtTime(0.18, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+                osc.connect(gain);
+                overtone.connect(overtoneGain);
+                overtoneGain.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                overtone.start(now);
+                osc.stop(now + 0.9);
+                overtone.stop(now + 0.9);
+            }
+
+            playMagicSparkle() {
+                if (!this.isPlaying || !this.ctx) return;
+                const sparkleNotes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+                sparkleNotes.forEach((freq, idx) => {
+                    setTimeout(() => this.playChimeNote(freq), idx * 55);
+                });
+            }
+
+            startLoop() {
+                this.stopLoop();
+                this.bellInterval = setInterval(() => {
+                    if (!this.isPlaying) return;
+                    // Rhythmic sleigh bells every step
+                    this.playSleighBell(this.melodyStep % 2 === 0 ? 0.045 : 0.025);
+                    // Gentle music box melody
+                    const note = this.notes[this.melodyStep % this.notes.length];
+                    if (note > 0) {
+                        this.playChimeNote(note);
+                    }
+                    this.melodyStep++;
+                }, 310);
+            }
+
+            stopLoop() {
+                if (this.bellInterval) {
+                    clearInterval(this.bellInterval);
+                    this.bellInterval = null;
+                }
+            }
+        }
+
+        const audioEngine = new FestiveAudioEngine();
+
+        // ============================================================================
+        // SCENE ENTITIES & GENERATORS
+        // ============================================================================
+        let stars = [];
+        let snowflakes = [];
+        let cityLayers = [];
+        let chimneys = [];
+        let smokeParticles = [];
+        let stardustParticles = [];
+        let fallingGifts = [];
+        let streetlamps = [];
+        let pineTrees = [];
+
+        // Santa & Sleigh State
+        const santa = {
+            x: -250,
+            y: 160,
+            prevY: 160,
+            vy: 0,
+            pitch: 0,
+            baseY: 160,
+            targetY: null,
+            targetTimer: 0,
+            speed: 115,
+            scale: 1,
+            waveAngle: 0,
+            boostTimer: 0,
+            tossTimer: 0,
+            squash: 0
+        };
+
+        // Helper for safe rounded rectangles across all browsers
+        function drawRoundRectPath(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+                ctx.roundRect(x, y, w, h, radius);
+            } else {
+                ctx.moveTo(x + radius, y);
+                ctx.arcTo(x + w, y, x + w, y + h, radius);
+                ctx.arcTo(x + w, y + h, x, y + h, radius);
+                ctx.arcTo(x, y + h, x, y, radius);
+                ctx.arcTo(x, y, x + w, y, radius);
+                ctx.closePath();
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('skyToast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function resizeCanvas() {
+            const prevWidth = state.width || host.clientWidth;
+            const prevHeight = state.height || host.clientHeight;
+
+            state.width = host.clientWidth || 1200;
+            state.height = host.clientHeight || 640;
+            state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = Math.floor(state.width * state.dpr);
+            canvas.height = Math.floor(state.height * state.dpr);
+            canvas.style.width = `${state.width}px`;
+            canvas.style.height = `${state.height}px`;
+
+            ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+            // Responsive scale for Santa's sleigh team so it looks proportional on mobile & desktop
+            santa.scale = Math.max(0.58, Math.min(1.08, state.width / 1180));
+            santa.baseY = Math.max(95, Math.min(state.height * 0.24, 210));
+            // keep the sleigh's lane below the greeting text so it never flies behind it
+            const gt = host.querySelector('.gtxt');
+            if (gt) {
+                const gb = gt.getBoundingClientRect().bottom - host.getBoundingClientRect().top;
+                santa.baseY = Math.max(santa.baseY, Math.min(gb + 58, state.height * 0.5));
+            }
+            if (santa.targetY === null) {
+                santa.y = santa.baseY;
+                santa.prevY = santa.baseY;
+            } else {
+                santa.targetY = Math.max(65, Math.min(state.height * 0.45, santa.targetY * (state.height / prevHeight)));
+            }
+
+            generateStars();
+            adjustSnowflakes();
+            generateCitySkyline();
+        }
+
+        function generateStars() {
+            const count = Math.floor((state.width * state.height) / 6800);
+            stars = [];
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * state.width,
+                    y: Math.random() * (state.height * 0.68),
+                    radius: Math.random() * 1.6 + 0.5,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 2.2 + 1.1,
+                    isGold: Math.random() > 0.72
+                });
+            }
+        }
+
+        function adjustSnowflakes() {
+            const targetCount = SNOW_CONFIGS[state.snowLevel].count;
+            while (snowflakes.length < targetCount) {
+                snowflakes.push({
+                    x: Math.random() * state.width,
+                    y: Math.random() * state.height,
+                    radius: Math.random() * 2.4 + 0.9,
+                    vy: Math.random() * 48 + 26,
+                    vxDrift: (Math.random() - 0.5) * 16,
+                    phase: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.55 + 0.35
+                });
+            }
+            if (snowflakes.length > targetCount) {
+                snowflakes.length = targetCount;
+            }
+        }
+
+        function generateCitySkyline() {
+            cityLayers = [];
+            chimneys = [];
+            streetlamps = [];
+            pineTrees = [];
+
+            const groundY = state.height;
+            const layerSpecs = [
+                { depth: 0, speed: 6, color: '#0b142c', roofSnow: '#94a3b8', minH: 0.26, maxH: 0.46, minW: 65, maxW: 115, hasWindows: true, winAlpha: 0.35 },
+                { depth: 1, speed: 14, color: '#101d3d', roofSnow: '#cbd5e1', minH: 0.19, maxH: 0.35, minW: 72, maxW: 130, hasWindows: true, winAlpha: 0.6 },
+                { depth: 2, speed: 26, color: '#16264d', roofSnow: '#f8fafc', minH: 0.13, maxH: 0.24, minW: 78, maxW: 140, hasWindows: true, winAlpha: 0.88 }
+            ];
+
+            layerSpecs.forEach((spec) => {
+                const buildings = [];
+                let cursorX = -60;
+                const totalSpan = state.width + 320;
+
+                while (cursorX < totalSpan) {
+                    const w = Math.floor(spec.minW + Math.random() * (spec.maxW - spec.minW));
+                    const h = Math.floor(state.height * (spec.minH + Math.random() * (spec.maxH - spec.minH)));
+                    const y = groundY - h;
+                    const roofStyle = Math.random() > 0.65 ? 'gable' : 'flat';
+
+                    // Generate warm glowing windows grid
+                    const windows = [];
+                    if (spec.hasWindows) {
+                        const cols = Math.max(2, Math.floor((w - 18) / 18));
+                        const rows = Math.max(2, Math.floor((h - 28) / 24));
+                        const padX = (w - cols * 18) / 2 + 4;
+                        for (let r = 0; r < rows; r++) {
+                            for (let c = 0; c < cols; c++) {
+                                if (Math.random() > 0.32) {
+                                    windows.push({
+                                        rx: padX + c * 18,
+                                        ry: 18 + r * 24,
+                                        lit: Math.random() > 0.22,
+                                        tv: Math.random() < 0.3,
+                                        warmth: Math.random() > 0.35 ? '#fde047' : '#fdba74',
+                                        flickerPhase: Math.random() * Math.PI * 2
+                                    });
+                                }
+                            }
+                        }
+                    }
+
+                    const bld = {
+                        x: cursorX,
+                        y,
+                        w,
+                        h,
+                        roofStyle,
+                        windows,
+                        span: totalSpan
+                    };
+                    if (spec.depth === 2 && buildings.length % 4 === 1) bld.sign = true;
+                    buildings.push(bld);
+
+                    // Foreground buildings get chimneys for gift drops & cozy smoke
+                    if (spec.depth === 2 && !bld.sign && Math.random() > 0.28) {
+                        const chimX = cursorX + w * (0.25 + Math.random() * 0.5);
+                        const chimY = roofStyle === 'gable' ? y - 10 : y - 14;
+                        chimneys.push({
+                            building: bld,
+                            offsetX: chimX - cursorX,
+                            x: chimX,
+                            y: chimY,
+                            w: 14,
+                            h: 16,
+                            smokeTimer: Math.random() * 0.6,
+                            glowTimer: 0
+                        });
+                    }
+
+                    cursorX += w - 4;
+                }
+
+                cityLayers.push({ spec, buildings, totalSpan });
+            });
+
+            // Foreground snowy ground details: vintage streetlamps & snow-dusted pine trees
+            const fgSpan = state.width + 320;
+            for (let x = 20; x < fgSpan; x += 175) {
+                streetlamps.push({ x, span: fgSpan });
+            }
+            for (let x = -20; x < fgSpan; x += 88) {
+                pineTrees.push({
+                    x: x + (Math.random() * 24 - 12),
+                    h: 34 + Math.random() * 26,
+                    span: fgSpan
+                });
+            }
+        }
+
+        // ============================================================================
+        // SKY, AURORA BOREALIS, MOON & PARALLAX CITY RENDERING
+        // ============================================================================
+        function drawSkyAndAurora(dt) {
+            // Deep midnight-to-twilight winter sky gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, state.height);
+            skyGrad.addColorStop(0, '#040713');
+            skyGrad.addColorStop(0.45, '#0b1533');
+            skyGrad.addColorStop(0.82, '#172554');
+            skyGrad.addColorStop(1, '#1e1b4b');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, state.width, state.height);
+
+            // Aurora Borealis Shimmering Ribbons
+            const auroraBands = [
+                { yBase: state.height * 0.17, amp: 24, freq: 0.0042, speed: 0.75, c1: 'rgba(16, 185, 129, 0.16)', c2: 'rgba(56, 189, 248, 0.04)' },
+                { yBase: state.height * 0.24, amp: 30, freq: 0.0031, speed: -0.55, c1: 'rgba(52, 211, 153, 0.13)', c2: 'rgba(168, 85, 247, 0.05)' }
+            ];
+
+            for (const band of auroraBands) {
+                const grad = ctx.createLinearGradient(0, band.yBase - 45, 0, band.yBase + 65);
+                grad.addColorStop(0, 'rgba(16, 185, 129, 0)');
+                grad.addColorStop(0.45, band.c1);
+                grad.addColorStop(0.8, band.c2);
+                grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(0, band.yBase + 65);
+                for (let x = 0; x <= state.width + 24; x += 24) {
+                    const wave = Math.sin(x * band.freq + state.time * band.speed) * band.amp
+                               + Math.cos(x * band.freq * 1.9 - state.time * band.speed * 1.3) * (band.amp * 0.45);
+                    ctx.lineTo(x, band.yBase + wave - 38);
+                }
+                ctx.lineTo(state.width, band.yBase + 65);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Twinkling Stars
+            for (const s of stars) {
+                const twinkle = 0.45 + 0.55 * Math.sin(state.time * s.speed + s.phase);
+                ctx.fillStyle = s.isGold
+                    ? `rgba(254, 240, 138, ${twinkle})`
+                    : `rgba(226, 232, 240, ${twinkle * 0.9})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Glowing Full Winter Moon
+            const moonX = state.width * 0.82;
+            const moonY = Math.max(78, state.height * 0.16);
+            const moonR = Math.max(26, Math.min(44, state.width * 0.036));
+
+            const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 3.4);
+            moonHalo.addColorStop(0, 'rgba(254, 249, 195, 0.32)');
+            moonHalo.addColorStop(0.45, 'rgba(253, 230, 138, 0.1)');
+            moonHalo.addColorStop(1, 'rgba(253, 230, 138, 0)');
+            ctx.fillStyle = moonHalo;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fef9c3';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Subtle classic cartoon moon craters
+            ctx.fillStyle = 'rgba(217, 179, 86, 0.24)';
+            ctx.beginPath();
+            ctx.arc(moonX - moonR * 0.28, moonY - moonR * 0.15, moonR * 0.2, 0, Math.PI * 2);
+            ctx.arc(moonX + moonR * 0.24, moonY + moonR * 0.22, moonR * 0.15, 0, Math.PI * 2);
+            ctx.arc(moonX + moonR * 0.12, moonY - moonR * 0.32, moonR * 0.11, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // SAPA TV neon rooftop sign
+        function drawSapaSign(b) {
+            const cx = b.x + b.w / 2;
+            const top = b.roofStyle === 'gable' ? b.y - 20 : b.y - 6;
+            const bw = Math.min(b.w - 6, 96), bh = 27, by = top - bh - 14;
+            const pulse = 0.82 + 0.18 * Math.sin(state.time * 3 + b.span * 0.01 + b.w);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(cx - bw / 2 + 9, top - 14, 4, 15);
+            ctx.fillRect(cx + bw / 2 - 13, top - 14, 4, 15);
+            ctx.save();
+            ctx.shadowColor = `rgba(155, 226, 47, ${0.75 * pulse})`;
+            ctx.shadowBlur = 16;
+            drawRoundRectPath(ctx, cx - bw / 2, by, bw, bh, 7);
+            ctx.fillStyle = '#06140a';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = '#9be22f';
+            ctx.stroke();
+            ctx.restore();
+            ctx.save();
+            ctx.font = `900 ${Math.round(bw * 0.19)}px "Arial Black", Impact, sans-serif`;
+            ctx.textBaseline = 'middle';
+            const w1 = ctx.measureText('SAPA').width, w2 = ctx.measureText('TV').width, gap = 5;
+            const sx = cx - (w1 + gap + w2) / 2;
+            ctx.shadowColor = '#9be22f';
+            ctx.shadowBlur = 10 * pulse;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('SAPA', sx, by + bh / 2 + 1);
+            ctx.fillStyle = '#9be22f';
+            ctx.fillText('TV', sx + w1 + gap, by + bh / 2 + 1);
+            ctx.restore();
+            ctx.fillStyle = '#f8fafc';
+            drawRoundRectPath(ctx, cx - bw / 2 - 1, by - 4, bw + 2, 6, 3);
+            ctx.fill();
+        }
+
+        function drawCityAndSnowyRooftops(dt) {
+            const groundY = state.height;
+
+            // Scroll & draw each parallax city layer
+            for (const layer of cityLayers) {
+                const { spec, buildings, totalSpan } = layer;
+                for (const b of buildings) {
+                    b.x -= spec.speed * dt;
+                    if (b.x + b.w < -80) {
+                        b.x += totalSpan;
+                    }
+
+                    // Building silhouette
+                    ctx.fillStyle = spec.color;
+                    ctx.fillRect(b.x, b.y, b.w, b.h);
+
+                    // Gable or Flat Snow-Capped Roof
+                    ctx.fillStyle = spec.roofSnow;
+                    if (b.roofStyle === 'gable') {
+                        ctx.beginPath();
+                        ctx.moveTo(b.x - 4, b.y + 2);
+                        ctx.lineTo(b.x + b.w / 2, b.y - 18);
+                        ctx.lineTo(b.x + b.w + 4, b.y + 2);
+                        ctx.closePath();
+                        ctx.fillStyle = spec.color;
+                        ctx.fill();
+
+                        // Thick snow cap along gable slopes
+                        ctx.strokeStyle = spec.roofSnow;
+                        ctx.lineWidth = 4.5;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(b.x - 4, b.y + 1);
+                        ctx.lineTo(b.x + b.w / 2, b.y - 18);
+                        ctx.lineTo(b.x + b.w + 4, b.y + 1);
+                        ctx.stroke();
+                    } else {
+                        drawRoundRectPath(ctx, b.x - 2, b.y - 4, b.w + 4, 7, 3.5);
+                        ctx.fill();
+                    }
+
+                    // Warm Cozy Windows
+                    for (const win of b.windows) {
+                        if (!win.lit) continue;
+                        const flicker = 0.85 + 0.15 * Math.sin(state.time * 2.2 + win.flickerPhase);
+                        ctx.globalAlpha = spec.winAlpha * flicker;
+                        if (win.tv) {
+                            ctx.fillStyle = TV_COLORS[(Math.floor(state.time * 1.6 + win.flickerPhase * 3) % 3 + 3) % 3];
+                            ctx.globalAlpha = spec.winAlpha * (0.72 + 0.28 * Math.sin(state.time * 9 + win.flickerPhase));
+                        } else {
+                            ctx.fillStyle = win.warmth;
+                        }
+                        ctx.fillRect(b.x + win.rx, b.y + win.ry, 9, 13);
+                    }
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            for (const b of cityLayers[2].buildings) {
+                if (b.sign && b.x > -120 && b.x < state.width + 40) drawSapaSign(b);
+            }
+
+            // Update & draw Chimneys + Cozy Smoke Puffs
+            const windForce = WIND_CONFIGS[state.windLevel].force;
+            for (const c of chimneys) {
+                c.x = c.building.x + c.offsetX;
+                if (c.glowTimer > 0) {
+                    c.glowTimer = Math.max(0, c.glowTimer - dt);
+                }
+
+                // Chimney brick stack
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(c.x - c.w / 2, c.y, c.w, c.h);
+                // Snow rim on chimney
+                ctx.fillStyle = '#f8fafc';
+                drawRoundRectPath(ctx, c.x - c.w / 2 - 2, c.y - 3, c.w + 4, 5, 2.5);
+                ctx.fill();
+
+                // Celebratory golden glow when a gift lands in this chimney!
+                if (c.glowTimer > 0) {
+                    const glow = ctx.createRadialGradient(c.x, c.y, 2, c.x, c.y - 6, 32);
+                    glow.addColorStop(0, `rgba(253, 224, 71, ${0.85 * (c.glowTimer / 1.6)})`);
+                    glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(c.x, c.y - 6, 32, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Spawn gentle chimney smoke curls
+                c.smokeTimer -= dt;
+                if (c.smokeTimer <= 0) {
+                    c.smokeTimer = 0.48 + Math.random() * 0.42;
+                    smokeParticles.push({
+                        x: c.x + (Math.random() * 4 - 2),
+                        y: c.y - 5,
+                        vx: 8 + windForce * 16 + Math.random() * 6,
+                        vy: -(16 + Math.random() * 10),
+                        radius: 4 + Math.random() * 2.5,
+                        life: 1.0,
+                        decay: 0.28 + Math.random() * 0.12
+                    });
+                }
+            }
+
+            // Render Smoke Particles
+            for (let i = smokeParticles.length - 1; i >= 0; i--) {
+                const p = smokeParticles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.radius += 7.5 * dt;
+                p.life -= p.decay * dt;
+                if (p.life <= 0) {
+                    smokeParticles.splice(i, 1);
+                    continue;
+                }
+                ctx.fillStyle = `rgba(203, 213, 225, ${p.life * 0.22})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Foreground Snow-Covered Pine Trees
+            for (const tree of pineTrees) {
+                tree.x -= 30 * dt;
+                if (tree.x < -50) tree.x += tree.span;
+
+                const baseY = groundY - 10;
+                for (let tier = 0; tier < 3; tier++) {
+                    const tierY = baseY - tier * (tree.h * 0.28);
+                    const tierW = (tree.h * 0.56) * (1 - tier * 0.22);
+                    const tierH = tree.h * 0.44;
+
+                    ctx.fillStyle = '#0f2922';
+                    ctx.beginPath();
+                    ctx.moveTo(tree.x, tierY - tierH);
+                    ctx.lineTo(tree.x - tierW / 2, tierY);
+                    ctx.lineTo(tree.x + tierW / 2, tierY);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Snow frosted tip
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.beginPath();
+                    ctx.moveTo(tree.x, tierY - tierH);
+                    ctx.lineTo(tree.x - tierW * 0.24, tierY - tierH * 0.52);
+                    ctx.lineTo(tree.x + tierW * 0.24, tierY - tierH * 0.52);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            }
+
+            // Foreground Vintage Glowing Streetlamps
+            for (const lamp of streetlamps) {
+                lamp.x -= 32 * dt;
+                if (lamp.x < -50) lamp.x += lamp.span;
+
+                const baseY = groundY - 10;
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(lamp.x, baseY);
+                ctx.lineTo(lamp.x, baseY - 38);
+                ctx.stroke();
+
+                // Warm lantern halo
+                const halo = ctx.createRadialGradient(lamp.x, baseY - 42, 2, lamp.x, baseY - 42, 26);
+                halo.addColorStop(0, 'rgba(253, 224, 71, 0.75)');
+                halo.addColorStop(0.5, 'rgba(251, 191, 36, 0.2)');
+                halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(lamp.x, baseY - 42, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(lamp.x, baseY - 42, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Foreground Snowy Ground Strip
+            const snowGroundGrad = ctx.createLinearGradient(0, groundY - 14, 0, groundY);
+            snowGroundGrad.addColorStop(0, '#f8fafc');
+            snowGroundGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = snowGroundGrad;
+            ctx.fillRect(0, groundY - 12, state.width, 12);
+        }
+
+        // ============================================================================
+        // INTERACTION & GIFT DROP MECHANICS
+        // ============================================================================
+        function triggerGiftDrop(customX = null, customY = null) {
+            // Trigger character anticipation/toss squash-and-stretch reaction
+            santa.tossTimer = 0.85;
+            santa.squash = 1.0;
+
+            // Release gift right from the rear elf's tossing hand position
+            const dropOriginX = santa.x - 24 * santa.scale;
+            const dropOriginY = santa.y - 26 * santa.scale;
+
+            let targetChimney = null;
+            let bestDist = Infinity;
+
+            // Pick an on-screen chimney near the click or ahead of Santa
+            const referenceX = customX !== null ? customX : dropOriginX + 45;
+            for (const c of chimneys) {
+                if (c.x > 24 && c.x < state.width - 24) {
+                    const dist = Math.abs(c.x - referenceX);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        targetChimney = c;
+                    }
+                }
+            }
+
+            const giftColors = ['#ef4444', '#10b981', '#3b82f6', '#a855f7', '#f59e0b'];
+            const ribbonColors = ['#fde047', '#ffffff', '#fecdd3'];
+
+            fallingGifts.push({
+                x: dropOriginX,
+                y: dropOriginY,
+                vy: 56,
+                swayPhase: Math.random() * Math.PI * 2,
+                chimney: targetChimney,
+                fallbackX: Math.max(30, Math.min(state.width - 30, referenceX)),
+                fallbackY: state.height - 16,
+                color: giftColors[Math.floor(Math.random() * giftColors.length)],
+                ribbon: ribbonColors[Math.floor(Math.random() * ribbonColors.length)]
+            });
+
+            if (state.audioEnabled) {
+                audioEngine.playMagicSparkle();
+            }
+        }
+
+        function handleSkyPointer(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            // Steer Santa smoothly toward clicked sky altitude
+            santa.targetY = Math.max(65, Math.min(state.height * 0.52, y));
+            santa.targetTimer = 3.2;
+            santa.boostTimer = 1.1;
+
+            triggerGiftDrop(x, y);
+            showToast(nextGiftMsg());
+        }
+
+        canvas.addEventListener('click', (e) => {
+            handleSkyPointer(e.clientX, e.clientY);
+        });
+
+
+        // ============================================================================
+        // SANTA, ELVES & REINDEER FLIGHT UPDATE & RENDERING
+        // ============================================================================
+        // "SAPA TV · KRISMASI NJEMA" banner towed behind the sleigh
+        function drawSapaBanner() {
+            const t = state.time;
+            const text = 'SAPA TV  ·  KRISMASI NJEMA';
+            const fs = Math.max(11, 9 / santa.scale);
+            ctx.font = `900 ${fs}px "Arial Black", Impact, sans-serif`;
+            const widths = [...text].map((ch) => ctx.measureText(ch).width + 0.6);
+            const textW = widths.reduce((a, c) => a + c, 0);
+            const len = textW + 30, h = fs * 2.2, x0 = -64, y0 = -h / 2 - 8;
+            const wave = (d) => Math.sin(t * 5.5 - d * 0.045) * (2 + d * 0.03);
+            const slope = (d) => Math.cos(t * 5.5 - d * 0.045) * -0.045 * (2 + d * 0.03) + Math.sin(t * 5.5 - d * 0.045) * 0.03;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(-46, -9); ctx.quadraticCurveTo(-56, -10, x0, y0 + 2);
+            ctx.moveTo(-46, -5); ctx.quadraticCurveTo(-56, 0, x0, y0 + h - 2);
+            ctx.stroke();
+            const steps = 28;
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+                const d = len * i / steps;
+                i ? ctx.lineTo(x0 - d, y0 + wave(d)) : ctx.moveTo(x0, y0 + wave(0));
+            }
+            for (let i = steps; i >= 0; i--) {
+                const d = len * i / steps;
+                ctx.lineTo(x0 - d, y0 + h + wave(d));
+            }
+            ctx.closePath();
+            const g = ctx.createLinearGradient(x0, 0, x0 - len, 0);
+            g.addColorStop(0, '#0f3318');
+            g.addColorStop(1, '#082010');
+            ctx.fillStyle = g;
+            ctx.fill();
+            ctx.lineWidth = 1.7;
+            ctx.strokeStyle = '#9be22f';
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            let cum = 0;
+            [...text].forEach((ch, i) => {
+                const d = len - 15 - cum - widths[i] / 2;
+                cum += widths[i];
+                if (ch === ' ') return;
+                ctx.save();
+                ctx.translate(x0 - d, y0 + h / 2 + wave(d));
+                ctx.rotate(Math.atan(-slope(d)));
+                ctx.fillStyle = i < 7 ? '#ffffff' : '#fde047';
+                ctx.fillText(ch, 0, 1);
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        function updateAndDrawSantaTeam(dt) {
+            // Advance wave & gallop animation timers
+            santa.waveAngle += dt * 5.2;
+            if (santa.boostTimer > 0) {
+                santa.boostTimer = Math.max(0, santa.boostTimer - dt);
+            }
+
+            // Horizontal flight across the skyline with seamless wrap-around
+            const currentSpeed = santa.speed * (santa.boostTimer > 0 ? 1.55 : 1.0);
+            santa.x += currentSpeed * dt;
+
+            const rightWrapLimit = state.width + 140 * santa.scale;
+            const leftResetX = -310 * santa.scale;
+            if (santa.x > rightWrapLimit) {
+                santa.x = leftResetX;
+            }
+
+            // Vertical altitude steering + gentle sinusoidal sky bob
+            if (santa.targetTimer > 0 && santa.targetY !== null) {
+                santa.targetTimer -= dt;
+                santa.y += (santa.targetY - santa.y) * Math.min(1, dt * 3.4);
+            } else {
+                santa.targetY = null;
+                const naturalY = santa.baseY + Math.sin(state.time * 1.45) * 16;
+                santa.y += (naturalY - santa.y) * Math.min(1, dt * 2.4);
+            }
+
+            // Occasional automatic gift drop when flying over chimneys
+            state.autoGiftTimer += dt;
+            if (state.autoGiftTimer > 9.5 && santa.x > 80 && santa.x < state.width - 140) {
+                state.autoGiftTimer = 0;
+                triggerGiftDrop();
+            }
+
+            // Emit golden stardust trail behind the sleigh runners
+            if (Math.random() < 0.88) {
+                stardustParticles.push({
+                    x: santa.x - 46 * santa.scale,
+                    y: santa.y + (12 + Math.random() * 8) * santa.scale,
+                    vx: -(Math.random() * 35 + 15),
+                    vy: (Math.random() - 0.5) * 18,
+                    size: Math.random() * 2.6 + 1.1,
+                    life: 1.0,
+                    decay: Math.random() * 1.1 + 0.75,
+                    color: Math.random() > 0.35 ? '#fde047' : '#fb923c'
+                });
+            }
+
+            // Draw Stardust Particles
+            for (let i = stardustParticles.length - 1; i >= 0; i--) {
+                const p = stardustParticles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.life -= p.decay * dt;
+                if (p.life <= 0) {
+                    stardustParticles.splice(i, 1);
+                    continue;
+                }
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Smooth velocity & banking pitch for golden-age dynamic flight
+            santa.vy = (santa.y - santa.prevY) / Math.max(dt, 0.001);
+            santa.prevY = santa.y;
+            const targetPitch = Math.max(-0.22, Math.min(0.22, santa.vy * 0.0014 + Math.cos(state.time * 2.4) * 0.025));
+            santa.pitch += (targetPitch - santa.pitch) * Math.min(1, dt * 6.5);
+
+            if (santa.tossTimer > 0) santa.tossTimer = Math.max(0, santa.tossTimer - dt);
+            if (santa.squash > 0) santa.squash = Math.max(0, santa.squash - dt * 2.6);
+
+            // Render the Sleigh + Elves + Santa + 5 Reindeer Team
+            ctx.save();
+            ctx.translate(santa.x, santa.y);
+            ctx.scale(santa.scale, santa.scale);
+            ctx.rotate(santa.pitch);
+
+            // Subtle squash & stretch during speed boosts or gift tosses
+            const boostStretch = santa.boostTimer > 0 ? 0.045 : 0;
+            const tossSquash = Math.sin(santa.squash * Math.PI) * 0.05;
+            ctx.scale(1 + boostStretch - tossSquash * 0.5, 1 - boostStretch * 0.5 + tossSquash);
+
+            // Reindeer Positions (far-side reindeer drawn before near-side for clean Z-order)
+            const reindeerList = [
+                { x: 120, y: -7, phase: 0.75, isRudolph: false }, // Far rear
+                { x: 192, y: -8, phase: 2.25, isRudolph: false }, // Far mid
+                { x: 102, y: 5, phase: 0.0, isRudolph: false },   // Near rear
+                { x: 174, y: 4, phase: 1.5, isRudolph: false },   // Near mid
+                { x: 252, y: -2, phase: 3.0, isRudolph: true }    // Rudolph leading in front!
+            ];
+
+            // Compute animated collar anchor points so leather reins stay locked to each reindeer's harness
+            const reinAnchors = reindeerList.map((r) => {
+                const rBob = Math.sin(state.time * 6.8 + r.phase) * 5.2;
+                return { x: r.x + 11, y: r.y + rBob - 4 };
+            });
+            // Sort anchors left-to-right from sleigh bow to Rudolph
+            reinAnchors.sort((a, b) => a.x - b.x);
+
+            // Draw Hand-Inked Leather Reins from Santa's forward hand (x=17, y=-16) through the sleigh bow to every reindeer collar
+            const reinWave = Math.sin(state.time * 7) * 2.5;
+            ctx.strokeStyle = '#3b1d0e';
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(17, -16);
+            ctx.quadraticCurveTo(58, -8 + reinWave, reinAnchors[0].x, reinAnchors[0].y);
+            for (let i = 1; i < reinAnchors.length; i++) {
+                const prev = reinAnchors[i - 1];
+                const curr = reinAnchors[i];
+                const midX = (prev.x + curr.x) * 0.5;
+                const midY = (prev.y + curr.y) * 0.5 + 2.5;
+                ctx.quadraticCurveTo(midX, midY, curr.x, curr.y);
+            }
+            ctx.stroke();
+
+            // Inner warm gold highlight on leather reins
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+
+            // Draw each Golden-Age Cartoon Reindeer
+            for (const r of reindeerList) {
+                const rBob = Math.sin(state.time * 6.8 + r.phase) * 5.2;
+                drawReindeer(r.x, r.y + rBob, state.time * 9.5 + r.phase, r.isRudolph, santa.boostTimer > 0);
+            }
+
+            drawSapaBanner();
+
+            // Draw Ornate Cartoon Sleigh, Overflowing Sack, Two Expressive Elves & Santa
+            drawSleighAndCrew();
+
+            ctx.restore();
+        }
+
+        /**
+         * Golden-Age 1940s/50s Cartoon Reindeer
+         * Features: Hand-inked sepia outlines, articulated 4-beat galloping legs,
+         * bouncy floppy ears, expressive cartoon eyes, brass sleigh-bell collar & Rudolph's glow.
+         */
+        function drawReindeer(x, y, gallopPhase, isRudolph, isBoosting) {
+            const INK = '#241109';
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Pitch torso slightly into the gallop cycle
+            const bodyPitch = Math.cos(gallopPhase) * 0.08;
+            ctx.rotate(bodyPitch);
+
+            const frontStride = Math.sin(gallopPhase);
+            const backStride = Math.sin(gallopPhase + Math.PI * 0.72);
+
+            // Helper for articulated cartoon leg (thigh + knee + hoof)
+            const drawCartoonLeg = (hipX, hipY, angle, isFar) => {
+                ctx.save();
+                ctx.translate(hipX, hipY);
+                ctx.rotate(angle * 0.65);
+
+                // Upper leg
+                ctx.fillStyle = isFar ? '#7c320d' : '#a14312';
+                ctx.strokeStyle = INK;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.roundRect(-2.4, 0, 4.8, 8.5, 2.2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Lower leg & knee joint
+                ctx.translate(0, 7.5);
+                ctx.rotate(Math.max(-0.2, -angle * 0.75 + 0.25));
+                ctx.beginPath();
+                ctx.roundRect(-1.8, 0, 3.6, 8, 1.8);
+                ctx.fill();
+                ctx.stroke();
+
+                // Cartoon Hoof
+                ctx.fillStyle = '#29150c';
+                ctx.beginPath();
+                ctx.roundRect(-2.3, 6.5, 4.8, 3.4, 1.5);
+                ctx.fill();
+                ctx.stroke();
+
+                // Speed smear lines during boost
+                if (isBoosting) {
+                    ctx.strokeStyle = 'rgba(254, 243, 199, 0.45)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(-4, 7);
+                    ctx.lineTo(-11, 7);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            };
+
+            // Far-side legs (drawn behind body)
+            drawCartoonLeg(-10, 3, -backStride, true);
+            drawCartoonLeg(10, 3, -frontStride, true);
+
+            // Fluffy Cartoon Cotton Tail (wags energetically)
+            const tailWag = Math.sin(gallopPhase * 2) * 0.35;
+            ctx.save();
+            ctx.translate(-15, -2);
+            ctx.rotate(tailWag);
+            ctx.fillStyle = '#fef3c7';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-6, -6, -7, -1);
+            ctx.quadraticCurveTo(-5, 3, 0, 2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Muscular Cartoon Reindeer Torso (chest-heavy mid-century silhouette)
+            ctx.fillStyle = '#a84715';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-14, -1);
+            ctx.bezierCurveTo(-15, -8, -4, -8, 4, -7);
+            ctx.bezierCurveTo(13, -7, 17, -3, 15, 3);
+            ctx.bezierCurveTo(12, 8, -2, 7, -12, 5);
+            ctx.quadraticCurveTo(-15, 3, -14, -1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Warm cream belly patch (classic cel-shaded highlight)
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.ellipse(2, 3.8, 9, 2.4, -0.05, 0, Math.PI);
+            ctx.fill();
+
+            // Near-side legs (drawn over body for depth)
+            drawCartoonLeg(-8, 4, backStride, false);
+            drawCartoonLeg(11, 4, frontStride, false);
+
+            // Neck & Expressive Head
+            const headBob = Math.sin(gallopPhase - 0.5) * 0.08;
+            ctx.save();
+            ctx.translate(12, -5);
+            ctx.rotate(headBob);
+
+            // Neck
+            ctx.fillStyle = '#a84715';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-3, 4);
+            ctx.lineTo(1, -9);
+            ctx.lineTo(8, -7);
+            ctx.lineTo(5, 5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Festive Red Leather Harness Collar + Shiny Brass Bell
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.roundRect(-2.5, -2.5, 10.5, 4, 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(6.5, 1.5, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Floppy Expressive Cartoon Ear
+            const earFlop = Math.sin(gallopPhase * 1.5) * 0.25;
+            ctx.save();
+            ctx.translate(0, -11);
+            ctx.rotate(-0.4 + earFlop);
+            ctx.fillStyle = '#923b10';
+            ctx.beginPath();
+            ctx.ellipse(-4, -1, 4.5, 2.2, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Curved Cartoon Antlers
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 2.0;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(2, -13);
+            ctx.quadraticCurveTo(-1, -21, 3, -24);
+            ctx.moveTo(1, -18);
+            ctx.lineTo(5, -20);
+            ctx.moveTo(0, -16);
+            ctx.lineTo(-3, -18);
+            ctx.stroke();
+
+            // Reindeer Head & Big Cartoon Muzzle
+            ctx.fillStyle = '#b4531a';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.ellipse(5, -10, 6.2, 5.2, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Lighter Tan Muzzle & Happy Cartoon Smile
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.ellipse(10.5, -9, 5.2, 3.8, 0.08, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Cheerful open grin
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.arc(10, -8.5, 2.8, 0.2, Math.PI * 0.85);
+            ctx.stroke();
+
+            // Big Expressive 'Tom & Jerry' Pie-Cut Cartoon Eye
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(6.5, -11.5, 2.6, 3.3, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(7.4, -11.5, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye specular glint
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(7.8, -12.2, 0.55, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Nose (Glowing Cherry-Red Beacon for Rudolph!)
+            if (isRudolph) {
+                const pulse = 0.82 + 0.18 * Math.sin(state.time * 10);
+                const noseGlow = ctx.createRadialGradient(15.5, -9.5, 1, 15.5, -9.5, 19 * pulse);
+                noseGlow.addColorStop(0, 'rgba(239, 68, 68, 0.95)');
+                noseGlow.addColorStop(0.5, 'rgba(239, 68, 68, 0.35)');
+                noseGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                ctx.fillStyle = noseGlow;
+                ctx.beginPath();
+                ctx.arc(15.5, -9.5, 19 * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ff2424';
+                ctx.strokeStyle = INK;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(15.5, -9.5, 3.4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Glossy cartoon highlight on Rudolph's nose
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(14.5, -10.6, 1.1, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillStyle = '#29150c';
+                ctx.beginPath();
+                ctx.arc(15, -9.5, 2.3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+            ctx.restore();
+        }
+
+        /**
+         * Golden-Age Cartoon Sleigh, Overflowing Sack, Two Distinct Elves & Jolly Santa
+         */
+        function drawSleighAndCrew() {
+            const INK = '#241109';
+
+            // 1. Overflowing Burlap Sack of Presents at the rear of the sleigh
+            ctx.fillStyle = '#b45309';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.moveTo(-42, -10);
+            ctx.bezierCurveTo(-48, -26, -32, -33, -22, -26);
+            ctx.bezierCurveTo(-14, -20, -16, -8, -26, -6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Tied burlap neck & colorful gift boxes popping out
+            ctx.fillStyle = '#10b981';
+            ctx.fillRect(-39, -32, 11, 11);
+            ctx.strokeRect(-39, -32, 11, 11);
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(-35, -32, 2.5, 11);
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.save();
+            ctx.translate(-27, -33);
+            ctx.rotate(0.18);
+            ctx.fillRect(0, 0, 10, 10);
+            ctx.strokeRect(0, 0, 10, 10);
+            ctx.fillStyle = '#f87171';
+            ctx.fillRect(0, 4, 10, 2.2);
+            ctx.restore();
+
+            // 2. Chubby Cheerful Elf (Rear) juggling/tossing gifts with squash-and-stretch
+            drawChubbyElf(-20, -21);
+
+            // 3. Tall Lanky Energetic Elf (Front) leaning forward with big pointed ears & striped hat
+            drawLankyElf(24, -17);
+
+            // 4. Jolly Mid-Century Cartoon Santa Claus in the center!
+            drawSantaFigure(2, -21);
+
+            // 5. Ornate Hand-Inked Crimson & Gold Sleigh Body with Gouache Shading
+            const sleighGrad = ctx.createLinearGradient(0, -20, 0, 8);
+            sleighGrad.addColorStop(0, '#ef4444');
+            sleighGrad.addColorStop(0.65, '#dc2626');
+            sleighGrad.addColorStop(1, '#991b1b');
+
+            ctx.fillStyle = sleighGrad;
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-48, -20);
+            ctx.bezierCurveTo(-46, 5, -24, 8, -6, 8);
+            ctx.lineTo(28, 8);
+            ctx.bezierCurveTo(44, 8, 45, -10, 41, -13);
+            ctx.bezierCurveTo(34, -15, 31, -6, 25, -6);
+            ctx.lineTo(-16, -6);
+            ctx.bezierCurveTo(-28, -16, -38, -22, -48, -20);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Decorative golden scroll filigree on sleigh side
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-36, -11);
+            ctx.bezierCurveTo(-28, 1, -10, 2, 16, 1);
+            ctx.quadraticCurveTo(28, 1, 33, -5);
+            ctx.stroke();
+
+            // Plush cream-gold top rim cushion
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 3.0;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-47, -20);
+            ctx.bezierCurveTo(-36, -21, -26, -14, -16, -6);
+            ctx.lineTo(25, -6);
+            ctx.stroke();
+
+            // Curved Brass/Gold Sleigh Runners with ink outlines
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 4.2;
+            ctx.beginPath();
+            ctx.moveTo(-50, 14);
+            ctx.lineTo(35, 14);
+            ctx.bezierCurveTo(48, 14, 51, 4, 46, 1);
+            ctx.moveTo(-27, 7);
+            ctx.lineTo(-27, 14);
+            ctx.moveTo(17, 8);
+            ctx.lineTo(17, 14);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+        }
+
+        /**
+         * Chubby, cheerful golden-age cartoon elf at the back of the sleigh.
+         * Reacts with big squash-and-stretch toss motion whenever a gift is dropped!
+         */
+        function drawChubbyElf(x, y) {
+            const INK = '#241109';
+            const bounce = Math.sin(state.time * 7.2) * 1.6;
+            const isTossing = santa.tossTimer > 0;
+            const tossFactor = isTossing ? Math.sin((santa.tossTimer / 0.85) * Math.PI) : 0;
+
+            ctx.save();
+            ctx.translate(x, y + bounce - tossFactor * 4);
+            ctx.rotate(-0.08 - tossFactor * 0.22);
+
+            // Plump Green Tunic with Brass Buttons
+            ctx.fillStyle = '#16a34a';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.ellipse(0, 5, 8.2, 8.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Jagged Red Holiday Collar
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.moveTo(-6, -2);
+            ctx.lineTo(-3, 2);
+            ctx.lineTo(0, -1);
+            ctx.lineTo(3, 2);
+            ctx.lineTo(6, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Expressive Cartoon Head & Big Pointed Ear
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.arc(0, -7, 6.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Pointed Elf Ear
+            ctx.beginPath();
+            ctx.moveTo(-5.5, -7.5);
+            ctx.lineTo(-10.5, -10.5);
+            ctx.lineTo(-5.5, -5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Rosy Cheek & Big Happy Cartoon Eye + Grin
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(2.5, -5.8, 1.7, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(2.6, -8.2, 2.0, 2.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(3.2, -8.2, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Laughing mouth
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath();
+            ctx.arc(2.5, -5.2, 2.4, 0, Math.PI);
+            ctx.fill();
+            ctx.stroke();
+
+            // Floppy Green Elf Cap with Bouncing Gold Bell/Pom-pom
+            const hatLag = Math.sin(state.time * 7.2 - 0.8) * 2.5 + tossFactor * 4;
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.moveTo(-6.5, -10.5);
+            ctx.quadraticCurveTo(-2, -22, -9, -21 + hatLag * 0.4);
+            ctx.quadraticCurveTo(2, -19, 6.5, -10.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Red hat trim & pom-pom
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.roundRect(-7, -12, 14, 3, 1.5);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(-9.5, -21 + hatLag * 0.4, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Expressive White-Gloved Cartoon Arm (tossing or waving!)
+            const armAngle = isTossing ? -1.4 + tossFactor * 1.8 : Math.sin(santa.waveAngle * 1.4) * 0.4 - 0.5;
+            ctx.save();
+            ctx.translate(-3, 0);
+            ctx.rotate(armAngle);
+            ctx.strokeStyle = '#16a34a';
+            ctx.lineWidth = 4.2;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-4, -10);
+            ctx.stroke();
+
+            // Cartoon Mitten
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(-4, -11, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        /**
+         * Tall, lanky, energetic golden-age cartoon elf at the front of the sleigh.
+         * Leans eagerly forward scouting chimneys with animated posture and pointed ears!
+         */
+        function drawLankyElf(x, y) {
+            const INK = '#241109';
+            const bob = Math.cos(state.time * 7.2) * 1.8;
+
+            ctx.save();
+            ctx.translate(x, y + bob);
+            ctx.rotate(0.18); // Eager forward lean
+
+            // Lanky Green Tunic with Gold Belt
+            ctx.fillStyle = '#15803d';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.roundRect(-5.5, -3, 11, 15, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // Gold belt buckle
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(-5.5, 5, 11, 2.5);
+
+            // Long Expressive Cartoon Head & Prominent Nose
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.ellipse(1, -10, 5.5, 6.8, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Classic cartoon button-point nose
+            ctx.beginPath();
+            ctx.ellipse(6.8, -9.5, 2.6, 1.8, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Large Pointed Elf Ear
+            ctx.beginPath();
+            ctx.moveTo(-4, -10);
+            ctx.lineTo(-10, -14);
+            ctx.lineTo(-3.5, -7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Wide Expressive Cartoon Eye & Raised Eyebrow
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(3.5, -11.8, 2.2, 2.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(4.3, -11.8, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Raised expressive eyebrow
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(3.5, -14.8, 2.4, Math.PI * 1.1, Math.PI * 1.85);
+            ctx.stroke();
+
+            // Tall Striped Cone Hat
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.moveTo(-5.5, -15);
+            ctx.lineTo(6.5, -15);
+            ctx.quadraticCurveTo(2, -26, -4, -30);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Green stripe & pom-pom
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath();
+            ctx.moveTo(-4.5, -19);
+            ctx.lineTo(4.5, -19);
+            ctx.lineTo(2.5, -23);
+            ctx.lineTo(-4.2, -23);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(-4.5, -30.5, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Forward-pointing gloved arm scouting rooftops
+            ctx.strokeStyle = '#15803d';
+            ctx.lineWidth = 3.8;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(2, 0);
+            ctx.lineTo(11, -3);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(12, -3, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        /**
+         * Iconic 1940s/1950s Golden-Age Theatrical Cartoon Santa Claus:
+         * - Rotund, bouncy red velvet torso with black leather belt & brass buckle
+         * - Sculpted flowing white beard with overlapping bounce physics
+         * - Rosy button nose, big pie-cut cartoon eyes, expressive bouncing white eyebrows
+         * - Dynamic gloved hands: one holding the reins with tension, one waving heartily!
+         */
+        function drawSantaFigure(x, y) {
+            const INK = '#241109';
+            const bellyBounce = Math.sin(state.time * 6.8) * 1.5;
+            const beardLag = Math.sin(state.time * 6.8 - 0.7) * 0.12;
+            const isExcited = santa.tossTimer > 0 || santa.boostTimer > 0;
+
+            ctx.save();
+            ctx.translate(x, y + bellyBounce);
+
+            // 1. Rotund Red Velvet Coat Torso with Gouache Shading
+            const coatGrad = ctx.createRadialGradient(-2, 2, 2, 0, 5, 15);
+            coatGrad.addColorStop(0, '#ef4444');
+            coatGrad.addColorStop(0.7, '#dc2626');
+            coatGrad.addColorStop(1, '#991b1b');
+
+            ctx.fillStyle = coatGrad;
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.ellipse(0, 6, 12.5, 11.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Plush White Fur Coat Trim down front
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(2.5, -4, 4.2, 16, 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Black Leather Belt & Shiny Brass Buckle
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-11.5, 6, 23, 3.8);
+            ctx.strokeRect(-11.5, 6, 23, 3.8);
+
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(1.5, 5.2, 5.5, 5.4);
+            ctx.strokeRect(1.5, 5.2, 5.5, 5.4);
+
+            // 2. Forward Arm Holding the Leather Reins
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 5.2;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(6, 1);
+            ctx.lineTo(14, 4);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(15, 4.5, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. Expressive Jolly Cartoon Head
+            ctx.fillStyle = '#fed7aa';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.arc(1, -10, 7.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Big Expressive 'Tom & Jerry' Cartoon Eye
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(4.8, -12, 2.5, 3.3, -0.05, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(5.6, -12, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye glint
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(6.0, -12.8, 0.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Fluffy White Eyebrow (bounces excitedly!)
+            const browLift = isExcited ? -2.2 : Math.sin(state.time * 4) * 0.6;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.ellipse(4.5, -15.8 + browLift, 3.2, 1.4, -0.15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Rosy Glow Cheek
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(3.5, -8.5, 2.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 4. Sculpted Flowing White Beard & Big Curly Mustache (with secondary bounce!)
+            ctx.save();
+            ctx.translate(2, -6);
+            ctx.rotate(beardLag);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-7.5, -2);
+            ctx.bezierCurveTo(-10, 6, -3, 13, 3.5, 11.5);
+            ctx.bezierCurveTo(9, 10, 10.5, 3, 7, -1);
+            ctx.quadraticCurveTo(1, 2, -7.5, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Big Jolly "Ho-Ho-Ho" Laughing Mouth
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath();
+            ctx.ellipse(4.5, 1.5, 2.8, isExcited ? 3.2 : 2.1, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Curly Handlebar Mustache
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(4, -2);
+            ctx.quadraticCurveTo(9.5, -3.5, 10.5, 0);
+            ctx.quadraticCurveTo(7.5, 1.5, 3.5, -0.5);
+            ctx.quadraticCurveTo(0, 1.5, -3, 0);
+            ctx.quadraticCurveTo(-2, -3.5, 4, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+
+            // Big Cherry Button Nose (drawn over mustache bridge)
+            ctx.fillStyle = '#f87171';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(7.8, -9.8, 2.7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(7.1, -10.6, 0.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 5. Iconic Plush Santa Hat with Bouncing Pom-Pom
+            const pomBounce = Math.sin(state.time * 6.8 - 1.1) * 2.5;
+            ctx.fillStyle = '#dc2626';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.moveTo(-6.5, -14.5);
+            ctx.lineTo(8.5, -14.5);
+            ctx.bezierCurveTo(6, -26, -4, -28, -11, -23 + pomBounce * 0.4);
+            ctx.quadraticCurveTo(-9, -18, -6.5, -14.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Thick White Fur Hat Band
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(-7.5, -16.8, 17, 4.4, 2.2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Fluffy Pom-Pom
+            ctx.beginPath();
+            ctx.arc(-11.5, -23 + pomBounce * 0.4, 3.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 6. Santa's Hearty Waving Arm (layered in front for dynamic silhouette)
+            const armSwing = Math.sin(santa.waveAngle) * 0.48 - (isExcited ? 0.35 : 0);
+            ctx.save();
+            ctx.translate(-5, 0);
+            ctx.rotate(-0.55 + armSwing);
+
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 7.4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-9, -12);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 4.6;
+            ctx.stroke();
+
+            // Plush White Cuff
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.roundRect(-11.5, -12, 6, 3.6, 1.8);
+            ctx.fill();
+            ctx.stroke();
+
+            // Expressive White Cartoon Mitten with Thumb
+            ctx.beginPath();
+            ctx.arc(-9.5, -14.5, 3.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(-6.2, -13.5, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+            ctx.restore();
+        }
+
+        // ============================================================================
+        // PARACHUTING GIFTS & FALLING SNOW
+        // ============================================================================
+        function updateAndDrawGifts(dt) {
+            for (let i = fallingGifts.length - 1; i >= 0; i--) {
+                const g = fallingGifts[i];
+                g.swayPhase += dt * 3.5;
+                g.y += g.vy * dt;
+
+                // Track live scrolling chimney coordinates so gifts never miss moving rooftops
+                const liveTargetX = g.chimney ? g.chimney.x : g.fallbackX;
+                const liveTargetY = g.chimney ? g.chimney.y : g.fallbackY;
+
+                const sway = Math.sin(g.swayPhase) * 11;
+                g.x += (liveTargetX + sway - g.x) * Math.min(1, dt * 2.4);
+
+                // Check chimney landing
+                if (g.y >= liveTargetY) {
+                    if (g.chimney) {
+                        g.chimney.glowTimer = 1.6;
+                    }
+                    onGiftDelivered();
+                    // Sparkle burst on chimney delivery
+                    for (let k = 0; k < 14; k++) {
+                        const a = (Math.PI * 2 * k) / 14;
+                        stardustParticles.push({
+                            x: liveTargetX,
+                            y: liveTargetY,
+                            vx: Math.cos(a) * 45,
+                            vy: Math.sin(a) * 45 - 20,
+                            size: 2.5,
+                            life: 1,
+                            decay: 1.2,
+                            color: '#fde047'
+                        });
+                    }
+                    fallingGifts.splice(i, 1);
+                    continue;
+                }
+
+                // Draw Festive Parachute + Glowing Gift Box
+                ctx.save();
+                ctx.translate(g.x, g.y);
+
+                // Parachute cords
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(-11, -18);
+                ctx.lineTo(-4, -5);
+                ctx.moveTo(11, -18);
+                ctx.lineTo(4, -5);
+                ctx.stroke();
+
+                // Parachute canopy
+                ctx.fillStyle = 'rgba(254, 243, 199, 0.94)';
+                ctx.beginPath();
+                ctx.arc(0, -18, 12, Math.PI, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // Soft golden aura around gift
+                const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 18);
+                aura.addColorStop(0, 'rgba(253, 224, 71, 0.48)');
+                aura.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, 0, 18, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Gift box
+                ctx.fillStyle = g.color;
+                ctx.fillRect(-6, -6, 12, 12);
+
+                // Ribbon cross
+                ctx.fillStyle = g.ribbon;
+                ctx.fillRect(-1.5, -6, 3, 12);
+                ctx.fillRect(-6, -1.5, 12, 3);
+
+                ctx.restore();
+            }
+        }
+
+        function updateAndDrawSnow(dt) {
+            const snowMult = SNOW_CONFIGS[state.snowLevel].speedMult;
+            const windForce = WIND_CONFIGS[state.windLevel].force;
+
+            for (const f of snowflakes) {
+                f.phase += dt * 1.8;
+                f.y += f.vy * snowMult * dt;
+                f.x += (f.vxDrift + windForce * 32 + Math.sin(f.phase) * 12) * dt;
+
+                if (f.y > state.height + 5) {
+                    f.y = -5;
+                    f.x = Math.random() * state.width;
+                }
+                if (f.x > state.width + 5) f.x = -5;
+                if (f.x < -5) f.x = state.width + 5;
+
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+
+        // ============================================================================
+        // SAPA TV INTEGRATION: loop control, controls, gift counter
+        // ============================================================================
+        const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const claimEl = document.getElementById('skyClaim');
+        const giftN = document.getElementById('giftN');
+        let delivered = 0;
+        function onGiftDelivered() {
+            delivered++;
+            giftN.textContent = delivered;
+            claimEl.hidden = false;
+        }
+        const GIFT_MSGS = ['🎁 Santa dropped a gift!', '📺 A gift for the SAPA TV family!', '✨ Krismasi Njema!', '🎄 Heri ya Krismasi from SAPA TV!'];
+        let giftMsgIdx = 0;
+        function nextGiftMsg() { return GIFT_MSGS[giftMsgIdx++ % GIFT_MSGS.length]; }
+
+        function frame(now) {
+            const dt = Math.min((now - state.lastFrameTime) / 1000, 0.1);
+            state.lastFrameTime = now;
+            state.time += dt;
+            drawSkyAndAurora(dt);
+            drawCityAndSnowyRooftops(dt);
+            updateAndDrawGifts(dt);
+            updateAndDrawSantaTeam(dt);
+            updateAndDrawSnow(dt);
+        }
+        let running = false, raf = 0, inView = true;
+        function tick(now) { if (!running) return; frame(now); raf = requestAnimationFrame(tick); }
+        function start() { if (running || rm) return; running = true; state.lastFrameTime = performance.now(); raf = requestAnimationFrame(tick); }
+        function stop() { running = false; cancelAnimationFrame(raf); }
+        function sync() { (inView && !document.hidden) ? start() : stop(); }
+        function renderStatic() {
+            santa.x = state.width * 0.42;
+            state.time = 2;
+            state.lastFrameTime = performance.now();
+            frame(state.lastFrameTime + 16);
+        }
+
+        document.getElementById('btnGiftDrop').addEventListener('click', (e) => {
+            e.stopPropagation();
+            santa.boostTimer = 1.5;
+            triggerGiftDrop();
+            showToast('🎁 Gift drop + sleigh boost!');
+        });
+        document.getElementById('btnSnow').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.snowLevel = (state.snowLevel + 1) % SNOW_CONFIGS.length;
+            document.getElementById('snowLabel').textContent = SNOW_CONFIGS[state.snowLevel].label;
+            adjustSnowflakes();
+        });
+        document.getElementById('btnWind').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.windLevel = (state.windLevel + 1) % WIND_CONFIGS.length;
+            document.getElementById('windLabel').textContent = WIND_CONFIGS[state.windLevel].label;
+            e.currentTarget.classList.toggle('active', state.windLevel > 0);
+        });
+        document.getElementById('btnAudio').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const playing = audioEngine.toggle();
+            state.audioEnabled = playing;
+            document.getElementById('audioIcon').textContent = playing ? '🔔' : '🔇';
+            document.getElementById('audioLabel').textContent = playing ? 'Sleigh bells' : 'Sound off';
+            e.currentTarget.classList.toggle('active', playing);
+            if (playing) showToast('🔔 Sleigh bells on!');
+        });
+
+        resizeCanvas();
+        santa.x = -120;
+        if (rm) {
+            document.querySelector('.skydock').hidden = true;
+            document.querySelector('.skyhint').hidden = true;
+            renderStatic();
+        }
+        let rzT;
+        new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(() => { resizeCanvas(); if (rm) renderStatic(); }, 120); }).observe(host);
+        new IntersectionObserver((es) => { inView = es[0].isIntersecting; sync(); }, { threshold: 0 }).observe(host);
+        document.addEventListener('visibilitychange', sync);
+        sync();
 })();
 </script>
 </body>
