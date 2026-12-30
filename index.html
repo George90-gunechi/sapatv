@@ -1,47 +1,2764 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SAPA TV page updater</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 20px}</style></head><body>
-<h1>SAPA TV page updater</h1><p>Choose your current <b>index.html</b>. The updated copy downloads automatically. Your original stays unchanged.</p>
-<input type="file" id="f" accept=".html,.htm"><p id="msg" role="status"></p>
-<script>
-function upgrade(h){
-  h=h.replace(/\r\n/g,'\n');
-  function sub(re,to,label){var n=h.replace(re,to);if(n===h&&label)missed.push(label);h=n}
-  var missed=[];
-  // scripts: Santa sky, then elves, sleigh trail, countdown and sky pointer code
-  sub(/<script>(?:(?!<\/script>)[\s\S])*?MAGICAL CHRISTMAS NIGHT SKYLINE[\s\S]*?<\/script>\n?/,'','Santa sky script');
-  sub(/var COL=\[\[[\s\S]*?(?=lights\(\);var rz)/,'','elf drawing code');
-  sub(/\n\s*function ew\(i\)\{.*/,'','elf wrapper');
-  sub(/\n\s*document\.querySelectorAll\('\[data-elf\]'\).*/,'','elf loader');
-  sub(/\n\s*var t;\n\s*var now=new Date\(\)[\s\S]*?\$\('xcd'\)\.textContent=.*?;(?=\n)/,'','countdown');
-  sub(/\n\s*function trail\(\)\{.*/,'','sleigh trail');
-  sub(/var sky=\$\('sky'\),st='';[\s\S]*?(?=\/\* snow: soft sprites)/,'','sky pointer code');
-  // markup
-  sub(/<div id="sky"><canvas[^>]*><\/canvas><\/div>\n?/,'','sky canvas');
-  sub(/<p class="skyhint xm">.*?<\/p>\n?/,'','sky hint');
-  sub(/<a class="skyclaim xm"[\s\S]*?<\/a>\n?/,'','gift button');
-  sub(/<div class="skydock xm"[\s\S]*?<\/div>\n?/,'','sky controls');
-  sub(/<div class="skytoast"[^>]*><\/div>\n?/,'','gift pop-up');
-  sub(/<span class="peek xm"[^>]*><span class="pk"[^>]*><\/span><\/span>/g,'','plan elves');
-  sub(/<span class="say xm"[^>]*>[^<]*<\/span>/g,'','speech bubbles');
-  sub(/<span class="belf [^>]*><\/span>/g,'','banner elves');
-  sub(/ style="position:relative;margin:56px 0 80px"/,'');
-  sub(/<li><a href="#reviews">Reviews<\/a><\/li>(?=<li><a href="#reviews">)/,'');
-  // New Year greeting
-  sub(/<div class="bb-season xm">[\s\S]*?<\/div>/,'<div class="bb-season xm">\n<p class="gr1">Happy New Year 2027!</p>\n<p class="gr2">Heri ya Mwaka Mpya! Thank you for watching with us. Everyone at SAPA TV Kenya wishes you and your family a year full of joy, good health and great entertainment.</p>\n</div>','New Year greeting');
-  // styles: drop Santa/elf rules (and the Santa hat on the logo)
-  h=h.replace(/<style>[\s\S]*?<\/style>/,function(css){
-    var dead=/^\s*(@keyframes (fly|hop|pk|say|wig|twirl|sq|wg|cd|eth|esh|eaL|eaR|efa|etb|ehd|hth|tpw|blk|cute|ewg|hb|ubp|ulb|skpulse)(?![\w-])|\.(elf|dnc|belf|peek|pk|say|eu|es|ua|fa|et|eh|hat2|tip|ey|eel|eer|hp|ubg|ul|skyhint|skydock|skyclaim|skytoast)(?![\w-])|#sky(Cv)?\{|\.noxmas #sky|html:not\(\.noxmas\) \.logo)/;
-    return css.split('\n').filter(function(l){return !dead.test(l)}).join('\n')
-      .replace(/@media\(prefers-reduced-motion:reduce\)\{\.xm,\.xm \*\{animation:none!important\}\.fly.*/,'@media(prefers-reduced-motion:reduce){.xm,.xm *{animation:none!important}}')
-      .replace(/\.noxmas \.bb-mosaic/g,'.bb-mosaic')
-      .replace('padding:250px 0 60px','padding:140px 0 60px').replace('padding:270px 0 56px','padding:170px 0 56px')
-      .replace(/--fd:[^;]*;--fb:[^}]*\}/,'--fd:"Outfit","Trebuchet MS",system-ui,sans-serif;--fb:"Plus Jakarta Sans","Segoe UI",Roboto,Arial,sans-serif}')
-      .replace('</style>','h1,h2,h3,.logo,.gr1,.price,.kv b,.code,.mpesa,.contact .big{font-family:var(--fd)}\n.logo{font-style:normal;font-weight:800}\n</style>');
-  });
-  sub(/family=Fredoka[^"]*?&display=swap/,'family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap','font link');
-  return {html:h,missed:missed};
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b06">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<meta name="google-site-verification" content="HCnlLPNAxucm3_9k22YKaGQU_y3SvtgggWlq4QlHpdM" />
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>SAPA TV Kenya | SAPATV EA Streaming Site: Live Sports &amp; Movies</title>
+<meta name="description" content="SAPA TV (SAPATV, SapaTV, SAPATV EA) is Kenya&#39;s streaming platform for live football, rugby, cricket, movies, TV shows &amp; kids. Holiday deals. Plans from KSH 400.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAPA TV Kenya | SAPATV EA Streaming Site: Live Sports &amp; Movies">
+<meta property="og:description" content="SAPA TV (SAPATV, SapaTV, SAPATV EA) is Kenya&#39;s streaming platform for live football, rugby, cricket, movies, TV shows &amp; kids. Holiday deals. Plans from KSH 400.">
+<meta name="application-name" content="SAPA TV Kenya">
+<meta name="category" content="Video streaming, entertainment">
+<meta name="keywords" content="SAPA TV, SAPATV, SapaTV, sapatv, Sapa TV, SAPATV EA, SapaTV EA, sapatv ea, Sapa TV EA, SAPA TV Kenya, SAPATV Kenya, SapaTV Kenya, sapatvke, sapatvke.co.ke, sapatvea, sapatvea.net, streaming platform, streaming site, streaming app, video streaming Kenya, online TV Kenya, live TV streaming, holiday streaming site, Christmas streaming, Christmas movies, festive season entertainment, live sports streaming, live football streaming, watch football online Kenya, rugby streaming, cricket streaming, movies online, TV shows streaming, kids channels, news channels, Android TV app, Android TV box streaming, mobile TV app, Lipa na M-PESA streaming subscription, monthly streaming subscription, Kenya streaming, East Africa streaming, Nairobi streaming, 1 week free, free week streaming">
+<meta name="author" content="SAPA TV Kenya">
+<meta name="publisher" content="SAPA TV Kenya">
+<meta name="subject" content="SAPA TV (SAPATV, SapaTV, SAPATV EA): streaming platform for live sports, movies and TV shows in Kenya and East Africa">
+<meta name="classification" content="Video streaming, entertainment, live sports, movies">
+<meta name="coverage" content="Kenya, East Africa">
+<meta name="rating" content="general">
+<meta name="format-detection" content="telephone=yes">
+<meta name="apple-mobile-web-app-title" content="SAPA TV">
+<meta name="geo.country" content="KE">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="666">
+<meta property="og:image:alt" content="SAPA TV (SAPATV) streaming app on a phone and TV showing live sports and movies">
+<meta name="twitter:image:alt" content="SAPA TV (SAPATV) streaming app on a phone and TV showing live sports and movies">
+<meta name="theme-color" content="#050b06">
+<link rel="canonical" href="https://sapatvke.co.ke/">
+<link rel="alternate" hreflang="en-KE" href="https://sapatvke.co.ke/">
+<link rel="alternate" hreflang="x-default" href="https://sapatvke.co.ke/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="geo.region" content="KE">
+<meta name="geo.placename" content="Kenya">
+<meta property="og:site_name" content="SAPA TV Kenya">
+<meta property="og:image" content="https://sapatvea.net/wp-content/uploads/2026/07/sapa-mobiletv-min-1024x666.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAPA TV Kenya | SAPATV EA Streaming Site: Live Sports &amp; Movies">
+<meta name="twitter:description" content="SAPA TV (SAPATV, SapaTV, SAPATV EA) is Kenya&#39;s streaming platform for live football, rugby, cricket, movies, TV shows &amp; kids. Holiday deals. Plans from KSH 400.">
+<meta name="twitter:image" content="https://sapatvea.net/wp-content/uploads/2026/07/sapa-mobiletv-min-1024x666.png">
+<link rel="preconnect" href="https://sapatvea.net">
+<meta property="og:url" content="https://sapatvke.co.ke/">
+<meta property="og:locale" content="en_KE">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sapatvke.co.ke/#org","name":"SAPA TV Kenya","alternateName":["SAPA TV","SAPATV","SapaTV","sapatv","Sapa TV","SAPATV EA","SapaTV EA","sapatv ea","Sapa TV EA","SAPA TV East Africa","SAPA TV Kenya","SAPATV Kenya","SapaTV Kenya"],"url":"https://sapatvke.co.ke/","logo":"https://sapatvke.co.ke/icon-512.png","telephone":"+254789535040","email":"sapatvkenya@gmail.com","areaServed":[{"@type":"Country","name":"Kenya"},{"@type":"AdministrativeArea","name":"East Africa"}],"sameAs":["https://www.tiktok.com/@sapatv003","https://sapatvea.net/"],"contactPoint":{"@type":"ContactPoint","telephone":"+254789535040","contactType":"sales","areaServed":"KE","availableLanguage":["English"]},"description":"SAPA TV Kenya is a video streaming platform offering live sports, movies, TV shows, kids and news channels on mobile and Android TV by monthly subscription.","knowsAbout":["Video streaming","Live sports streaming","Movies and TV shows on demand","Android TV streaming app","Streaming platform","Holiday and Christmas streaming","Live football, rugby and cricket streaming"],"keywords":"SAPA TV, SAPATV, SapaTV, sapatv, Sapa TV, SAPATV EA, SapaTV EA, sapatv ea, Sapa TV EA, SAPA TV Kenya, SAPATV Kenya, SapaTV Kenya, sapatvke, sapatvke.co.ke, sapatvea, sapatvea.net, streaming platform, streaming site, streaming app, video streaming Kenya, online TV Kenya, live TV streaming, holiday streaming site, Christmas streaming, Christmas movies, festive season entertainment, live sports streaming, live football streaming, watch football online Kenya, rugby streaming, cricket streaming, movies online, TV shows streaming, kids channels, news channels, Android TV app, Android TV box streaming, mobile TV app, Lipa na M-PESA streaming subscription, monthly streaming subscription, Kenya streaming, East Africa streaming, Nairobi streaming, 1 week free, free week streaming"},{"@type":"WebSite","@id":"https://sapatvke.co.ke/#site","url":"https://sapatvke.co.ke/","name":"SAPA TV Kenya","alternateName":["SAPA TV","SAPATV","SapaTV","sapatv","Sapa TV","SAPATV EA","SapaTV EA","sapatv ea","Sapa TV EA","SAPA TV East Africa","SAPA TV Kenya","SAPATV Kenya","SapaTV Kenya"],"inLanguage":"en-KE","publisher":{"@id":"https://sapatvke.co.ke/#org"},"description":"SAPA TV Kenya: subscription video streaming for live sports, movies, TV shows, kids and news in Kenya and East Africa.","keywords":"SAPA TV, SAPATV, SapaTV, sapatv, Sapa TV, SAPATV EA, SapaTV EA, sapatv ea, Sapa TV EA, SAPA TV Kenya, SAPATV Kenya, SapaTV Kenya, sapatvke, sapatvke.co.ke, sapatvea, sapatvea.net, streaming platform, streaming site, streaming app, video streaming Kenya, online TV Kenya, live TV streaming, holiday streaming site, Christmas streaming, Christmas movies, festive season entertainment, live sports streaming, live football streaming, watch football online Kenya, rugby streaming, cricket streaming, movies online, TV shows streaming, kids channels, news channels, Android TV app, Android TV box streaming, mobile TV app, Lipa na M-PESA streaming subscription, monthly streaming subscription, Kenya streaming, East Africa streaming, Nairobi streaming, 1 week free, free week streaming"},{"@type":"WebPage","@id":"https://sapatvke.co.ke/#page","url":"https://sapatvke.co.ke/","name":"SAPA TV Kenya | SAPATV EA Streaming Site: Live Sports & Movies","description":"SAPA TV (SAPATV, SapaTV, SAPATV EA) is Kenya's streaming platform for live football, rugby, cricket, movies, TV shows & kids. Holiday deals. Plans from KSH 400.","inLanguage":"en-KE","isPartOf":{"@id":"https://sapatvke.co.ke/#site"},"about":[{"@id":"https://sapatvke.co.ke/#app"},{"@type":"Thing","name":"Streaming platform"},{"@type":"Thing","name":"Live sports streaming"}],"keywords":"SAPA TV, SAPATV, SapaTV, sapatv, Sapa TV, SAPATV EA, SapaTV EA, sapatv ea, Sapa TV EA, SAPA TV Kenya, SAPATV Kenya, SapaTV Kenya, sapatvke, sapatvke.co.ke, sapatvea, sapatvea.net, streaming platform, streaming site, streaming app, video streaming Kenya, online TV Kenya, live TV streaming, holiday streaming site, Christmas streaming, Christmas movies, festive season entertainment, live sports streaming, live football streaming, watch football online Kenya, rugby streaming, cricket streaming, movies online, TV shows streaming, kids channels, news channels, Android TV app, Android TV box streaming, mobile TV app, Lipa na M-PESA streaming subscription, monthly streaming subscription, Kenya streaming, East Africa streaming, Nairobi streaming, 1 week free, free week streaming","primaryImageOfPage":{"@type":"ImageObject","url":"https://sapatvea.net/wp-content/uploads/2026/07/sapa-mobiletv-min-1024x666.png"}},{"@type":"SoftwareApplication","@id":"https://sapatvke.co.ke/#app","name":"SAPA TV (SAPATV EA)","alternateName":["SAPA TV","SAPATV","SapaTV","sapatv","Sapa TV","SAPATV EA","SapaTV EA","sapatv ea","Sapa TV EA","SAPA TV East Africa","SAPA TV Kenya","SAPATV Kenya","SapaTV Kenya"],"description":"SAPA TV is a video streaming app and subscription service for live sports, movies, TV shows, kids and news channels on Android phones and Android TV. It is not an online shop and sells no physical goods.","applicationCategory":"EntertainmentApplication","applicationSubCategory":"Video streaming","operatingSystem":"Android, Android TV","image":"https://sapatvea.net/wp-content/uploads/2026/07/sapa-mobiletv-min-1024x666.png","url":"https://sapatvke.co.ke/","publisher":{"@id":"https://sapatvke.co.ke/#org"},"offers":[{"@type":"Offer","name":"Mobile only, 30 days","price":"400","priceCurrency":"KES","availability":"https://schema.org/InStock","url":"https://sapatvke.co.ke/#plans","category":"Subscription"},{"@type":"Offer","name":"Mobile + TV, 30 days","price":"650","priceCurrency":"KES","availability":"https://schema.org/InStock","url":"https://sapatvke.co.ke/#plans","category":"Subscription"},{"@type":"Offer","name":"Mobile + TV combo, 90 days","price":"1700","priceCurrency":"KES","availability":"https://schema.org/InStock","url":"https://sapatvke.co.ke/#plans","category":"Subscription"},{"@type":"Offer","name":"Yearly plan, 12 months plus 2 months free","price":"6800","priceCurrency":"KES","availability":"https://schema.org/InStock","url":"https://sapatvke.co.ke/#plans","category":"Subscription"},{"@type":"Offer","name":"1 week free when you install on both TV and mobile","price":"0","priceCurrency":"KES","availability":"https://schema.org/InStock","url":"https://sapatvke.co.ke/#plans","category":"Free trial"}],"keywords":"SAPA TV, SAPATV, SapaTV, sapatv, Sapa TV, SAPATV EA, SapaTV EA, sapatv ea, Sapa TV EA, SAPA TV Kenya, SAPATV Kenya, SapaTV Kenya, sapatvke, sapatvke.co.ke, sapatvea, sapatvea.net, streaming platform, streaming site, streaming app, video streaming Kenya, online TV Kenya, live TV streaming, holiday streaming site, Christmas streaming, Christmas movies, festive season entertainment, live sports streaming, live football streaming, watch football online Kenya, rugby streaming, cricket streaming, movies online, TV shows streaming, kids channels, news channels, Android TV app, Android TV box streaming, mobile TV app, Lipa na M-PESA streaming subscription, monthly streaming subscription, Kenya streaming, East Africa streaming, Nairobi streaming, 1 week free, free week streaming"},{"@type":"Service","@id":"https://sapatvke.co.ke/#service","name":"SAPA TV streaming subscription","serviceType":"Video streaming subscription","description":"Subscription access to live sports, movies, TV shows, kids and news streaming on mobile and Android TV.","provider":{"@id":"https://sapatvke.co.ke/#org"},"areaServed":[{"@type":"Country","name":"Kenya"},{"@type":"AdministrativeArea","name":"East Africa"}],"url":"https://sapatvke.co.ke/#plans","keywords":"SAPA TV, SAPATV, SapaTV, sapatv, Sapa TV, SAPATV EA, SapaTV EA, sapatv ea, Sapa TV EA, SAPA TV Kenya, SAPATV Kenya, SapaTV Kenya, sapatvke, sapatvke.co.ke, sapatvea, sapatvea.net, streaming platform, streaming site, streaming app, video streaming Kenya, online TV Kenya, live TV streaming, holiday streaming site, Christmas streaming, Christmas movies, festive season entertainment, live sports streaming, live football streaming, watch football online Kenya, rugby streaming, cricket streaming, movies online, TV shows streaming, kids channels, news channels, Android TV app, Android TV box streaming, mobile TV app, Lipa na M-PESA streaming subscription, monthly streaming subscription, Kenya streaming, East Africa streaming, Nairobi streaming, 1 week free, free week streaming"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is SAPA TV?","acceptedAnswer":{"@type":"Answer","text":"SAPA TV, also written SAPATV or SapaTV, is a streaming app for live sports, movies, TV shows, kids and news channels on phone and Android TV."}},{"@type":"Question","name":"Is SAPATV the same as SapaTV and Sapa TV?","acceptedAnswer":{"@type":"Answer","text":"Yes. SAPA TV, SAPATV, SapaTV and Sapa TV all name the same streaming app. This is the SAPA TV Kenya page."}},{"@type":"Question","name":"What can I watch on SAPA TV?","acceptedAnswer":{"@type":"Answer","text":"Live football, rugby and cricket, blockbuster movies, TV shows, kids channels and news."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"Use Lipa na M-PESA: Paybill 630640, Account 199199. Then send the confirmation message to 0789535040."}},{"@type":"Question","name":"How do I get the free week?","acceptedAnswer":{"@type":"Answer","text":"Download the app on both your TV and your mobile. You get 1 week free."}},{"@type":"Question","name":"What do I need to watch on TV?","acceptedAnswer":{"@type":"Answer","text":"An Android TV or an Android TV Box, plus an active Wi-Fi connection."}}]}]}</script>
+<style>
+@keyframes fly{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw + 10%))}}
+@keyframes hop{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-10px) rotate(7deg)}}
+@keyframes pk{0%,10%{transform:translateY(100%)}18%,62%{transform:translateY(0)}72%,100%{transform:translateY(100%)}}
+@keyframes say{0%,16%{transform:scale(0)}22%{transform:scale(1.18)}27%,60%{transform:scale(1)}68%,100%{transform:scale(0)}}
+@keyframes fi{from{opacity:0}}
+@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes gl{0%,100%{opacity:1}22%{opacity:.5;box-shadow:0 0 4px 1px var(--c),0 6px 14px 4px var(--g)}45%{opacity:.95}70%{opacity:.62}85%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes shn{to{left:130%}}
+@keyframes wig{from{transform:translate(-5px,0) rotate(-10deg)}to{transform:translate(5px,-6px) rotate(10deg)}}
+@keyframes twirl{0%,55%,100%{transform:translateY(0) scaleX(1)}68%{transform:translateY(-16px) scaleX(-1)}82%{transform:translateY(-4px) scaleX(1)}}
+@keyframes sq{from{transform:scale(1.05,.93)}to{transform:translateY(-9px) scale(.95,1.07)}}
+@keyframes wg{50%{transform:rotate(-38deg) translateY(-2px)}}
+@keyframes cd{to{transform:translateX(-9%)}}
+@keyframes eth{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes esh{from{transform:rotate(0)}to{transform:rotate(38deg)}}
+@keyframes eaL{from{transform:rotate(8deg)}to{transform:rotate(150deg)}}
+@keyframes eaR{from{transform:rotate(-150deg)}to{transform:rotate(-8deg)}}
+@keyframes efa{from{transform:rotate(-28deg)}to{transform:rotate(30deg)}}
+@keyframes etb{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes ehd{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes hth{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes tpw{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes blk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes cute{from{transform:translateY(0) scale(1.07,.9) rotate(-6deg)}to{transform:translateY(-13px) scale(.94,1.1) rotate(6deg)}}
+@keyframes ewg{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes hb{from{transform:scale(.85)}to{transform:scale(1.3)}}
+@keyframes ubp{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.5;transform:scale(1.25)}}
+@keyframes ulb{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes skpulse{50%{box-shadow:0 0 0 6px rgba(155,226,47,.18),0 6px 26px rgba(108,197,29,.6)}}
+.logo{font-size:26px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:40px;height:40px;border-radius:22%;display:block}
+.logo b{color:var(--green)}
+html:not(.noxmas) .logo{position:relative}
+html:not(.noxmas) .logo:before{content:"";position:absolute;left:-9px;top:-11px;width:28px;height:24px;z-index:1;transform:rotate(-20deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath d='M3 20Q6 2 20 3Q15 8 17 20Z' fill='%23d8232a'/%3E%3Crect x='1' y='17' width='20' height='6' rx='3' fill='%23fff'/%3E%3Ccircle cx='21' cy='4' r='3.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain}
+.noxmas .xm{display:none!important}
+.elf{overflow:visible}
+.dnc{animation:hop .62s ease-in-out infinite alternate}
+.belf{position:absolute;bottom:calc(100% - 4px);width:40px;pointer-events:none}
+.belf.l{left:12px}
+.belf.r{right:12px}
+.belf .elf{display:block;width:100%;height:auto}
+.peek{position:absolute;left:14px;top:-62px;width:56px;height:62px;overflow:hidden;pointer-events:none}
+.pk{animation:pk 7s ease-in-out infinite;animation-delay:var(--d)}
+.pk .elf{display:block;width:56px;height:auto}
+.say{position:absolute;left:76px;top:-46px;background:#fff;color:#b3121a;font:900 12px/1 "Arial Black",sans-serif;padding:7px 11px;border-radius:12px;white-space:nowrap;pointer-events:none;transform-origin:0 100%;animation:say 7s ease-in-out infinite;animation-delay:var(--d)}
+.say:after{content:"";position:absolute;left:8px;bottom:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+@media(prefers-reduced-motion:reduce){.xm,.xm *{animation:none!important}.fly{left:20%}.pk{transform:none!important}.say{transform:none!important}}
+.lts{position:absolute;top:0;left:0;right:0;height:70px;z-index:3;pointer-events:none;animation:fi 1.4s ease both}
+.lts svg{position:absolute;left:0;top:0;width:100%;height:70px;overflow:visible}
+.bulb{position:absolute;width:12px;height:24px;margin-left:-6px;transform-origin:50% 0;rotate:var(--r);animation:sw var(--s) ease-in-out infinite alternate}
+.bulb:before{content:"";position:absolute;left:3px;top:0;width:6px;height:6px;background:#1b2b1d;border-radius:1px}
+.bulb:after{content:"";position:absolute;left:0;top:5px;width:12px;height:18px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.85),transparent 34%),var(--c);box-shadow:0 0 10px 3px var(--c),0 10px 34px 10px var(--g);animation:gl var(--t) ease-in-out infinite;animation-delay:var(--dl)}
+.dnc.v1{animation:wig .7s ease-in-out infinite alternate}
+.dnc.v2{animation:twirl 2.4s ease-in-out infinite}
+.dnc.v3{animation:sq .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+html:not(.noxmas) .logo:hover:before{animation:wg .5s ease-in-out}
+.xr{opacity:0;translate:0 26px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.75,.2,1),transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.xr.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.xr{opacity:1;translate:none}.lay,.stars,.moon{translate:none}}
+.eu{transform-origin:0 0;animation:eth .62s ease-in-out infinite alternate}
+.eu.e2{animation-direction:alternate-reverse}
+.es{transform-origin:0 10px;animation:esh .62s ease-in-out infinite alternate}
+.es.e2{animation-direction:alternate-reverse}
+.ua{transform-origin:0 0;animation:eaL .6s ease-in-out infinite alternate}
+.ua.r{animation-name:eaR}
+.fa{transform-origin:0 0;animation:efa .3s ease-in-out infinite alternate}
+.fa.r{animation-direction:alternate-reverse}
+.et{transform-origin:30px 78px;animation:etb .62s ease-in-out infinite alternate}
+.eh{transform-origin:30px 54px;animation:ehd .62s ease-in-out infinite alternate-reverse}
+.hat2{transform-origin:30px 34px;animation:hth .62s ease-in-out infinite alternate}
+.tip{transform-origin:40px 12px;animation:tpw .62s ease-in-out infinite alternate-reverse;animation-delay:-.2s}
+.ey{transform-origin:30px 42px;animation:blk 4.2s infinite}
+.eh{scale:1.16}
+.dnc{animation:cute .6s var(--bounce) infinite alternate}
+.dnc.v1,.dnc.v3{animation-timing-function:var(--bounce)}
+.eel{transform-origin:17px 45px;animation:ewg 1.4s var(--bounce) infinite alternate}
+.eer{transform-origin:43px 45px;animation:ewg 1.4s var(--bounce) infinite alternate-reverse}
+.hp{transform-box:fill-box;transform-origin:center;animation:hb .7s var(--bounce) infinite alternate}
+@media(prefers-reduced-motion:reduce){.xm *::before,.xm *::after{animation:none!important}}
+.ubg{transform-box:fill-box;transform-origin:center;animation:ubp 1.9s ease-in-out infinite}
+.ul{animation:ulb 1.5s ease-in-out infinite}
+.say{font-weight:600;font-size:13px}
+#pay .xr{opacity:1!important;translate:none!important}
+/* ==========================================================================
+   SAPA TV — facelift inspired by the Hulu redesign (Dylan Opet)
+   Montserrat UI · header that slides solid on scroll · billboard hero with
+   label / title / meta / play + details buttons · uppercase carousel titles ·
+   16:9 tiles with play-on-hover · hover-reveal "rect" tiles · slim footer.
+   Colours and logo are SAPA TV's own: deep green-black, green #6cc51d, lime #9be22f.
+   ========================================================================== */
+:root{--bg:#050b06;--panel:#0c1a0e;--panel2:#112613;--line:#1f4a22;--green:#6cc51d;--lime:#9be22f;--text:#f2f6ee;--mute:#b4c4ac;--amber:#ffc21a;--bounce:cubic-bezier(.4,-.3,.6,1.3);--fd:"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif;--fb:"Montserrat","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 4%}
+h1,h2,h3{font-family:var(--fb);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+section{padding:34px 0}
+button,input,textarea{font-family:var(--fb)}
+/* section titles: small uppercase "carousel title" look */
+section h2{font-size:15px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+section h2:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--green);flex:none}
+.sub{color:var(--mute);max-width:74ch;margin:0 0 18px 14px;font-size:14.5px}
+
+/* ---------- header (transparent over the billboard, slides in solid when you scroll) ---------- */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,box-shadow .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+nav.top:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(5,11,6,.92),rgba(5,11,6,0));pointer-events:none;transition:opacity .3s;z-index:-1}
+nav.top.solid{background:var(--bg);box-shadow:0 1px 0 var(--line),0 12px 30px rgba(0,0,0,.5)}
+nav.top.solid:before{opacity:0}
+nav.top .wrap{max-width:none;display:flex;align-items:center;gap:30px;height:66px}
+.logo{font-family:"Arial Black",Impact,"Segoe UI",sans-serif;font-style:italic;letter-spacing:-.01em;line-height:1.05;font-size:26px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px;flex:none}
+.logo img{width:40px;height:40px;border-radius:22%;display:block}
+.logo b{color:var(--green)}
+nav.top ul{display:flex;gap:6px;list-style:none;margin-right:auto}
+nav.top ul a{display:block;color:#b8c8b0;text-decoration:none;font-weight:600;font-size:14px;padding:22px 12px 19px;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+nav.top ul a:hover{color:#fff}
+nav.top ul a.on{color:#fff;border-bottom-color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:#04130a;font:700 14.5px/1.2 var(--fb);text-decoration:none;padding:11px 22px;border-radius:4px;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--lime)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(242,246,238,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(242,246,238,.25)}
+.btn.ghost:hover{background:rgba(242,246,238,.22)}
+
+/* ---------- featured billboard ---------- */
+.hero{position:relative;isolation:isolate;min-height:min(100svh,900px);display:flex;align-items:flex-end;padding:250px 0 60px;overflow:hidden;background:#030804}
+#sky{position:absolute;inset:0;z-index:-4;overflow:hidden}
+#skyCv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.noxmas #sky{display:none}
+.bb-mosaic{position:absolute;inset:-10% -5% -10% 34%;z-index:-5;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;transform:rotate(-8deg) scale(1.15);opacity:.5}
+.bb-mosaic i{border-radius:6px;background:linear-gradient(135deg,#1c4a20,#07110a) center/cover}
+.noxmas .bb-mosaic i:nth-child(1){background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url("https://sapatvea.net/wp-content/uploads/2026/08/Live-Football-2.png")}
+.noxmas .bb-mosaic i:nth-child(2){background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url("https://sapatvea.net/wp-content/uploads/2026/07/movies.png")}
+.noxmas .bb-mosaic i:nth-child(3){background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url("https://sapatvea.net/wp-content/uploads/2026/07/kids-cartoons.png")}
+.noxmas .bb-mosaic i:nth-child(4){background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url("https://sapatvea.net/wp-content/uploads/2026/07/news.webp")}
+.bb-fade,.bb-fade2{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.bb-fade{background:linear-gradient(90deg,rgba(5,11,6,.95) 0,rgba(5,11,6,.72) 34%,rgba(5,11,6,.12) 66%,transparent 100%);-webkit-mask-image:linear-gradient(transparent 22%,#000 56%);mask-image:linear-gradient(transparent 22%,#000 56%)}
+.bb-fade2{background:linear-gradient(0deg,var(--bg) 0,rgba(5,11,6,.6) 14%,transparent 34%)}
+.hero .lts{top:66px;z-index:0}
+.hero>.wrap{position:relative;z-index:1;max-width:none;display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:28px;align-items:end;pointer-events:none}
+.hero>.wrap a,.hero>.wrap button{pointer-events:auto}
+.bb-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.bb-season{margin-bottom:16px}
+.gr1{font:700 clamp(20px,2.2vw,28px)/1.15 var(--fb);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.gr1 small{font-size:.62em;color:var(--lime);margin-left:10px;font-weight:700}
+.gr2{color:#d6e2d0;font-size:13.5px;max-width:56ch;margin:6px 0 10px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.cd{display:inline-block;background:rgba(108,197,29,.18);box-shadow:inset 0 0 0 1px var(--green);color:#eaffc9;font-weight:700;font-size:13px;padding:6px 14px;border-radius:4px;position:relative;overflow:hidden;animation:pop .6s cubic-bezier(.3,1.6,.5,1) .75s both}
+.cd:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:shn 4.5s ease-in-out 2.2s infinite}
+.skyhint{position:absolute;top:92px;right:4%;z-index:4;background:rgba(5,11,6,.65);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:600;color:#d6e2d0;pointer-events:none}
+/* label → wordmark → episode-style title → description → details → buttons (Hulu order) */
+.tag{order:1;display:inline-flex;align-items:center;gap:8px;font:700 11.5px var(--fb);letter-spacing:.22em;color:#e8f3df;margin-bottom:10px}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero h1{order:2;font:700 clamp(50px,6.2vw,86px)/.95 var(--fd);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--green);margin-left:.14em}
+.hero h1 small{display:block;font:600 clamp(13px,1.4vw,18px) var(--fb);letter-spacing:.16em;color:var(--lime);margin-top:10px;text-transform:uppercase}
+.hero h2{order:3;font-size:clamp(17px,1.7vw,22px);font-weight:700;letter-spacing:0;text-transform:none;color:#fff;margin:16px 0 8px;display:block}
+.hero h2:before{display:none}
+.hero p{order:4;color:#e4ece0;max-width:56ch;margin:0 0 14px;font-size:clamp(14.5px,1.2vw,16.5px);text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.free{order:5;display:inline-block;background:var(--green);color:#04130a;font-weight:800;font-size:12px;letter-spacing:.02em;padding:5px 12px;border-radius:3px;margin-bottom:8px}
+.ke{order:6;font-weight:600;color:#c9d8c1;font-size:13px;margin-bottom:18px}
+.cta{order:7;display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{height:44px;padding:0 18px;font-size:14px;font-weight:700}
+.cta .btn:nth-child(2){background:rgba(242,246,238,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(242,246,238,.3)}
+.cta .btn:nth-child(2):hover{background:rgba(242,246,238,.24)}
+.cta .btn:nth-child(1):before,.cta .btn:nth-child(2):before{content:"\2B07\FE0E";font-size:.95em}
+.cta .btn:nth-child(3):before{content:"\25B6\FE0E";font-size:.75em}
+.cta .btn:nth-child(4):before{content:"\24D8";font-size:1.05em}
+.flag{width:26px;height:18px;vertical-align:middle;margin-right:8px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.bb-art{display:flex;justify-content:flex-end;align-self:end}
+.heroimg{display:block;width:100%;max-width:620px;height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65))}
+.tv{width:100%;max-width:500px;background:#000;border:6px solid #14241a;border-radius:10px;box-shadow:0 18px 50px rgba(108,197,29,.18);padding:12px}
+.tv .live{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin-bottom:10px}
+.tv .live i{background:var(--green);color:#04130a;font-style:normal;padding:1px 7px;border-radius:3px}
+.pitch{height:100px;border-radius:6px;background:repeating-linear-gradient(90deg,#1d5a24 0 38px,#216b29 38px 76px);position:relative;margin-bottom:10px;overflow:hidden}
+.pitch:before{content:"";position:absolute;inset:12px 30px;border:2px solid rgba(255,255,255,.55)}
+.pitch:after{content:"";position:absolute;left:50%;top:12px;bottom:12px;border-left:2px solid rgba(255,255,255,.55)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{aspect-ratio:3/4;border-radius:5px;display:flex;align-items:flex-end;padding:5px;font-size:10px;font-weight:800;color:#fff}
+.t1{background:linear-gradient(160deg,#3f8f1c,#0b1a0c)}.t2{background:linear-gradient(160deg,#3d6650,#0a1a12)}.t3{background:linear-gradient(160deg,#2f89c9,#0b2236)}.t4{background:linear-gradient(160deg,#4a6a3a,#0b140a)}.t5{background:linear-gradient(160deg,#7a8f1c,#161c05)}
+
+/* seasonal scene controls */
+.skydock{position:absolute;right:4%;bottom:20px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.skydock button{display:inline-flex;align-items:center;gap:6px;background:rgba(5,11,6,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 12px;font:600 12px var(--fb);cursor:pointer;transition:background .2s,border-color .2s}
+.skydock button:hover{background:rgba(17,38,19,.9);border-color:var(--green)}
+.skydock button.active{border-color:var(--lime);color:#eaffc7}
+.skyclaim{position:absolute;right:4%;bottom:62px;z-index:4;background:var(--green);color:#04130a;text-decoration:none;font-weight:800;font-size:13px;padding:10px 16px;border-radius:4px;box-shadow:0 8px 26px rgba(108,197,29,.4);animation:skpulse 2.4s ease-in-out infinite;white-space:nowrap}
+.skyclaim[hidden]{display:none}
+.skyclaim:hover{background:var(--lime)}
+@keyframes skpulse{50%{box-shadow:0 0 0 6px rgba(155,226,47,.18),0 8px 30px rgba(108,197,29,.6)}}
+.skytoast{position:absolute;left:50%;bottom:108px;z-index:5;transform:translate(-50%,8px);background:rgba(5,11,6,.9);border:1px solid var(--line);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap}
+.skytoast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- carousels ---------- */
+.rowwrap{position:relative;margin:0 -4%}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 4%;padding:12px 4% 26px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.rowbtn{position:absolute;top:calc(12px + (clamp(250px,25vw,340px) * .5625 / 2) - 22px);width:44px;height:44px;border-radius:50%;z-index:6;border:1px solid var(--line);background:rgba(5,11,6,.82);color:#fff;font-size:26px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s,border-color .2s,transform .2s}
+.rowwrap:hover .rowbtn,.rowbtn:focus-visible{opacity:1}
+.rowbtn:hover{border-color:var(--green);transform:scale(1.08)}
+.rowbtn.l{left:1.4%}.rowbtn.r{right:1.4%}
+.rowwrap:has(.rv) .rowbtn{top:calc(50% - 30px)}
+.rowbtn[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid.row{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--mute);font-size:14.5px}
+.row>.card{flex:0 0 clamp(250px,25vw,340px);scroll-snap-align:start}
+/* channel tiles = 16:9 thumbnail, then title + line underneath */
+#channels .row>.card{position:relative;padding:0;border:0;background:none;border-radius:0}
+#channels .row>.card:before{content:"";display:block;aspect-ratio:16/9;border-radius:4px;background:linear-gradient(135deg,#1c4a20,#07110a);transition:transform .35s,box-shadow .35s}
+#channels .row>.card:nth-child(2):before{background:linear-gradient(135deg,#4a6a1c,#0e1805)}
+#channels .row>.card:nth-child(3):before{background:linear-gradient(135deg,#1d6a64,#061a18)}
+#channels .row>.card:nth-child(4):before{background:linear-gradient(135deg,#3f5a36,#0b1409)}
+#channels .row>.card img{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:0;transition:transform .35s}
+#channels .row>.card:after{content:"LIVE";position:absolute;left:10px;top:10px;z-index:2;background:var(--green);color:#04130a;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:3px}
+#channels .row>.card:nth-child(n+2):after{content:"HD";background:rgba(5,11,6,.7);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+#channels .row>.card h3{font-size:15px;font-weight:700;margin:12px 0 2px;color:#fff}
+#channels .row>.card p{font-size:12.5px;color:var(--mute)}
+/* play button that appears on hover */
+.play{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;opacity:0;transition:opacity .25s;z-index:1;pointer-events:none}
+.play:after{content:"";width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:rgba(5,11,6,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 54% 50%/24px no-repeat}
+@media(hover:none){.play{opacity:.85}.play:after{width:40px;height:40px;background-size:18px}}
+@media(hover:hover){
+  #channels .row>.card:hover .play{opacity:1}
+  #channels .row>.card:hover:before{transform:scale(1.04);box-shadow:0 14px 34px rgba(0,0,0,.7),0 0 0 2px var(--green)}
+  #channels .row>.card:hover img{transform:scale(1.04)}
 }
-document.getElementById('f').onchange=function(e){var file=e.target.files[0];if(!file)return;file.text().then(function(s){
-var r=upgrade(s),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.html],{type:'text/html'}));a.download='index.html';a.click();
-document.getElementById('msg').textContent=r.missed.length?'Downloaded, but these were not found: '+r.missed.join(', '):'Done. All changes applied.'})};
-</script></body></html>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0 14px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:12.5px;font-weight:600;background:var(--panel);transition:background .2s,border-color .2s}
+.chips span:hover{background:var(--panel2);border-color:var(--green)}
+
+/* "rect" tiles: gradient card, description slides up on hover */
+#about .grid{grid-template-columns:repeat(3,1fr)}
+#about .card{position:relative;overflow:hidden;min-height:240px;border:0;border-radius:8px;background:linear-gradient(150deg,#16401a 0,#07110a 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .3s}
+#about .card:nth-child(2){background:linear-gradient(150deg,#2f4a12 0,#0b1405 100%)}
+#about .card:nth-child(3){background:linear-gradient(150deg,#124a44 0,#051512 100%)}
+#about .card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%)}
+#about .card:after{position:absolute;right:16px;top:12px;font-size:56px;opacity:.9;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+#about .card:nth-child(1):after{content:"\1F4FA"}#about .card:nth-child(2):after{content:"\1F4B3"}#about .card:nth-child(3):after{content:"\1F4AC"}
+#about .card h3{position:relative;z-index:2;font-size:22px;color:#fff;margin-bottom:0;transition:transform .35s}
+#about .card p{position:relative;z-index:2;color:#e2eedb;max-width:34ch;max-height:0;opacity:0;transition:max-height .4s,opacity .35s,margin .35s}
+@media(hover:hover){#about .card:hover{transform:translateY(-4px)}#about .card:hover p,#about .card:focus-within p{max-height:90px;opacity:1;margin-top:8px}}
+@media(hover:none){#about .card p{max-height:none;opacity:1;margin-top:8px}}
+
+/* ---------- plans ---------- */
+.plans{background:linear-gradient(var(--bg),#07140a 50%,var(--bg))}
+.banner{position:relative;background:linear-gradient(90deg,#103a14,rgba(16,58,20,.35) 70%,transparent),var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);color:#fff;font-weight:700;font-size:clamp(14px,1.6vw,18px);border-radius:6px;padding:20px 22px;margin-bottom:26px;text-align:left}
+.plans .grid{grid-template-columns:repeat(4,1fr);gap:14px}
+.plan{--ac:#6cc51d;display:flex;flex-direction:column;position:relative;padding:26px 22px 22px;border-radius:8px;background:radial-gradient(120% 50% at 0 0,color-mix(in srgb,var(--ac) 20%,transparent),transparent 62%),var(--panel);border:1px solid var(--line);overflow:visible;transition:transform .25s,border-color .25s}
+.plan:before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;border-radius:8px 8px 0 0;background:var(--ac)}
+.plan:nth-child(2){--ac:#2fb9a0}.plan:nth-child(3){--ac:#9be22f}.plan:nth-child(4){--ac:#ffc21a}
+.plan:hover{transform:translateY(-4px);border-color:var(--ac)}
+.plan .for{font-weight:700;color:#d6e2d0;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.plan .days{font:700 21px var(--fb);margin:6px 0 2px}
+.price{font:800 44px/1 var(--fb);color:#fff;margin:14px 0 6px;letter-spacing:-.02em}
+.price small{font-size:14px;font-weight:700;color:var(--mute);margin-right:6px}
+.plan ul{list-style:none;color:#d3dfcd;font-size:14px;margin:12px 0 20px;flex:1;border-top:1px solid var(--line);padding-top:14px}
+.plan li{margin-bottom:6px}
+.plan li:before{content:"\2713";color:var(--ac);font-weight:900;margin-right:10px}
+.plan .btn{width:100%;height:46px}
+.plan.best{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 16px 44px rgba(155,226,47,.16)}
+.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--lime);color:#04130a;font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 14px;border-radius:99px;white-space:nowrap;z-index:2}
+.bonus{display:inline-block;background:rgba(255,194,26,.14);border:1px solid var(--amber);color:var(--amber);font-weight:800;font-size:12px;padding:3px 10px;border-radius:4px;margin-bottom:4px}
+
+/* ---------- payment + install (static, always readable) ---------- */
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+#pay .card{background:var(--panel);border-radius:8px;padding:26px}
+.mpesa{display:inline-block;background:#fff;color:#0a7a2d;font:900 20px "Arial Black",sans-serif;padding:6px 14px;border-radius:6px;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#030804;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.kv span{color:var(--mute);font-weight:700;font-size:13px}
+.kv b{font:800 28px var(--fb);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.kv button{background:none;border:1px solid var(--green);color:var(--lime);border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:700}
+.kv button:hover{background:rgba(108,197,29,.15)}
+.mob{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#030804;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.mob span{color:var(--mute);font-size:14.5px}
+.instimg{display:block;max-width:150px;border-radius:8px;margin:0 0 14px}
+ol.steps{list-style:none;counter-reset:s;margin:6px 0 0}
+ol.steps li{counter-increment:s;display:flex;gap:12px;margin-bottom:14px}
+ol.steps li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#04130a;font-weight:900;display:grid;place-items:center}
+.code{font:800 30px var(--fb);color:var(--amber);letter-spacing:.06em}
+.dl{display:inline-block;background:#f26b1d;color:#fff;font-weight:800;padding:4px 12px;border-radius:6px;font-size:14px}
+#pay{position:relative;z-index:10}
+#pay,#pay *{animation:none!important;transition:none!important}
+#pay .xr{opacity:1!important;translate:none!important}
+#pay .card:hover{transform:none!important;box-shadow:none!important}
+
+/* ---------- requirements ---------- */
+.req{background:linear-gradient(180deg,#171405,#0b0a03);border:1px solid #5a4300;border-radius:8px;padding:26px}
+.req h2{color:var(--amber)}
+.req h2:before{background:var(--amber)}
+.req .grid{margin-top:14px}
+.req .card{background:#030804;border:0;border-left:4px solid var(--amber);border-radius:6px}
+.req .card h3{color:#fff;font-size:18px}
+.req .card p{color:#fff;font-size:16px;font-weight:600}
+.req em{color:var(--amber);font-style:normal;font-weight:900;text-transform:uppercase}
+
+/* ---------- FAQ ---------- */
+.faq details{max-width:960px;margin:0 0 6px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.faq summary{list-style:none;cursor:pointer;font-weight:600;font-size:clamp(15px,1.5vw,17px);padding:18px 56px 18px 20px;position:relative;transition:background .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:var(--panel2)}
+.faq summary:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-52%);font-size:30px;font-weight:300;line-height:1;color:var(--lime);transition:transform .25s}
+.faq details[open] summary:after{transform:translateY(-52%) rotate(45deg)}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq details p{color:#dbe7d4;padding:16px 20px 20px;font-size:15.5px;margin:0}
+
+/* ---------- reviews ---------- */
+.rvsum{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 10px 14px;font-weight:700}
+.rvsum .big{font:800 42px var(--fb);color:#fff}
+.rvsum .stars{color:var(--amber);font-size:22px;letter-spacing:2px}
+.vcpill{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 14px 14px}
+.vcpill b{color:var(--lime)}
+.vcpill[hidden]{display:none}
+.rv{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4% 26px;scrollbar-width:none}
+.rv::-webkit-scrollbar{display:none}
+.rv .card{flex:0 0 min(330px,82vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.rv .stars{color:var(--amber);letter-spacing:2px;font-size:17px}
+.rv blockquote{color:#e0eadb;font-size:15px;margin-top:8px;font-style:italic}
+.rv blockquote:before{content:"\201C"}.rv blockquote:after{content:"\201D"}
+.rv .who{margin-top:12px;color:#fff;font-weight:700;font-size:13.5px}
+.rvmore{margin:6px 0 22px 14px}
+.rvmore[hidden],#rvmore[hidden]{display:none}
+.rvform{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;max-width:680px;margin-left:14px}
+.rvform label,.rvform legend{display:block;font-weight:700;font-size:13.5px;margin:14px 0 6px;color:#fff}
+.rvform label:first-of-type{margin-top:0}
+.rvform input[type=text],.rvform textarea{width:100%;background:#030804;color:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;font:inherit;font-size:15px}
+.rvform input:focus-visible,.rvform textarea:focus-visible,.starpick input:focus-visible+label{outline:2px solid var(--lime);outline-offset:2px}
+.rvform textarea{min-height:110px;resize:vertical}
+.rvform fieldset{border:0;padding:0}
+.starpick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.starpick input{position:absolute;opacity:0;pointer-events:none}
+.starpick label{margin:0;font-size:30px;line-height:1;color:#2d4a2f;cursor:pointer;font-weight:400}
+.starpick input:checked~label,.starpick label:hover,.starpick label:hover~label{color:var(--amber)}
+.rvactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rvnote{color:var(--mute);font-size:13px;margin-top:12px}
+.rverr{color:#ff9a8a;font-size:14px;margin-top:10px;min-height:1em}
+
+/* ---------- contact + footer ---------- */
+.contact{padding:60px 0;border-top:1px solid var(--line);background:radial-gradient(800px 280px at 50% 0,rgba(108,197,29,.16),transparent 70%),#07120a}
+.contact .wrap{display:flex;flex-direction:column;align-items:flex-start}
+.contact .big{display:inline-block;background:var(--green);color:#04130a;text-decoration:none;font:800 clamp(18px,2.4vw,24px)/1.2 var(--fb);padding:15px 28px;border-radius:4px;margin:6px 0 20px;transition:background .2s}
+.contact .big:hover{background:var(--lime)}
+.cl{display:flex;flex-wrap:wrap;gap:12px 30px;color:var(--mute)}
+.cl a{color:#fff;font-weight:600}
+footer{padding:28px 0 70px;color:#7f9279;font-size:12.5px;background:var(--bg);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.flinks{order:2;display:flex;flex-wrap:wrap;gap:10px 26px;margin-left:auto}
+.flinks a{color:#9fb396;text-decoration:none;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}
+.flinks a:hover{color:#fff}
+footer span{order:1}
+footer strong{order:3;flex:1 1 100%;color:var(--lime);font-weight:700;margin-top:4px}
+footer span+strong+span,footer .vcpill{order:4}
+footer .vcpill{margin:0}
+
+/* seasonal snow toggle */
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.snowbtn{position:fixed;left:14px;bottom:14px;z-index:20;background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:600 12.5px var(--fb);cursor:pointer}
+.snowbtn:hover{background:var(--panel2)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){.plans .grid{grid-template-columns:repeat(2,1fr)}#about .grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .hero{padding:270px 0 56px;min-height:0}
+  .hero>.wrap{grid-template-columns:minmax(0,1fr)}
+  .bb-art{justify-content:center}.tv,.heroimg{max-width:520px}
+  .two{grid-template-columns:1fr}
+  #about .grid{grid-template-columns:1fr}
+  #about .card{min-height:170px}
+  .rowbtn{display:none}
+}
+@media(max-width:860px){
+  html{scroll-padding-top:110px}
+  nav.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:6px 12px}
+  nav.top .btn{margin-left:auto}
+  nav.top ul{order:3;flex:0 0 100%;margin:0;overflow-x:auto;gap:8px;padding:2px 0 12px;scrollbar-width:none}
+  nav.top ul::-webkit-scrollbar{display:none}
+  nav.top ul a{white-space:nowrap;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;background:rgba(5,11,6,.6)}
+  nav.top ul a.on{border-color:var(--green);background:rgba(108,197,29,.18)}
+  .hero .lts{top:104px}
+  .skyhint{top:128px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;padding:4px 12px}
+}
+@media(max-width:700px){
+  .plans .grid{grid-template-columns:1fr}
+  .cta .btn{flex:1 1 100%}
+  .skydock button b{display:none}.skydock button{padding:8px 11px;font-size:15px}
+  .skyclaim{bottom:62px;font-size:12px;padding:8px 12px}
+  .skytoast{bottom:110px;max-width:92vw;white-space:normal;text-align:center}
+  .flinks{margin-left:0;flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skyclaim{animation:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kenya" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect width="60" height="11" fill="#000"/><rect y="13" width="60" height="14" fill="#bb0000"/><rect y="29" width="60" height="11" fill="#006600"/><path d="M22 5L38 35M38 5L22 35" stroke="#fff" stroke-width="1.3"/><ellipse cx="30" cy="20" rx="7" ry="11.5" fill="#bb0000"/><ellipse cx="30" cy="20" rx="7" ry="11.5" fill="none" stroke="#000" stroke-width="1"/><ellipse cx="30" cy="20" rx="4.5" ry="8" fill="#fff"/><ellipse cx="30" cy="20" rx="2.6" ry="5" fill="#000"/><ellipse cx="30" cy="20" rx="1.1" ry="2.4" fill="#bb0000"/></symbol></svg>
+<nav class="top"><div class="wrap">
+<a class="logo" href="#home" aria-label="SAPA TV home"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABYAFgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5/wDhf4Cg1G0TWtajL27n/R7ckgOAfvN7Z6Dv9K9XtbO2tYhDa28MEajAWNAoH5VPZWkdpZwWsKhY4Y1jQDsAMVNsNeXPEuTPhMXjZ4mo5N6dEV9lGyrGw13HgH4X6/4w019StJrSztFcxpJcFsyMOu0KDwOmfWlGpKbtEypU51pcsFdnn+yjZXq2o/A3xlbLutpdLvfZJ2Q/+PKB+tchrngjxZooZtS0C/ijXrIsfmJ/30mRVSdSO6NKmFr09ZQa+RzGyjZVjbnOOcdaNhrP25zcxX2VFdWdtdRGG6t4Z42GCsiBgfzq7sNGw0e3Gp21TPG/ih4Cg060fWtFjKW6H/SLcEkICfvL7Z6jt9KK9evbSO7s57WZQ0c0bRuD3BGKK6KeMSVpHvYLOVCny1tWi9spdlWNg9KNg9K8D258xzlcJzXt3gH4UaPrngzTNZGs6xaXNzDvcQTKEVskHAx7eteM7B6V9Ifs9agLv4ex2hb57G5khI9FJ3j/ANC/Su7L5RqVeWXY9fJYUq1dwqK+n+RQ/wCFaeLdOGdB+I+ppjpHdAuv/oRH6UhvPjJ4fy11YaX4kt16tAdkpH0G0/8AjprzvUPHvjvQ/EN/aHXp5Gt7qSMpPGki8MR0I6Y9K9N+EPj/AFzxbezWWoaRB5cEe6S8gJVVPZSpzyeeh7dK6qWIo1J8kW4v+vU9LD4nC1ansqblCXrdfqZUOt/Dvxrf/wBleKvDn9i6y52j7QnlOWPQCVcHPoGAz71ieNvghdWkUl54YvGvY1Bb7JcYEuPRWHDH2IH1rqv2h20yfQrPShZx3OuXk6pYhV/eoN3zEHrg5247k+1bfj7xM3gvwHAss4l1eS3W3gyclpQgDSH2HX64HetJqD51V+z1Wn9M1q0aM3UjiLPlSfMtHr0fmfLJjKkhhgg4IPak2VZK5OTkk9Sepo2D0rw/bnyPOVtlFWdg9KKPbhzljZRsqxso2V4/tzm5ivsr1T9nHVRa+Ir7R5Gwl7CJYx/tx9f/AB1j/wB815nsq/4e1GbRdcs9VtuZLWUSBem4d1/EZH410YXG+xrRm+h1YHFfV8RCp2f4dT1H4i/DHVdc+IRvNNWOKxvkWS5uGIxC4+Vvl6kkAEe+eldhfXnhz4XeD0ghTLc+VDkebdS92J/megHHoKb4l+JOjafpls+ln+1NQvY1a1tYeT83Tfjp9Op9O9YOm6Gunu/j34k3iPeLg29q3Kwd1UL3f0UdOpyeR9K5UqdSTw+snq30iv66fofWv2FKrOWFs5PVye0V/Wtvv0I/Ddk2m/avib4+k23rrm0tiOYFP3VVT/ERwB2BJPJOPJvGviG/8Va9Lql6doPyQQg5WGPso/mT3NafxA8W3/i7VPPmzDZREi2ts5CD+8fVj3P4CuZ2V4OLzCMv3dN+6uvVvuz5vHY6M17Gk/cWt+sn3f6FfZRsqxso2Vwe3PM5ivsoqxsoo9uHMWNlGyrGyrOl6bd6pqENhYwma5mbaiA4z369hjvXkxquTUVq2YRbk1FK7ZnbKNld/P8ACvxTDavcOthhFLMouOQAPpj9awPCnhnUvE13LbaYId0UfmO0r7VAJwOcHn/CuueGxMJxpyg05bK251TweJhOMJQactlbcj8G+IrrwvqL31nZ2NxKy7c3EW4r7qQQR7+tQ+Jtf1fxHffa9VujKV4jjUbUjHoq9vr1NXPFnhbU/DNzBBqQhzOhdGicspAOCM4HPT862tN+GHiPUNOt7+GTT1iuI1lTfOQcMMjPy9a1gsbO+Gin7urX+ZrGnjZp4aKfu6tf5nB7KXZ7V0ninwhrfhoRvqdughkJVJon3oT1xnsfrWtH8MfEz6YuoKlnsaHzghmO/G3OMbevtmso4bFSm4KDut1bYyjg8TKbgqbut1Y4TZS7K6bQPCN/rOkyapFd6fa2scvkl7qcx/NgHHQ+tXbz4f6rbWNzeC/0idbeJ5nSG6LNtX72Bt7dKUcPiJQ54wdtxRwmIlDnUHbc4vZRVjZRXJ7c5OcsbK3fAesQeHvFFtqdzGzwIGSTb94KwxkfSsPTbiHUNOtr62cPDcwpLGw6FWAI/nW34Y1P+xNXj1D7HDebFZfKlOFORjNcOFxLo4iMm+WzWtr2s+3X0DDVXSrxk3y2a1te1vI9T1DSNB8bpc6hoPiG6iu2UCQQ3LbM4wA8RPAOMcY/Gqfwv0S/03wTq9xbQg6ldNLHCNwUZTKLye27cax5fiU8VvKNK8PWNhcSLgygg/Q4CjOPesrVPG15d+GIdDt7QWaR7MzRztvbbyc8DqeTX1s84yyNX6xzXmoy+FNJt7WveztfXz6n1M8zy+NX297zSeyaTb7XvZ76+fU6z4q6VeXXw80+8vYtt/p4jNx8wbG4BX5HXnaa0r7TrXVPhVpdne6pHpkRt7Ym4kxgEAYHJHX61wGm+NLq28LXGgXVmt9FMsimWWdtwDfgc4PIpur+MJ9R8IW/h17CKOOFIlEwkJJ2Y7Y74qJZ5gHKpVvdzppNO/xLo2kt11RnLNsE3Oru5QSad910bS7dTtfEVxpOtWWgeELLUo9UlNzD58sbBsRxKSzMR0JAx+NdYE1ceMA4gA0gWWzd5g/1u/P3euMcV4f4N1w+G9UfUEso7uQxGNA7ldmSMngH0xU//CV6n/wln9v75M+d5n2bzm8vGMbfpj2p4fibDqKqVPicldK+kVtdtO/V23KocQUElUqfE2tF0itrtp36+Z0L61YeD5db8L3lheSRSXxuIngdAQjbWUfN9MVHqvj7R7iy1mO20q+jn1OExsXlQohK4yAOnXJ9TXN+M9dPiXVE1B7KO1kWIRsEctuwSQeQPXFYmyvIxGfVac5U6Ek4K6WnTXur9WjysRnNWE5U6Ek4a206a9/VlbZRS6lcQ6fp1zf3LBIbaF5ZGPQKoJP8qK8zD0MRiE3Sg3bsebRw9aum6cW7HgnwJ+K9lo9hH4Y8TzGK0jOLO8ILCIE58t8c7cng9s4PHT6C0+7stQtlubC8t7uFhlZIZFdT+Ioor3eMctoYaaxFLRzeq6ep7/FGX0aElXp6OW/b1LGyjZRRXwvOz5C7F2UmyiijnYXYbKNlFFHOwuw2VBf3dlp9s1zf3lvaQqMtJNIqKPxNFFbYde0qxg9mzWhH2lRRfU+fPjt8V7LV7CXwx4YmM1pIQLy8AKiUA58tM87cjk98YHHUoor9xy3L6OAw6pUVpv5t92fruAwVLBUVTpLT8W/M/9k=" alt="SAPA TV logo" width="40" height="40">SAPA <b>TV</b></a>
+<ul><li><a href="#channels">Channels</a></li><li><a href="#plans">Plans</a></li><li><a href="#pay">Pay</a></li><li><a href="#install">Install</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn" href="https://wa.me/254789535040?text=Hello%21%20I%20want%20to%20try%20SAPA%20TV%20free%20for%201%20week." target="_blank" rel="noopener">Get 1 week free</a>
+</div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58d55"/><stop offset=".62" stop-color="#c58d55"/><stop offset=".62" stop-color="#a8733f"/><stop offset="1" stop-color="#a8733f"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cf48"/><stop offset=".6" stop-color="#f6cf48"/><stop offset=".6" stop-color="#dba521"/><stop offset="1" stop-color="#dba521"/></linearGradient><linearGradient id="cf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8333c"/><stop offset=".6" stop-color="#e8333c"/><stop offset=".6" stop-color="#c4202a"/><stop offset="1" stop-color="#c4202a"/></linearGradient><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset=".7" stop-color="#dbe7f7"/><stop offset="1" stop-color="#dbe7f7"/></linearGradient><radialGradient id="rg"><stop offset="0" stop-color="#ff4040" stop-opacity=".85"/><stop offset="1" stop-color="#ff4040" stop-opacity="0"/></radialGradient><radialGradient id="lg"><stop offset="0" stop-color="#9eeeff" stop-opacity=".75"/><stop offset="1" stop-color="#9eeeff" stop-opacity="0"/></radialGradient><radialGradient id="pg"><stop offset="0" stop-color="#9ff3ff" stop-opacity=".9"/><stop offset="1" stop-color="#c69bff" stop-opacity="0"/></radialGradient><linearGradient id="lc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9eeeff" stop-opacity=".28"/><stop offset="1" stop-color="#9eeeff" stop-opacity="0"/></linearGradient><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98048"/><stop offset=".5" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5a3719"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee4550"/><stop offset="1" stop-color="#a8121b"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#9eeeff" stop-opacity=".4"/><stop offset="1" stop-color="#9eeeff" stop-opacity="0"/></radialGradient><radialGradient id="fg" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#fb9"/><stop offset=".97" stop-color="#fb9"/><stop offset=".97" stop-color="#fca"/><stop offset="1" stop-color="#fca"/></radialGradient><radialGradient id="ag0" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#63c46e"/><stop offset=".97" stop-color="#63c46e"/><stop offset=".97" stop-color="#8be28f"/><stop offset="1" stop-color="#8be28f"/></radialGradient><radialGradient id="ag1" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#55b9d6"/><stop offset=".97" stop-color="#55b9d6"/><stop offset=".97" stop-color="#7fd8ee"/><stop offset="1" stop-color="#7fd8ee"/></radialGradient><radialGradient id="ag2" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#f27fb6"/><stop offset=".97" stop-color="#f27fb6"/><stop offset=".97" stop-color="#ffa6cf"/><stop offset="1" stop-color="#ffa6cf"/></radialGradient><radialGradient id="ag3" cx=".55" cy="1" r=".46"><stop offset="0" stop-color="#a47be0"/><stop offset=".97" stop-color="#a47be0"/><stop offset=".97" stop-color="#c7a0f5"/><stop offset="1" stop-color="#c7a0f5"/></radialGradient><linearGradient id="ds0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a63ff"/><stop offset=".6" stop-color="#7a63ff"/><stop offset=".6" stop-color="#5b47d6"/><stop offset="1" stop-color="#5b47d6"/></linearGradient><linearGradient id="ds1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fcfc0"/><stop offset=".6" stop-color="#2fcfc0"/><stop offset=".6" stop-color="#20a79c"/><stop offset="1" stop-color="#20a79c"/></linearGradient><linearGradient id="ds2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e65ac0"/><stop offset=".6" stop-color="#e65ac0"/><stop offset=".6" stop-color="#bf3d9d"/><stop offset="1" stop-color="#bf3d9d"/></linearGradient><linearGradient id="ds3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8cff"/><stop offset=".6" stop-color="#4a8cff"/><stop offset=".6" stop-color="#2f6bd6"/><stop offset="1" stop-color="#2f6bd6"/></linearGradient><linearGradient id="uf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3dcf2"/><stop offset=".6" stop-color="#d3dcf2"/><stop offset=".6" stop-color="#9aa9cf"/><stop offset="1" stop-color="#9aa9cf"/></linearGradient><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35d9a9"/><stop offset=".6" stop-color="#35d9a9"/><stop offset=".6" stop-color="#1fae86"/><stop offset="1" stop-color="#1fae86"/></linearGradient><linearGradient id="ub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fe8ff" stop-opacity="0"/></linearGradient><radialGradient id="esh" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient><linearGradient id="ev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><pattern id="est" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="7" height="3.5" fill="#cc0000"/><rect y="3.5" width="7" height="3.5" fill="#eeeeee"/></pattern></defs></svg>
+<header class="hero" id="home">
+<div class="bb-mosaic" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="sky"><canvas id="skyCv" aria-hidden="true"></canvas></div>
+<div class="bb-fade"></div><div class="bb-fade2"></div>
+<div class="lts" id="lights" aria-hidden="true"></div>
+<div class="wrap">
+<div class="bb-copy">
+<div class="bb-season xm">
+<p class="gr1">Merry Christmas<small>&amp; a Happy New Year</small></p>
+<p class="gr2">Krismasi Njema na Heri ya Mwaka Mpya from everyone at SAPA TV Kenya. Season’s greetings to you and your family.</p>
+<span class="cd" id="xcd"></span>
+</div>
+<div class="tag">CATALOGUE</div>
+<h1>SAPA<span>TV</span><small>Kenya streaming app</small></h1>
+<h2>Your ultimate streaming app</h2>
+<p>SAPA TV Kenya brings all your favourite channels into one place. Stream live sports, action-packed movies, TV shows and non-stop entertainment on your screens, anytime, anywhere.</p>
+<div class="free">1 week free when you download the app on both TV and mobile</div>
+<div class="ke"><svg class="flag" aria-hidden="true"><use href="#kenya"/></svg>Proudly Kenyan</div>
+<div class="cta">
+<a class="btn" href="https://mob.sapatv.xyz/r01" target="_blank" rel="noopener">Download mobile app</a>
+<a class="btn" href="https://stb.sapatv.xyz/r01" target="_blank" rel="noopener">Download TV app</a>
+<a class="btn ghost" href="#plans">See plans</a>
+<a class="btn ghost" href="#install">How to install</a>
+</div>
+</div>
+<div class="bb-art"><img class="heroimg" src="https://sapatvea.net/wp-content/uploads/2026/07/sapa-mobiletv-min-1024x666.png" alt="SAPA TV Kenya app on a TV and a phone" width="1024" height="666" fetchpriority="high" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+<div class="tv" aria-hidden="true">
+<div class="live"><i>LIVE</i> SPORTS</div>
+<div class="pitch"></div>
+<div class="tiles">
+<div class="tile t1">MOVIES</div><div class="tile t2">TV SHOWS</div><div class="tile t3">KIDS</div><div class="tile t4">NEWS</div><div class="tile t5">ENTERTAINMENT</div>
+</div>
+</div></div>
+</div>
+<p class="skyhint xm">Tap the sky to steer Santa and drop a gift 🎁</p>
+<a class="skyclaim xm" id="skyClaim" href="https://wa.me/254789535040?text=Hello%21%20I%20want%20to%20try%20SAPA%20TV%20free%20for%201%20week." target="_blank" rel="noopener" hidden>🎁 <b id="giftN">0</b> delivered · Claim 1 week free →</a>
+<div class="skydock xm" role="group" aria-label="Scene controls">
+<button type="button" id="btnGiftDrop"><span aria-hidden="true">🎁</span><b>Drop gift</b></button>
+<button type="button" id="btnSnow" class="active"><span aria-hidden="true">❄️</span><b id="snowLabel">Snow: Light</b></button>
+<button type="button" id="btnWind"><span aria-hidden="true">🌬️</span><b id="windLabel">Wind: Calm</b></button>
+<button type="button" id="btnAudio"><span id="audioIcon" aria-hidden="true">🔇</span><b id="audioLabel">Sound off</b></button>
+</div>
+<div class="skytoast" id="skyToast" role="status" aria-live="polite"></div>
+</header>
+
+<section id="channels"><div class="wrap">
+<h2>Available content and channels</h2>
+<p class="sub">Sport for the match-day crowd, movies and shows for the evenings, all in one app.</p>
+<div class="rowwrap"><button type="button" class="rowbtn l" aria-label="Scroll left" hidden>&#8249;</button><div class="grid row">
+<div class="card"><img src="https://sapatvea.net/wp-content/uploads/2026/08/Live-Football-2.png" alt="Live sports" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span><h3>Live sports</h3><p>Football, rugby, cricket and more.</p></div>
+<div class="card"><img src="https://sapatvea.net/wp-content/uploads/2026/07/movies.png" alt="Movies and entertainment" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span><h3>Entertainment</h3><p>Blockbuster movies, TV shows and general entertainment.</p></div>
+<div class="card"><img src="https://sapatvea.net/wp-content/uploads/2026/07/kids-cartoons.png" alt="Kids cartoons" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span><h3>Kids</h3><p>Cartoons and children’s channels.</p></div>
+<div class="card"><img src="https://sapatvea.net/wp-content/uploads/2026/07/news.webp" alt="News channels" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span><h3>News</h3><p>Stay up to date with news channels.</p></div>
+</div><button type="button" class="rowbtn r" aria-label="Scroll right">&#8250;</button></div>
+<div class="chips"><span>Live Sports</span><span>Movies</span><span>TV Shows</span><span>Kids</span><span>News</span><span>Entertainment</span></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>SAPA TV Kenya: streaming for Kenya and East Africa</h2>
+<p class="sub">SAPA TV (also written SAPATV or SapaTV) is one streaming app for live football, rugby and cricket, blockbuster movies, TV shows, kids and news. Watch on your phone, Android TV or an Android TV Box.</p>
+<div class="grid">
+<div class="card"><h3>One app, many channels</h3><p>Live sports, movies, TV shows, kids and news in a single app.</p></div>
+<div class="card"><h3>Pay with M-PESA</h3><p>Plans start at KSH 400 and are paid through Lipa na M-PESA Paybill 630640.</p></div>
+<div class="card"><h3>Local support</h3><p>Call or WhatsApp 0789535040 for activation and help.</p></div>
+</div>
+</div></section>
+
+<section class="plans" id="plans"><div class="wrap">
+<h2>Subscription plans</h2>
+<p class="sub">Pick the plan that fits how you watch. Prices are in Kenya shillings.</p>
+<div class="banner" style="position:relative;margin:56px 0 80px">🎁 1 WEEK FREE when you download the app on both TV and mobile<span class="belf l xm" data-elf="1"></span><span class="belf r xm" data-elf="2"></span></div>
+<div class="grid">
+<div class="card plan"><span class="peek xm" aria-hidden="true" style="--d:-0.0s"><span class="pk" data-elf="0"></span></span><span class="say xm" aria-hidden="true" style="--d:-0.0s">Ho ho ho!</span>
+<div class="for">Mobile only</div><div class="days">30 days</div>
+<div class="price"><small>KSH</small>400</div>
+<ul><li>Watch on your phone</li><li>Valid for 30 days</li></ul>
+<a class="btn" href="https://wa.me/254789535040?text=Hello%21%20I%20want%20the%20Mobile%20Only%20plan%20%2830%20days%2C%20KSH%20400%29." target="_blank" rel="noopener">Choose Mobile</a>
+</div>
+<div class="card plan"><span class="peek xm" aria-hidden="true" style="--d:-1.6s"><span class="pk" data-elf="1"></span></span><span class="say xm" aria-hidden="true" style="--d:-1.6s">Phone + TV fun!</span>
+<div class="for">Mobile + TV</div><div class="days">30 days</div>
+<div class="price"><small>KSH</small>650</div>
+<ul><li>Watch on phone and TV</li><li>Valid for 30 days</li></ul>
+<a class="btn" href="https://wa.me/254789535040?text=Hello%21%20I%20want%20the%20Mobile%20%2B%20TV%20plan%20%2830%20days%2C%20KSH%20650%29." target="_blank" rel="noopener">Choose Mobile + TV</a>
+</div>
+<div class="card plan"><span class="peek xm" aria-hidden="true" style="--d:-3.2s"><span class="pk" data-elf="2"></span></span><span class="say xm" aria-hidden="true" style="--d:-3.2s">90 days of cheer!</span>
+<div class="for">Mobile + TV combo</div><div class="days">90 days</div>
+<div class="price"><small>KSH</small>1,700</div>
+<ul><li>Watch on phone and TV</li><li>Valid for 90 days</li></ul>
+<a class="btn" href="https://wa.me/254789535040?text=Hello%21%20I%20want%20the%20Mobile%20%2B%20TV%20Combo%20plan%20%2890%20days%2C%20KSH%201%2C700%29." target="_blank" rel="noopener">Choose Combo</a>
+</div>
+<div class="card plan best"><span class="peek xm" aria-hidden="true" style="--d:-4.8s"><span class="pk" data-elf="3"></span></span><span class="say xm" aria-hidden="true" style="--d:-4.8s">+2 months free!</span>
+<span class="ribbon">BEST VALUE</span>
+<div class="for">Yearly plan</div><div class="days">12 months</div>
+<span class="bonus">+ 2 MONTHS FREE</span>
+<div class="price"><small>KSH</small>6,800</div>
+<ul><li>Watch on phone and TV</li><li>12 months plus 2 months free</li></ul>
+<a class="btn" href="https://wa.me/254789535040?text=Hello%21%20I%20want%20the%20Yearly%20plan%20%2812%20months%20%2B%202%20months%20free%2C%20KSH%206%2C800%29." target="_blank" rel="noopener">Choose Yearly</a>
+</div>
+</div>
+</div></section>
+
+<section id="pay"><div class="wrap two">
+<div class="card">
+<h2>Payment method</h2>
+<div class="mpesa">LIPA NA M-PESA</div>
+<div class="kv"><span>PAYBILL</span><b id="pb">630640</b><button type="button" data-copy="630640">Copy</button></div>
+<div class="kv"><span>ACCOUNT</span><b id="ac">199199</b><button type="button" data-copy="199199">Copy</button></div>
+<p class="sub" style="margin:14px 0 0">After payment, send the M-PESA confirmation message to <strong>0789535040</strong> for activation.</p>
+</div>
+<div class="card" id="install">
+<h2>How to install SAPA TV</h2>
+<div class="mob"><strong>On your phone</strong><span>Tap below to download the SAPA TV mobile app.</span><a class="btn" href="https://mob.sapatv.xyz/r01" target="_blank" rel="noopener">Download mobile app</a></div>
+<div class="mob"><strong>On your TV</strong><span>Tap below for the SAPA TV app for Android TV and TV boxes, or follow the Downloader steps.</span><a class="btn" href="https://stb.sapatv.xyz/r01" target="_blank" rel="noopener">Download TV app</a></div>
+<p style="font-weight:700;margin:0 0 6px">Using the Downloader app on your TV</p>
+<img class="instimg" src="https://sapatvea.net/wp-content/uploads/2026/07/install-sapa-smart-tv-215x300.jpg" alt="Installing on Smart TV" loading="lazy" onerror="this.remove()">
+<ol class="steps">
+<li><div>On your TV, go to the Play Store and download the <span class="dl">Downloader</span> app.</div></li>
+<li><div>Open the Downloader app and go to the URL/Code field.</div></li>
+<li><div>Write the code: <span class="code">830749</span></div></li>
+<li><div>Click <strong>GO</strong> and follow the on-screen instructions to download and install SAPA TV.</div></li>
+</ol>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="req">
+<h2>Important requirements</h2>
+<div class="grid">
+<div class="card"><h3>Internet connection</h3><p>An active Wi-Fi connection is <em>mandatory</em> to stream content smoothly.</p></div>
+<div class="card"><h3>Device compatibility</h3><p>For TV streaming, this app <em>strictly</em> requires an Android TV or an Android TV Box.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="faq" style="padding-top:0"><div class="wrap">
+<h2>Quick answers</h2>
+<details><summary>What is SAPA TV?</summary><p>SAPA TV, also written SAPATV or SapaTV, is a streaming app for live sports, movies, TV shows, kids and news channels on phone and Android TV.</p></details>
+<details><summary>Is SAPATV the same as SapaTV and Sapa TV?</summary><p>Yes. SAPA TV, SAPATV, SapaTV and Sapa TV all name the same streaming app. This is the SAPA TV Kenya page.</p></details>
+<details><summary>What can I watch on SAPA TV?</summary><p>Live football, rugby and cricket, blockbuster movies, TV shows, kids channels and news.</p></details>
+<details><summary>How do I pay?</summary><p>Use Lipa na M-PESA: Paybill 630640, Account 199199. Then send the confirmation message to 0789535040.</p></details>
+<details><summary>How do I get the free week?</summary><p>Download the app on both your TV and your mobile. You get 1 week free.</p></details>
+<details><summary>What do I need to watch on TV?</summary><p>An Android TV or an Android TV Box, plus an active Wi-Fi connection.</p></details>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+<h2>Client testimonials</h2>
+<p class="sub">Already watching SAPA TV? Tell other Kenyan viewers what you think of the channels, the streams and the support.</p>
+<div class="rvsum" id="rvsum" aria-live="polite"></div>
+<p class="vcpill" id="vcpill" hidden>Total visits: <b class="vc">0</b></p>
+<div class="rowwrap"><button type="button" class="rowbtn l" aria-label="Scroll reviews left" hidden>&#8249;</button><div class="rv row" id="rvlist" aria-live="polite"></div><button type="button" class="rowbtn r" aria-label="Scroll reviews right" hidden>&#8250;</button></div>
+<p class="rvmore"><button type="button" class="btn ghost" id="rvmore" hidden>Show all reviews</button></p>
+<form class="rvform" id="rvform" novalidate>
+<h3 style="font-size:20px;color:var(--lime);margin-bottom:12px">Leave a review or comment</h3>
+<label for="rvname">Your name</label>
+<input type="text" id="rvname" maxlength="40" autocomplete="name" placeholder="e.g. Brian, Nairobi">
+<fieldset><legend>Your rating</legend>
+<div class="starpick" role="radiogroup" aria-label="Rating out of 5">
+<input type="radio" name="rate" id="r5" value="5"><label for="r5" title="5 stars">&#9733;</label>
+<input type="radio" name="rate" id="r4" value="4"><label for="r4" title="4 stars">&#9733;</label>
+<input type="radio" name="rate" id="r3" value="3"><label for="r3" title="3 stars">&#9733;</label>
+<input type="radio" name="rate" id="r2" value="2"><label for="r2" title="2 stars">&#9733;</label>
+<input type="radio" name="rate" id="r1" value="1"><label for="r1" title="1 star">&#9733;</label>
+</div></fieldset>
+<label for="rvtext">Your comment</label>
+<textarea id="rvtext" maxlength="400" placeholder="What do you watch most? How are the streams and support?"></textarea>
+<input type="text" id="rvbot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<div class="rverr" id="rverr" role="alert"></div>
+<div class="rvactions">
+<button type="submit" class="btn" id="rvsend">Post my review</button>
+<button type="button" class="btn ghost" id="rvwa">Send on WhatsApp instead</button>
+</div>
+<p class="rvnote">Your review appears here straight away. We never publish phone numbers.</p>
+</form>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Contact details</h2>
+<a class="big" href="https://wa.me/254789535040" target="_blank" rel="noopener">Call / WhatsApp 0789535040</a>
+<div class="cl">
+<a href="tel:+254789535040">0789535040</a>
+<a href="mailto:sapatvkenya@gmail.com">sapatvkenya@gmail.com</a>
+<span>TikTok: <strong>sapatv003</strong></span>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="flinks"><a href="#channels">Channels</a><a href="#plans">Plans</a><a href="#pay">Pay</a><a href="#install">Install</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+<span>Barani Communication Ltd</span>
+<strong>Stream more. Pay less. Enjoy the best!</strong>
+<span><svg class="flag" aria-hidden="true"><use href="#kenya"/></svg>Proudly Kenyan</span>
+<span class="vcpill" hidden id="vcfoot">Visits: <b class="vc">0</b></span>
+</div></footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.getAttribute('data-copy'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    try{navigator.clipboard.writeText(v).then(done,fallback)}catch(e){fallback()}
+    function fallback(){var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(t)}
+  });
+});
+
+/* ===== Live visits + testimonials. Fill in the value below (see setup guide). ===== */
+(function(){
+  var FIREBASE_URL="https://sapatv-ke-default-rtdb.firebaseio.com";   /* e.g. https://sapatv-ke-default-rtdb.firebaseio.com */
+  var COUNT_ONCE_PER_DAY=true;                  /* false = count every page load */
+  var $=function(i){return document.getElementById(i)};
+  var FB=/^https:\/\//.test(FIREBASE_URL)?FIREBASE_URL.replace(/\/$/,''):'';
+  var list=$('rvlist'),sum=$('rvsum'),more=$('rvmore'),all=false,store={};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function stars(r){return '\u2605'.repeat(r)+'\u2606'.repeat(5-r)}
+  function ok(v){return v&&typeof v.name==='string'&&typeof v.text==='string'&&v.rating>=1&&v.rating<=5&&typeof v.ts==='number'}
+  function render(data){
+    var a=Object.keys(data||{}).map(function(k){return data[k]}).filter(ok).sort(function(x,y){return y.ts-x.ts});
+    if(!a.length){sum.textContent='';list.innerHTML='<div class="card"><h3>Be the first to review</h3><p>No reviews yet. Share your experience with SAPA TV using the form below.</p></div>';more.hidden=true;return}
+    var avg=a.reduce(function(t,v){return t+v.rating},0)/a.length;
+    sum.innerHTML='<span class="big">'+avg.toFixed(1)+'</span><span class="stars" aria-label="'+avg.toFixed(1)+' out of 5">'+stars(Math.round(avg))+'</span><span>'+a.length+' review'+(a.length>1?'s':'')+'</span>';
+    list.innerHTML=(all?a:a.slice(0,6)).map(function(v){var r=v.rating|0;return '<div class="card"><div class="stars" aria-label="'+r+' out of 5 stars">'+stars(r)+'</div><blockquote>'+esc(v.text)+'</blockquote><div class="who">'+esc(v.name)+'</div></div>'}).join('');
+    more.hidden=a.length<=6||all;
+  }
+  function setVC(v){if(typeof v!=='number')return;$('vcpill').hidden=false;$('vcfoot').hidden=false;document.querySelectorAll('.vc').forEach(function(e){e.textContent=v.toLocaleString('en-KE')})}
+  function load(){
+    fetch(FB+'/testimonials.json').then(function(r){return r.json()}).then(function(d){store=d||{};render(store)}).catch(function(){});
+    fetch(FB+'/stats/visits.json').then(function(r){return r.json()}).then(setVC).catch(function(){});
+  }
+  more.addEventListener('click',function(){all=true;render(store)});
+  var form=$('rvform'),err=$('rverr');
+  function read(){
+    var name=$('rvname').value.trim()||'Anonymous',text=$('rvtext').value.trim(),rate=(form.querySelector('input[name=rate]:checked')||{}).value;
+    if(!rate){err.textContent='Please choose a star rating.';return null}
+    if(text.length<5){err.textContent='Please write a short comment.';return null}
+    err.textContent='';return {name:name.slice(0,40),rating:+rate,text:text.slice(0,400),ts:Date.now()};
+  }
+  $('rvwa').addEventListener('click',function(){var v=read();if(!v)return;
+    window.open('https://wa.me/254789535040?text='+encodeURIComponent('SAPA TV review\nName: '+v.name+'\nRating: '+v.rating+'/5\nComment: '+v.text),'_blank','noopener')});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var v=read();if(!v||$('rvbot').value)return;
+    if(!FB){err.textContent='Live reviews are not switched on yet. Please use the WhatsApp button.';return}
+    var last=+(localStorage.getItem('sapa_rv_ts')||0);
+    if(Date.now()-last<600000){err.textContent='Thanks! You already sent a review a moment ago.';return}
+    var btn=$('rvsend');btn.disabled=true;btn.textContent='Sending...';
+    fetch(FB+'/testimonials.json',{method:'POST',body:JSON.stringify(v)}).then(function(r){
+      if(!r.ok)throw 0;
+      try{localStorage.setItem('sapa_rv_ts',String(Date.now()))}catch(x){}
+      form.reset();err.style.color='var(--lime)';err.textContent='Thank you! Your review is now live.';load();
+    }).catch(function(){err.style.color='';err.textContent='Could not send right now. Please try again or use WhatsApp.'}).then(function(){btn.disabled=false;btn.textContent='Post my review'});
+  });
+  if(!FB){render({});return}
+  var key='sapa_v',day=new Date().toISOString().slice(0,10),seen=''; try{seen=localStorage.getItem(key)||''}catch(x){}
+  if(!COUNT_ONCE_PER_DAY||seen!==day){
+    fetch(FB+'/stats.json',{method:'PATCH',body:JSON.stringify({visits:{'.sv':{increment:1}}})}).then(function(r){if(r.ok){try{localStorage.setItem(key,day)}catch(x){}}}).then(load).catch(load);
+  } else load();
+  var t;function soon(){clearTimeout(t);t=setTimeout(load,300)}
+  try{['/stats.json','/testimonials.json'].forEach(function(p){var es=new EventSource(FB+p);es.addEventListener('put',soon);es.addEventListener('patch',soon);es.onerror=function(){es.close()}})}catch(x){}
+  setInterval(load,45000);
+})();
+</script>
+<button type="button" class="snowbtn xm" id="snowbtn" aria-pressed="true">&#10052; Snow: on</button>
+<script>
+(function(){
+  var H=document.documentElement;
+  if(Date.now()>=new Date(2027,0,7).getTime()){H.classList.add('noxmas');return}
+  var $=function(i){return document.getElementById(i)};
+  var COL=[['#1f9d3a','#d8232a'],['#d8232a','#1f9d3a'],['#12a39a','#ffc21a'],['#7b3fc9','#1f9d3a']],HR=['#d9692a','#6e3a1c','#e8b04a','#b04a2a'];
+  /* ---- elf: jointed legs/arms, blinking eyes, floppy hat with swinging tip ---- */
+  var SKN=['#ffa6cf','#8be28f','#c7a0f5','#7fd8ee'],SKD=['#f27fb6','#63c46e','#a47be0','#55b9d6'],BLB=['#ffe36b','#ff7ad9','#7cf0ff','#9bff8a'];
+  function ant(x1,y1,cx,cy,x2,y2,c,sd){var p='M'+x1+' '+y1+'Q'+cx+' '+cy+' '+x2+' '+y2;return '<path d="'+p+'" stroke="'+sd+'" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle class="ubg" cx="'+x2+'" cy="'+y2+'" r="6.4" fill="'+c+'" opacity=".35"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="'+c+'"/><circle cx="'+(x2-.9)+'" cy="'+(y2-.9)+'" r="1" fill="#fff" opacity=".85"/>'}
+  function elf(i,dance){var k0=i%4,a=COL[k0][0],b=COL[k0][1],SK=SKN[k0],SD=SKD[k0],bc=BLB[k0],bc2=BLB[(k0+2)%4],cy=k0==3,SH='url(#esh)',G='#ffd700',
+    CROWN='M15 36Q17 10 32 5Q44 2 52 13L47 16Q40 12 37 16Q38 28 45 36z',TORSO='M17 58q0-6 6-6h14q6 0 6 6v12H17z',VEST='M17 70H43V76L39.5 80L36.5 77L33 80L30 77L27 80L23.5 77L20.5 80L17 76z',COLLAR='M19.5 52.4L22.5 56.6L26 53L30 58L34 53L37.5 56.6L40.5 52.4V50.8H19.5z';
+    function leg(x,k){return '<g transform="translate('+x+',77)"><g class="eu '+k+'"><path d="M-4.5 0h9l-1 11h-7z" fill="url(#est)"/><g class="es '+k+'"><path d="M-3.4 10h6.8l-.8 10h-5.2z" fill="url(#est)"/><path d="M-5 20q-2 3 0 5h8q4 0 6-5q-3 1-5 0z" fill="'+b+'"/><path d="M-5 20q-2 3 0 5h8q4 0 6-5q-3 1-5 0z" fill="'+SH+'"/><rect x="-4.4" y="18.8" width="8.8" height="2.6" rx="1.3" fill="#000" opacity=".28"/></g></g></g>'}
+    function arm(x,s,k){var up='M0 -1Q'+(9*s)+' 6 '+(10*s)+' 14',fo='M0 0Q'+(3*s)+' 6 '+(2*s)+' 11';
+      return '<g transform="translate('+x+',58)"><g class="ua '+k+'"><path d="'+up+'" stroke="'+a+'" stroke-width="6.2" fill="none" stroke-linecap="round"/><path d="'+up+'" stroke="#000" stroke-opacity=".16" stroke-width="2.2" fill="none" stroke-linecap="round" transform="translate('+(-1.4*s)+',.6)"/>'+
+      '<g transform="translate('+(10*s)+',14)"><g class="fa '+k+'"><path d="'+fo+'" stroke="'+a+'" stroke-width="5.8" fill="none" stroke-linecap="round"/><path d="'+fo+'" stroke="#000" stroke-opacity=".16" stroke-width="2" fill="none" stroke-linecap="round" transform="translate('+(-1.3*s)+',.6)"/><circle cx="'+(2*s)+'" cy="12.5" r="3.7" fill="'+SK+'"/><circle cx="'+(2*s)+'" cy="12.5" r="3.7" fill="'+SH+'"/>'+(k=='r'&&i%2==0?'<g transform="translate('+(2*s)+',20)"><path class="hp" d="M0 4C-6 -1-3-7 0-3C3-7 6-1 0 4z" fill="#ff5f9e"/></g>':'')+'</g></g></g></g>'}
+    return '<svg class="elf'+(dance?' dnc v'+(i%4):'')+'" style="animation-delay:-'+(i*.17)+'s" viewBox="0 0 60 100" aria-hidden="true">'+leg(25,'')+leg(35,'e2')+
+    '<g class="et"><path d="'+TORSO+'" fill="'+a+'"/><path d="'+TORSO+'" fill="'+SH+'"/><circle cx="30" cy="56.8" r="1.3" fill="'+G+'"/><circle cx="30" cy="61.4" r="1.4" fill="'+G+'"/>'+
+    '<path d="'+VEST+'" fill="'+a+'"/><path d="'+VEST+'" fill="url(#ev)"/><rect x="17" y="66" width="26" height="4" fill="#222"/><rect x="26.5" y="65" width="7" height="6" rx=".7" fill="none" stroke="'+G+'" stroke-width="1.4"/><rect x="31.2" y="67.6" width="1.6" height=".9" fill="'+G+'"/>'+
+    '<path d="'+COLLAR+'" fill="#eee"/><path d="'+COLLAR+'" fill="'+SH+'"/></g>'+
+    arm(19,-1,'')+arm(41,1,'r')+
+    '<g class="eh"><g class="eel"><path d="M18 42L4 33Q4 40 10 47L17 49z" fill="'+SK+'"/><path d="M16 42L8.5 37.5Q8.5 41 12 44.5z" fill="'+SD+'"/><circle cx="13" cy="49.4" r="1.2" fill="#800000"/></g><g class="eer"><path d="M42 42L56 33Q56 40 50 47L43 49z" fill="'+SK+'"/><path d="M44 42L51.5 37.5Q51.5 41 48 44.5z" fill="'+SD+'"/><circle cx="47" cy="49.4" r="1.2" fill="#800000"/></g>'+
+    '<ellipse cx="30" cy="43" rx="12" ry="14.2" fill="'+SK+'"/><ellipse cx="30" cy="43" rx="12" ry="14.2" fill="'+SH+'"/>'+
+    '<ellipse cx="22.2" cy="49" rx="3" ry="2" fill="#f00" opacity=".16"/><ellipse cx="37.8" cy="49" rx="3" ry="2" fill="#f00" opacity=".16"/>'+
+    (cy?'<g class="ey"><circle cx="30" cy="43.4" r="3.6" fill="#222"/><circle cx="28.8" cy="42.2" r="1.1" fill="#fff"/></g><path d="M25.4 38.8q4.6-2.4 9.2 0" stroke="#800000" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+       :'<g class="ey"><circle cx="25.6" cy="43.4" r="2.6" fill="#222"/><circle cx="34.4" cy="43.4" r="2.6" fill="#222"/><circle cx="24.7" cy="42.5" r=".85" fill="#fff"/><circle cx="33.5" cy="42.5" r=".85" fill="#fff"/></g><path d="M22.4 39.2q3-1.9 6-.4M31.6 38.8q3-1.5 6 .4" stroke="#800000" stroke-width="1.9" fill="none" stroke-linecap="round"/>')+
+    '<path d="M28.2 48.4q1.8-2 3.6 0" stroke="#222" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M25.4 51h9.2q-.5 4.4-4.6 4.4t-4.6-4.4z" fill="#c00"/><path d="M25.5 51h9q-.1 1.5-.5 2.1h-8q-.4-.6-.5-2.1z" fill="#fff"/>'+
+    '<g class="hat2">'+ant(28,11,23,1,21,-8,bc,SD)+ant(37,8,41,-2,46,-10,bc2,SD)+'<path d="'+CROWN+'" fill="'+a+'"/><path d="'+CROWN+'" fill="'+SH+'"/><path d="M32 5Q44 2 52 13L47 16Q40 12 37 16Q36 10 32 5z" fill="#000" opacity=".14"/><rect x="13" y="31" width="34" height="7" rx="3.5" fill="#eee"/><rect x="13" y="31" width="34" height="7" rx="3.5" fill="'+SH+'"/><g class="tip"><circle cx="51" cy="15" r="3.9" fill="'+G+'"/><circle cx="51" cy="15" r="3.9" fill="'+SH+'"/><circle cx="51.8" cy="15.2" r="1" fill="#ff8c00"/><rect x="51.3" y="15.8" width=".9" height="2.6" fill="#ff8c00"/></g></g></g></svg>'}
+  lights();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(lights,200)});
+  function ew(i){return '<span class="ew" style="--sd:-'+(i*.17)+'s;animation-delay:'+(.9+i*.14)+'s">'+elf(i,1)+'</span>'}
+  document.querySelectorAll('[data-elf]').forEach(function(e){var i=+e.getAttribute('data-elf');e.innerHTML=elf(i,e.classList.contains('belf'))});
+  var t;
+  var now=new Date(),y=now.getFullYear(),xm=new Date(y,11,25);
+  var d=Math.ceil((xm-new Date(y,now.getMonth(),now.getDate()))/864e5);
+  t=d>1?d+' days to Christmas':d==1?'Christmas is tomorrow!':d==0?'It\u2019s Christmas Day!':'Happy New Year '+(y+1)+'!';
+  $('xcd').textContent='\uD83C\uDF84 '+t;
+  /* ===== v2 helpers + snow + reveal ===== */
+  function trail(){var o='';for(var q=0;q<16;q++)o+='<circle class="tr" cx="'+(-2-Math.random()*6)+'" cy="'+(58+Math.random()*40)+'" r="'+(1+Math.random()*1.6).toFixed(1)+'" fill="'+(q%3?'#ffd66b':'#fff')+'" style="animation-delay:-'+(q*.09).toFixed(2)+'s"/>';return o}
+  function lights(){var el=$('lights'),W=el.clientWidth||innerWidth,sw=Math.max(3,Math.round(W/230)),sag=22,n=6,P=[['#ff3b3b','rgba(255,59,59,.22)'],['#ffc21a','rgba(255,194,26,.22)'],['#3ddc5f','rgba(61,220,95,.2)'],['#4db3ff','rgba(77,179,255,.22)'],['#ff7ad9','rgba(255,122,217,.2)']],d='M0 4',b='',k=0;
+    for(var i=0;i<sw;i++){var x0=i*W/sw,x1=(i+1)*W/sw,cx=(x0+x1)/2,cy=4+2*sag;d+='Q'+cx+' '+cy+' '+x1+' 4';
+      for(var j=1;j<=n;j++){var t=j/(n+1),u=1-t,x=u*u*x0+2*u*t*cx+t*t*x1,y=u*u*4+2*u*t*cy+t*t*4,ang=Math.atan2(2*u*(cy-4)+2*t*(4-cy),2*u*(cx-x0)+2*t*(x1-cx))*57.3,p=P[k++%5];
+        b+='<i class="bulb" style="left:'+x.toFixed(1)+'px;top:'+(y-1).toFixed(1)+'px;--c:'+p[0]+';--g:'+p[1]+';--r:'+(ang*.35).toFixed(1)+'deg;--s:'+(2.6+Math.random()*2).toFixed(1)+'s;--t:'+(2.2+Math.random()*3.2).toFixed(1)+'s;--dl:-'+(Math.random()*5).toFixed(1)+'s"></i>'}}
+    el.innerHTML='<svg aria-hidden="true"><path d="'+d+'" fill="none" stroke="#1f3a24" stroke-width="1.8"/></svg>'+b}
+  var btn=$('snowbtn'),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(rm){btn.hidden=true;return}
+  var sky=$('sky'),st='';
+  sky.addEventListener('pointermove',function(e){var r=sky.getBoundingClientRect();sky.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);sky.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)});
+  sky.addEventListener('pointerleave',function(){sky.style.setProperty('--px',0);sky.style.setProperty('--py',0)});
+  for(var a=0;a<48;a++)st+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*78).toFixed(1)+'%;--s:'+(1+Math.random()*1.7).toFixed(1)+'px;--d:'+(2+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*5).toFixed(1)+'s"></i>';
+  
+  /* snow: soft sprites, 3D depth (size, speed, opacity, drift all scale with depth) */
+  var spr=document.createElement('canvas');spr.width=spr.height=32;var g=spr.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);
+  var c=document.createElement('canvas');c.className='snow xm';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  var x=c.getContext('2d'),W,Hh,F=[],on=true,raf,last=0;
+  function size(){W=c.width=innerWidth;Hh=c.height=innerHeight}size();addEventListener('resize',size);
+  for(var q=0;q<(innerWidth<600?85:140);q++){var z=Math.pow(Math.random(),1.7);F.push({x:Math.random()*W,y:Math.random()*Hh,z:z,s:3+z*17,v:.3+z*1.7,a:.22+z*.5,w:.3+z*1.3,p:Math.random()*6})}
+  function step(now){var dt=Math.min(40,now-(last||now))/16.7;last=now;x.clearRect(0,0,W,Hh);
+    var wind=Math.sin(now/4200)*.5+Math.sin(now/1300)*.15;
+    F.forEach(function(f){f.p+=.012*dt;f.y+=f.v*dt;f.x+=(Math.sin(f.p)*f.w+wind*(.4+f.z*1.6))*dt;
+      if(f.y>Hh+20){f.y=-20;f.x=Math.random()*W}if(f.x>W+20)f.x=-20;if(f.x<-20)f.x=W+20;
+      x.globalAlpha=f.a*(.88+.12*Math.sin(f.p*3));x.drawImage(spr,f.x-f.s/2,f.y-f.s/2,f.s,f.s)});
+    x.globalAlpha=1;raf=requestAnimationFrame(step)}
+  raf=requestAnimationFrame(step);
+  btn.addEventListener('click',function(){on=!on;btn.setAttribute('aria-pressed',on);btn.innerHTML='&#10052; Snow: '+(on?'on':'off');
+    if(on){c.style.display='';last=0;raf=requestAnimationFrame(step)}else{cancelAnimationFrame(raf);c.style.display='none'}});
+  /* gentle staggered reveal on scroll */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,k=Array.prototype.indexOf.call(el.parentNode.children,el);setTimeout(function(){el.classList.add('in')},Math.min(k,5)*90)})},{threshold:.1});
+    document.querySelectorAll('section h2,section .sub,.banner,.grid>.card,.req,details,.rvform,.chips,.two>.card').forEach(function(e){if(e.closest('#pay'))return;e.classList.add('xr');io.observe(e)})}
+})();
+</script>
+<script>
+(function(){
+        if (document.documentElement.classList.contains('noxmas') || Date.now() >= new Date(2027, 0, 7).getTime()) return;
+
+        /**
+         * ============================================================================
+         * MAGICAL CHRISTMAS NIGHT SKYLINE ANIMATION
+         * Features:
+         * - Multi-layered parallax snowy skyline with flickering warm windows & smoke
+         * - Aurora Borealis dynamic light ribbons & glowing full moon
+         * - Santa's Sleigh with waving Santa, joyful Elves, overflowing gift sack,
+         *   and 5 galloping reindeer led by glowing-nosed Rudolph
+         * - Interactive sky clicks to steer Santa & parachute glowing gifts to chimneys
+         * - Synthesized Web Audio API sleigh bells & festive celesta chimes
+         * ============================================================================
+         */
+
+        const host = document.getElementById('sky');
+        const canvas = document.getElementById('skyCv');
+        const ctx = canvas.getContext('2d');
+
+        // Application State
+        const state = {
+            width: 1200,
+            height: 640,
+            dpr: Math.min(window.devicePixelRatio || 1, 2),
+            time: 0,
+            lastFrameTime: performance.now(),
+            snowLevel: 0, // 0: Light, 1: Cozy, 2: Blizzard
+            windLevel: 0, // 0: Calm, 1: Breezy, 2: Gusty
+            audioEnabled: false,
+            controlsVisible: true,
+            autoGiftTimer: 0
+        };
+
+        const TV_COLORS = ['#7dd3fc', '#86efac', '#e0f2fe']; // windows lit by a TV
+
+        // Snow & Wind Configurations
+        const SNOW_CONFIGS = [
+            { label: 'Snow: Light', count: 75, speedMult: 0.75 },
+            { label: 'Snow: Cozy', count: 180, speedMult: 1.0 },
+            { label: 'Snow: Blizzard', count: 380, speedMult: 1.65 }
+        ];
+
+        const WIND_CONFIGS = [
+            { label: 'Wind: Calm', force: 0.35 },
+            { label: 'Wind: Breezy', force: 1.45 },
+            { label: 'Wind: Gusty', force: 3.1 }
+        ];
+
+        // ============================================================================
+        // WEB AUDIO API - SYNTHESIZED SLEIGH BELLS & FESTIVE CHIMES
+        // ============================================================================
+        class FestiveAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.bellInterval = null;
+                this.melodyStep = 0;
+                // Jingle Bells & festive pentatonic notes (Hz)
+                this.notes = [
+                    659.25, 659.25, 659.25, 0,
+                    659.25, 659.25, 659.25, 0,
+                    659.25, 783.99, 523.25, 587.33, 659.25, 0, 0, 0,
+                    698.46, 698.46, 698.46, 698.46,
+                    698.46, 659.25, 659.25, 659.25,
+                    659.25, 587.33, 587.33, 659.25, 587.33, 0, 783.99, 0
+                ];
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggle() {
+                this.init();
+                this.isPlaying = !this.isPlaying;
+                if (this.isPlaying) {
+                    this.startLoop();
+                    this.playMagicSparkle();
+                } else {
+                    this.stopLoop();
+                }
+                return this.isPlaying;
+            }
+
+            playSleighBell(volume = 0.04) {
+                if (!this.isPlaying || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // Metallic jingle overtones
+                const freqs = [2637, 3136, 3951, 4698];
+                freqs.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f + (Math.random() * 40 - 20), now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(volume / (i + 1.5), now + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                });
+            }
+
+            playChimeNote(freq) {
+                if (!this.isPlaying || !this.ctx || !freq) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const overtone = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                overtone.type = 'sine';
+                overtone.frequency.setValueAtTime(freq * 2, now);
+
+                const overtoneGain = this.ctx.createGain();
+                overtoneGain.gain.setValueAtTime(0.18, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+                osc.connect(gain);
+                overtone.connect(overtoneGain);
+                overtoneGain.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                overtone.start(now);
+                osc.stop(now + 0.9);
+                overtone.stop(now + 0.9);
+            }
+
+            playMagicSparkle() {
+                if (!this.isPlaying || !this.ctx) return;
+                const sparkleNotes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+                sparkleNotes.forEach((freq, idx) => {
+                    setTimeout(() => this.playChimeNote(freq), idx * 55);
+                });
+            }
+
+            startLoop() {
+                this.stopLoop();
+                this.bellInterval = setInterval(() => {
+                    if (!this.isPlaying) return;
+                    // Rhythmic sleigh bells every step
+                    this.playSleighBell(this.melodyStep % 2 === 0 ? 0.045 : 0.025);
+                    // Gentle music box melody
+                    const note = this.notes[this.melodyStep % this.notes.length];
+                    if (note > 0) {
+                        this.playChimeNote(note);
+                    }
+                    this.melodyStep++;
+                }, 310);
+            }
+
+            stopLoop() {
+                if (this.bellInterval) {
+                    clearInterval(this.bellInterval);
+                    this.bellInterval = null;
+                }
+            }
+        }
+
+        const audioEngine = new FestiveAudioEngine();
+
+        // ============================================================================
+        // SCENE ENTITIES & GENERATORS
+        // ============================================================================
+        let stars = [];
+        let snowflakes = [];
+        let cityLayers = [];
+        let chimneys = [];
+        let smokeParticles = [];
+        let stardustParticles = [];
+        let fallingGifts = [];
+        let streetlamps = [];
+        let pineTrees = [];
+
+        // Santa & Sleigh State
+        const santa = {
+            x: -250,
+            y: 160,
+            prevY: 160,
+            vy: 0,
+            pitch: 0,
+            baseY: 160,
+            targetY: null,
+            targetTimer: 0,
+            speed: 115,
+            scale: 1,
+            waveAngle: 0,
+            boostTimer: 0,
+            tossTimer: 0,
+            squash: 0
+        };
+
+        // Helper for safe rounded rectangles across all browsers
+        function drawRoundRectPath(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+                ctx.roundRect(x, y, w, h, radius);
+            } else {
+                ctx.moveTo(x + radius, y);
+                ctx.arcTo(x + w, y, x + w, y + h, radius);
+                ctx.arcTo(x + w, y + h, x, y + h, radius);
+                ctx.arcTo(x, y + h, x, y, radius);
+                ctx.arcTo(x, y, x + w, y, radius);
+                ctx.closePath();
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('skyToast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function resizeCanvas() {
+            const prevWidth = state.width || host.clientWidth;
+            const prevHeight = state.height || host.clientHeight;
+
+            state.width = host.clientWidth || 1200;
+            state.height = host.clientHeight || 640;
+            state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = Math.floor(state.width * state.dpr);
+            canvas.height = Math.floor(state.height * state.dpr);
+            canvas.style.width = `${state.width}px`;
+            canvas.style.height = `${state.height}px`;
+
+            ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+            // Responsive scale for Santa's sleigh team so it looks proportional on mobile & desktop
+            santa.scale = Math.max(0.58, Math.min(1.08, state.width / 1180));
+            santa.baseY = Math.max(95, Math.min(state.height * 0.24, 210));
+            // keep the sleigh's lane below the greeting text so it never flies behind it
+            const gt = host.querySelector('.gtxt');
+            if (gt) {
+                const gb = gt.getBoundingClientRect().bottom - host.getBoundingClientRect().top;
+                santa.baseY = Math.max(santa.baseY, Math.min(gb + 58, state.height * 0.5));
+            }
+            if (santa.targetY === null) {
+                santa.y = santa.baseY;
+                santa.prevY = santa.baseY;
+            } else {
+                santa.targetY = Math.max(65, Math.min(state.height * 0.45, santa.targetY * (state.height / prevHeight)));
+            }
+
+            generateStars();
+            adjustSnowflakes();
+            generateCitySkyline();
+        }
+
+        function generateStars() {
+            const count = Math.floor((state.width * state.height) / 6800);
+            stars = [];
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * state.width,
+                    y: Math.random() * (state.height * 0.68),
+                    radius: Math.random() * 1.6 + 0.5,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 2.2 + 1.1,
+                    isGold: Math.random() > 0.72
+                });
+            }
+        }
+
+        function adjustSnowflakes() {
+            const targetCount = SNOW_CONFIGS[state.snowLevel].count;
+            while (snowflakes.length < targetCount) {
+                snowflakes.push({
+                    x: Math.random() * state.width,
+                    y: Math.random() * state.height,
+                    radius: Math.random() * 2.4 + 0.9,
+                    vy: Math.random() * 48 + 26,
+                    vxDrift: (Math.random() - 0.5) * 16,
+                    phase: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.55 + 0.35
+                });
+            }
+            if (snowflakes.length > targetCount) {
+                snowflakes.length = targetCount;
+            }
+        }
+
+        function generateCitySkyline() {
+            cityLayers = [];
+            chimneys = [];
+            streetlamps = [];
+            pineTrees = [];
+
+            const groundY = state.height;
+            const layerSpecs = [
+                { depth: 0, speed: 6, color: '#0b142c', roofSnow: '#94a3b8', minH: 0.26, maxH: 0.46, minW: 65, maxW: 115, hasWindows: true, winAlpha: 0.35 },
+                { depth: 1, speed: 14, color: '#101d3d', roofSnow: '#cbd5e1', minH: 0.19, maxH: 0.35, minW: 72, maxW: 130, hasWindows: true, winAlpha: 0.6 },
+                { depth: 2, speed: 26, color: '#16264d', roofSnow: '#f8fafc', minH: 0.13, maxH: 0.24, minW: 78, maxW: 140, hasWindows: true, winAlpha: 0.88 }
+            ];
+
+            layerSpecs.forEach((spec) => {
+                const buildings = [];
+                let cursorX = -60;
+                const totalSpan = state.width + 320;
+
+                while (cursorX < totalSpan) {
+                    const w = Math.floor(spec.minW + Math.random() * (spec.maxW - spec.minW));
+                    const h = Math.floor(state.height * (spec.minH + Math.random() * (spec.maxH - spec.minH)));
+                    const y = groundY - h;
+                    const roofStyle = Math.random() > 0.65 ? 'gable' : 'flat';
+
+                    // Generate warm glowing windows grid
+                    const windows = [];
+                    if (spec.hasWindows) {
+                        const cols = Math.max(2, Math.floor((w - 18) / 18));
+                        const rows = Math.max(2, Math.floor((h - 28) / 24));
+                        const padX = (w - cols * 18) / 2 + 4;
+                        for (let r = 0; r < rows; r++) {
+                            for (let c = 0; c < cols; c++) {
+                                if (Math.random() > 0.32) {
+                                    windows.push({
+                                        rx: padX + c * 18,
+                                        ry: 18 + r * 24,
+                                        lit: Math.random() > 0.22,
+                                        tv: Math.random() < 0.3,
+                                        warmth: Math.random() > 0.35 ? '#fde047' : '#fdba74',
+                                        flickerPhase: Math.random() * Math.PI * 2
+                                    });
+                                }
+                            }
+                        }
+                    }
+
+                    const bld = {
+                        x: cursorX,
+                        y,
+                        w,
+                        h,
+                        roofStyle,
+                        windows,
+                        span: totalSpan
+                    };
+                    if (spec.depth === 2 && buildings.length % 4 === 1) bld.sign = true;
+                    buildings.push(bld);
+
+                    // Foreground buildings get chimneys for gift drops & cozy smoke
+                    if (spec.depth === 2 && !bld.sign && Math.random() > 0.28) {
+                        const chimX = cursorX + w * (0.25 + Math.random() * 0.5);
+                        const chimY = roofStyle === 'gable' ? y - 10 : y - 14;
+                        chimneys.push({
+                            building: bld,
+                            offsetX: chimX - cursorX,
+                            x: chimX,
+                            y: chimY,
+                            w: 14,
+                            h: 16,
+                            smokeTimer: Math.random() * 0.6,
+                            glowTimer: 0
+                        });
+                    }
+
+                    cursorX += w - 4;
+                }
+
+                cityLayers.push({ spec, buildings, totalSpan });
+            });
+
+            // Foreground snowy ground details: vintage streetlamps & snow-dusted pine trees
+            const fgSpan = state.width + 320;
+            for (let x = 20; x < fgSpan; x += 175) {
+                streetlamps.push({ x, span: fgSpan });
+            }
+            for (let x = -20; x < fgSpan; x += 88) {
+                pineTrees.push({
+                    x: x + (Math.random() * 24 - 12),
+                    h: 34 + Math.random() * 26,
+                    span: fgSpan
+                });
+            }
+        }
+
+        // ============================================================================
+        // SKY, AURORA BOREALIS, MOON & PARALLAX CITY RENDERING
+        // ============================================================================
+        function drawSkyAndAurora(dt) {
+            // Deep midnight-to-twilight winter sky gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, state.height);
+            skyGrad.addColorStop(0, '#040713');
+            skyGrad.addColorStop(0.45, '#0b1533');
+            skyGrad.addColorStop(0.82, '#172554');
+            skyGrad.addColorStop(1, '#1e1b4b');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, state.width, state.height);
+
+            // Aurora Borealis Shimmering Ribbons
+            const auroraBands = [
+                { yBase: state.height * 0.17, amp: 24, freq: 0.0042, speed: 0.75, c1: 'rgba(16, 185, 129, 0.16)', c2: 'rgba(56, 189, 248, 0.04)' },
+                { yBase: state.height * 0.24, amp: 30, freq: 0.0031, speed: -0.55, c1: 'rgba(52, 211, 153, 0.13)', c2: 'rgba(168, 85, 247, 0.05)' }
+            ];
+
+            for (const band of auroraBands) {
+                const grad = ctx.createLinearGradient(0, band.yBase - 45, 0, band.yBase + 65);
+                grad.addColorStop(0, 'rgba(16, 185, 129, 0)');
+                grad.addColorStop(0.45, band.c1);
+                grad.addColorStop(0.8, band.c2);
+                grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(0, band.yBase + 65);
+                for (let x = 0; x <= state.width + 24; x += 24) {
+                    const wave = Math.sin(x * band.freq + state.time * band.speed) * band.amp
+                               + Math.cos(x * band.freq * 1.9 - state.time * band.speed * 1.3) * (band.amp * 0.45);
+                    ctx.lineTo(x, band.yBase + wave - 38);
+                }
+                ctx.lineTo(state.width, band.yBase + 65);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Twinkling Stars
+            for (const s of stars) {
+                const twinkle = 0.45 + 0.55 * Math.sin(state.time * s.speed + s.phase);
+                ctx.fillStyle = s.isGold
+                    ? `rgba(254, 240, 138, ${twinkle})`
+                    : `rgba(226, 232, 240, ${twinkle * 0.9})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Glowing Full Winter Moon
+            const moonX = state.width * 0.82;
+            const moonY = Math.max(78, state.height * 0.16);
+            const moonR = Math.max(26, Math.min(44, state.width * 0.036));
+
+            const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 3.4);
+            moonHalo.addColorStop(0, 'rgba(254, 249, 195, 0.32)');
+            moonHalo.addColorStop(0.45, 'rgba(253, 230, 138, 0.1)');
+            moonHalo.addColorStop(1, 'rgba(253, 230, 138, 0)');
+            ctx.fillStyle = moonHalo;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fef9c3';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Subtle classic cartoon moon craters
+            ctx.fillStyle = 'rgba(217, 179, 86, 0.24)';
+            ctx.beginPath();
+            ctx.arc(moonX - moonR * 0.28, moonY - moonR * 0.15, moonR * 0.2, 0, Math.PI * 2);
+            ctx.arc(moonX + moonR * 0.24, moonY + moonR * 0.22, moonR * 0.15, 0, Math.PI * 2);
+            ctx.arc(moonX + moonR * 0.12, moonY - moonR * 0.32, moonR * 0.11, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // SAPA TV neon rooftop sign
+        function drawSapaSign(b) {
+            const cx = b.x + b.w / 2;
+            const top = b.roofStyle === 'gable' ? b.y - 20 : b.y - 6;
+            const bw = Math.min(b.w - 6, 96), bh = 27, by = top - bh - 14;
+            const pulse = 0.82 + 0.18 * Math.sin(state.time * 3 + b.span * 0.01 + b.w);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(cx - bw / 2 + 9, top - 14, 4, 15);
+            ctx.fillRect(cx + bw / 2 - 13, top - 14, 4, 15);
+            ctx.save();
+            ctx.shadowColor = `rgba(155, 226, 47, ${0.75 * pulse})`;
+            ctx.shadowBlur = 16;
+            drawRoundRectPath(ctx, cx - bw / 2, by, bw, bh, 7);
+            ctx.fillStyle = '#06140a';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = '#9be22f';
+            ctx.stroke();
+            ctx.restore();
+            ctx.save();
+            ctx.font = `900 ${Math.round(bw * 0.19)}px "Arial Black", Impact, sans-serif`;
+            ctx.textBaseline = 'middle';
+            const w1 = ctx.measureText('SAPA').width, w2 = ctx.measureText('TV').width, gap = 5;
+            const sx = cx - (w1 + gap + w2) / 2;
+            ctx.shadowColor = '#9be22f';
+            ctx.shadowBlur = 10 * pulse;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('SAPA', sx, by + bh / 2 + 1);
+            ctx.fillStyle = '#9be22f';
+            ctx.fillText('TV', sx + w1 + gap, by + bh / 2 + 1);
+            ctx.restore();
+            ctx.fillStyle = '#f8fafc';
+            drawRoundRectPath(ctx, cx - bw / 2 - 1, by - 4, bw + 2, 6, 3);
+            ctx.fill();
+        }
+
+        function drawCityAndSnowyRooftops(dt) {
+            const groundY = state.height;
+
+            // Scroll & draw each parallax city layer
+            for (const layer of cityLayers) {
+                const { spec, buildings, totalSpan } = layer;
+                for (const b of buildings) {
+                    b.x -= spec.speed * dt;
+                    if (b.x + b.w < -80) {
+                        b.x += totalSpan;
+                    }
+
+                    // Building silhouette
+                    ctx.fillStyle = spec.color;
+                    ctx.fillRect(b.x, b.y, b.w, b.h);
+
+                    // Gable or Flat Snow-Capped Roof
+                    ctx.fillStyle = spec.roofSnow;
+                    if (b.roofStyle === 'gable') {
+                        ctx.beginPath();
+                        ctx.moveTo(b.x - 4, b.y + 2);
+                        ctx.lineTo(b.x + b.w / 2, b.y - 18);
+                        ctx.lineTo(b.x + b.w + 4, b.y + 2);
+                        ctx.closePath();
+                        ctx.fillStyle = spec.color;
+                        ctx.fill();
+
+                        // Thick snow cap along gable slopes
+                        ctx.strokeStyle = spec.roofSnow;
+                        ctx.lineWidth = 4.5;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(b.x - 4, b.y + 1);
+                        ctx.lineTo(b.x + b.w / 2, b.y - 18);
+                        ctx.lineTo(b.x + b.w + 4, b.y + 1);
+                        ctx.stroke();
+                    } else {
+                        drawRoundRectPath(ctx, b.x - 2, b.y - 4, b.w + 4, 7, 3.5);
+                        ctx.fill();
+                    }
+
+                    // Warm Cozy Windows
+                    for (const win of b.windows) {
+                        if (!win.lit) continue;
+                        const flicker = 0.85 + 0.15 * Math.sin(state.time * 2.2 + win.flickerPhase);
+                        ctx.globalAlpha = spec.winAlpha * flicker;
+                        if (win.tv) {
+                            ctx.fillStyle = TV_COLORS[(Math.floor(state.time * 1.6 + win.flickerPhase * 3) % 3 + 3) % 3];
+                            ctx.globalAlpha = spec.winAlpha * (0.72 + 0.28 * Math.sin(state.time * 9 + win.flickerPhase));
+                        } else {
+                            ctx.fillStyle = win.warmth;
+                        }
+                        ctx.fillRect(b.x + win.rx, b.y + win.ry, 9, 13);
+                    }
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            for (const b of cityLayers[2].buildings) {
+                if (b.sign && b.x > -120 && b.x < state.width + 40) drawSapaSign(b);
+            }
+
+            // Update & draw Chimneys + Cozy Smoke Puffs
+            const windForce = WIND_CONFIGS[state.windLevel].force;
+            for (const c of chimneys) {
+                c.x = c.building.x + c.offsetX;
+                if (c.glowTimer > 0) {
+                    c.glowTimer = Math.max(0, c.glowTimer - dt);
+                }
+
+                // Chimney brick stack
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(c.x - c.w / 2, c.y, c.w, c.h);
+                // Snow rim on chimney
+                ctx.fillStyle = '#f8fafc';
+                drawRoundRectPath(ctx, c.x - c.w / 2 - 2, c.y - 3, c.w + 4, 5, 2.5);
+                ctx.fill();
+
+                // Celebratory golden glow when a gift lands in this chimney!
+                if (c.glowTimer > 0) {
+                    const glow = ctx.createRadialGradient(c.x, c.y, 2, c.x, c.y - 6, 32);
+                    glow.addColorStop(0, `rgba(253, 224, 71, ${0.85 * (c.glowTimer / 1.6)})`);
+                    glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(c.x, c.y - 6, 32, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Spawn gentle chimney smoke curls
+                c.smokeTimer -= dt;
+                if (c.smokeTimer <= 0) {
+                    c.smokeTimer = 0.48 + Math.random() * 0.42;
+                    smokeParticles.push({
+                        x: c.x + (Math.random() * 4 - 2),
+                        y: c.y - 5,
+                        vx: 8 + windForce * 16 + Math.random() * 6,
+                        vy: -(16 + Math.random() * 10),
+                        radius: 4 + Math.random() * 2.5,
+                        life: 1.0,
+                        decay: 0.28 + Math.random() * 0.12
+                    });
+                }
+            }
+
+            // Render Smoke Particles
+            for (let i = smokeParticles.length - 1; i >= 0; i--) {
+                const p = smokeParticles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.radius += 7.5 * dt;
+                p.life -= p.decay * dt;
+                if (p.life <= 0) {
+                    smokeParticles.splice(i, 1);
+                    continue;
+                }
+                ctx.fillStyle = `rgba(203, 213, 225, ${p.life * 0.22})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Foreground Snow-Covered Pine Trees
+            for (const tree of pineTrees) {
+                tree.x -= 30 * dt;
+                if (tree.x < -50) tree.x += tree.span;
+
+                const baseY = groundY - 10;
+                for (let tier = 0; tier < 3; tier++) {
+                    const tierY = baseY - tier * (tree.h * 0.28);
+                    const tierW = (tree.h * 0.56) * (1 - tier * 0.22);
+                    const tierH = tree.h * 0.44;
+
+                    ctx.fillStyle = '#0f2922';
+                    ctx.beginPath();
+                    ctx.moveTo(tree.x, tierY - tierH);
+                    ctx.lineTo(tree.x - tierW / 2, tierY);
+                    ctx.lineTo(tree.x + tierW / 2, tierY);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Snow frosted tip
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.beginPath();
+                    ctx.moveTo(tree.x, tierY - tierH);
+                    ctx.lineTo(tree.x - tierW * 0.24, tierY - tierH * 0.52);
+                    ctx.lineTo(tree.x + tierW * 0.24, tierY - tierH * 0.52);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            }
+
+            // Foreground Vintage Glowing Streetlamps
+            for (const lamp of streetlamps) {
+                lamp.x -= 32 * dt;
+                if (lamp.x < -50) lamp.x += lamp.span;
+
+                const baseY = groundY - 10;
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(lamp.x, baseY);
+                ctx.lineTo(lamp.x, baseY - 38);
+                ctx.stroke();
+
+                // Warm lantern halo
+                const halo = ctx.createRadialGradient(lamp.x, baseY - 42, 2, lamp.x, baseY - 42, 26);
+                halo.addColorStop(0, 'rgba(253, 224, 71, 0.75)');
+                halo.addColorStop(0.5, 'rgba(251, 191, 36, 0.2)');
+                halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(lamp.x, baseY - 42, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(lamp.x, baseY - 42, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Foreground Snowy Ground Strip
+            const snowGroundGrad = ctx.createLinearGradient(0, groundY - 14, 0, groundY);
+            snowGroundGrad.addColorStop(0, '#f8fafc');
+            snowGroundGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = snowGroundGrad;
+            ctx.fillRect(0, groundY - 12, state.width, 12);
+        }
+
+        // ============================================================================
+        // INTERACTION & GIFT DROP MECHANICS
+        // ============================================================================
+        function triggerGiftDrop(customX = null, customY = null) {
+            // Trigger character anticipation/toss squash-and-stretch reaction
+            santa.tossTimer = 0.85;
+            santa.squash = 1.0;
+
+            // Release gift right from the rear elf's tossing hand position
+            const dropOriginX = santa.x - 24 * santa.scale;
+            const dropOriginY = santa.y - 26 * santa.scale;
+
+            let targetChimney = null;
+            let bestDist = Infinity;
+
+            // Pick an on-screen chimney near the click or ahead of Santa
+            const referenceX = customX !== null ? customX : dropOriginX + 45;
+            for (const c of chimneys) {
+                if (c.x > 24 && c.x < state.width - 24) {
+                    const dist = Math.abs(c.x - referenceX);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        targetChimney = c;
+                    }
+                }
+            }
+
+            const giftColors = ['#ef4444', '#10b981', '#3b82f6', '#a855f7', '#f59e0b'];
+            const ribbonColors = ['#fde047', '#ffffff', '#fecdd3'];
+
+            fallingGifts.push({
+                x: dropOriginX,
+                y: dropOriginY,
+                vy: 56,
+                swayPhase: Math.random() * Math.PI * 2,
+                chimney: targetChimney,
+                fallbackX: Math.max(30, Math.min(state.width - 30, referenceX)),
+                fallbackY: state.height - 16,
+                color: giftColors[Math.floor(Math.random() * giftColors.length)],
+                ribbon: ribbonColors[Math.floor(Math.random() * ribbonColors.length)]
+            });
+
+            if (state.audioEnabled) {
+                audioEngine.playMagicSparkle();
+            }
+        }
+
+        function handleSkyPointer(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            // Steer Santa smoothly toward clicked sky altitude
+            santa.targetY = Math.max(65, Math.min(state.height * 0.52, y));
+            santa.targetTimer = 3.2;
+            santa.boostTimer = 1.1;
+
+            triggerGiftDrop(x, y);
+            showToast(nextGiftMsg());
+        }
+
+        canvas.addEventListener('click', (e) => {
+            handleSkyPointer(e.clientX, e.clientY);
+        });
+
+
+        // ============================================================================
+        // SANTA, ELVES & REINDEER FLIGHT UPDATE & RENDERING
+        // ============================================================================
+        // "SAPA TV · KRISMASI NJEMA" banner towed behind the sleigh
+        function drawSapaBanner() {
+            const t = state.time;
+            const text = 'SAPA TV  ·  KRISMASI NJEMA';
+            const fs = Math.max(11, 9 / santa.scale);
+            ctx.font = `900 ${fs}px "Arial Black", Impact, sans-serif`;
+            const widths = [...text].map((ch) => ctx.measureText(ch).width + 0.6);
+            const textW = widths.reduce((a, c) => a + c, 0);
+            const len = textW + 30, h = fs * 2.2, x0 = -64, y0 = -h / 2 - 8;
+            const wave = (d) => Math.sin(t * 5.5 - d * 0.045) * (2 + d * 0.03);
+            const slope = (d) => Math.cos(t * 5.5 - d * 0.045) * -0.045 * (2 + d * 0.03) + Math.sin(t * 5.5 - d * 0.045) * 0.03;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(-46, -9); ctx.quadraticCurveTo(-56, -10, x0, y0 + 2);
+            ctx.moveTo(-46, -5); ctx.quadraticCurveTo(-56, 0, x0, y0 + h - 2);
+            ctx.stroke();
+            const steps = 28;
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+                const d = len * i / steps;
+                i ? ctx.lineTo(x0 - d, y0 + wave(d)) : ctx.moveTo(x0, y0 + wave(0));
+            }
+            for (let i = steps; i >= 0; i--) {
+                const d = len * i / steps;
+                ctx.lineTo(x0 - d, y0 + h + wave(d));
+            }
+            ctx.closePath();
+            const g = ctx.createLinearGradient(x0, 0, x0 - len, 0);
+            g.addColorStop(0, '#0f3318');
+            g.addColorStop(1, '#082010');
+            ctx.fillStyle = g;
+            ctx.fill();
+            ctx.lineWidth = 1.7;
+            ctx.strokeStyle = '#9be22f';
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            let cum = 0;
+            [...text].forEach((ch, i) => {
+                const d = len - 15 - cum - widths[i] / 2;
+                cum += widths[i];
+                if (ch === ' ') return;
+                ctx.save();
+                ctx.translate(x0 - d, y0 + h / 2 + wave(d));
+                ctx.rotate(Math.atan(-slope(d)));
+                ctx.fillStyle = i < 7 ? '#ffffff' : '#fde047';
+                ctx.fillText(ch, 0, 1);
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        function updateAndDrawSantaTeam(dt) {
+            // Advance wave & gallop animation timers
+            santa.waveAngle += dt * 5.2;
+            if (santa.boostTimer > 0) {
+                santa.boostTimer = Math.max(0, santa.boostTimer - dt);
+            }
+
+            // Horizontal flight across the skyline with seamless wrap-around
+            const currentSpeed = santa.speed * (santa.boostTimer > 0 ? 1.55 : 1.0);
+            santa.x += currentSpeed * dt;
+
+            const rightWrapLimit = state.width + 140 * santa.scale;
+            const leftResetX = -310 * santa.scale;
+            if (santa.x > rightWrapLimit) {
+                santa.x = leftResetX;
+            }
+
+            // Vertical altitude steering + gentle sinusoidal sky bob
+            if (santa.targetTimer > 0 && santa.targetY !== null) {
+                santa.targetTimer -= dt;
+                santa.y += (santa.targetY - santa.y) * Math.min(1, dt * 3.4);
+            } else {
+                santa.targetY = null;
+                const naturalY = santa.baseY + Math.sin(state.time * 1.45) * 16;
+                santa.y += (naturalY - santa.y) * Math.min(1, dt * 2.4);
+            }
+
+            // Occasional automatic gift drop when flying over chimneys
+            state.autoGiftTimer += dt;
+            if (state.autoGiftTimer > 9.5 && santa.x > 80 && santa.x < state.width - 140) {
+                state.autoGiftTimer = 0;
+                triggerGiftDrop();
+            }
+
+            // Emit golden stardust trail behind the sleigh runners
+            if (Math.random() < 0.88) {
+                stardustParticles.push({
+                    x: santa.x - 46 * santa.scale,
+                    y: santa.y + (12 + Math.random() * 8) * santa.scale,
+                    vx: -(Math.random() * 35 + 15),
+                    vy: (Math.random() - 0.5) * 18,
+                    size: Math.random() * 2.6 + 1.1,
+                    life: 1.0,
+                    decay: Math.random() * 1.1 + 0.75,
+                    color: Math.random() > 0.35 ? '#fde047' : '#fb923c'
+                });
+            }
+
+            // Draw Stardust Particles
+            for (let i = stardustParticles.length - 1; i >= 0; i--) {
+                const p = stardustParticles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.life -= p.decay * dt;
+                if (p.life <= 0) {
+                    stardustParticles.splice(i, 1);
+                    continue;
+                }
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Smooth velocity & banking pitch for golden-age dynamic flight
+            santa.vy = (santa.y - santa.prevY) / Math.max(dt, 0.001);
+            santa.prevY = santa.y;
+            const targetPitch = Math.max(-0.22, Math.min(0.22, santa.vy * 0.0014 + Math.cos(state.time * 2.4) * 0.025));
+            santa.pitch += (targetPitch - santa.pitch) * Math.min(1, dt * 6.5);
+
+            if (santa.tossTimer > 0) santa.tossTimer = Math.max(0, santa.tossTimer - dt);
+            if (santa.squash > 0) santa.squash = Math.max(0, santa.squash - dt * 2.6);
+
+            // Render the Sleigh + Elves + Santa + 5 Reindeer Team
+            ctx.save();
+            ctx.translate(santa.x, santa.y);
+            ctx.scale(santa.scale, santa.scale);
+            ctx.rotate(santa.pitch);
+
+            // Subtle squash & stretch during speed boosts or gift tosses
+            const boostStretch = santa.boostTimer > 0 ? 0.045 : 0;
+            const tossSquash = Math.sin(santa.squash * Math.PI) * 0.05;
+            ctx.scale(1 + boostStretch - tossSquash * 0.5, 1 - boostStretch * 0.5 + tossSquash);
+
+            // Reindeer Positions (far-side reindeer drawn before near-side for clean Z-order)
+            const reindeerList = [
+                { x: 120, y: -7, phase: 0.75, isRudolph: false }, // Far rear
+                { x: 192, y: -8, phase: 2.25, isRudolph: false }, // Far mid
+                { x: 102, y: 5, phase: 0.0, isRudolph: false },   // Near rear
+                { x: 174, y: 4, phase: 1.5, isRudolph: false },   // Near mid
+                { x: 252, y: -2, phase: 3.0, isRudolph: true }    // Rudolph leading in front!
+            ];
+
+            // Compute animated collar anchor points so leather reins stay locked to each reindeer's harness
+            const reinAnchors = reindeerList.map((r) => {
+                const rBob = Math.sin(state.time * 6.8 + r.phase) * 5.2;
+                return { x: r.x + 11, y: r.y + rBob - 4 };
+            });
+            // Sort anchors left-to-right from sleigh bow to Rudolph
+            reinAnchors.sort((a, b) => a.x - b.x);
+
+            // Draw Hand-Inked Leather Reins from Santa's forward hand (x=17, y=-16) through the sleigh bow to every reindeer collar
+            const reinWave = Math.sin(state.time * 7) * 2.5;
+            ctx.strokeStyle = '#3b1d0e';
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(17, -16);
+            ctx.quadraticCurveTo(58, -8 + reinWave, reinAnchors[0].x, reinAnchors[0].y);
+            for (let i = 1; i < reinAnchors.length; i++) {
+                const prev = reinAnchors[i - 1];
+                const curr = reinAnchors[i];
+                const midX = (prev.x + curr.x) * 0.5;
+                const midY = (prev.y + curr.y) * 0.5 + 2.5;
+                ctx.quadraticCurveTo(midX, midY, curr.x, curr.y);
+            }
+            ctx.stroke();
+
+            // Inner warm gold highlight on leather reins
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+
+            // Draw each Golden-Age Cartoon Reindeer
+            for (const r of reindeerList) {
+                const rBob = Math.sin(state.time * 6.8 + r.phase) * 5.2;
+                drawReindeer(r.x, r.y + rBob, state.time * 9.5 + r.phase, r.isRudolph, santa.boostTimer > 0);
+            }
+
+            drawSapaBanner();
+
+            // Draw Ornate Cartoon Sleigh, Overflowing Sack, Two Expressive Elves & Santa
+            drawSleighAndCrew();
+
+            ctx.restore();
+        }
+
+        /**
+         * Golden-Age 1940s/50s Cartoon Reindeer
+         * Features: Hand-inked sepia outlines, articulated 4-beat galloping legs,
+         * bouncy floppy ears, expressive cartoon eyes, brass sleigh-bell collar & Rudolph's glow.
+         */
+        function drawReindeer(x, y, gallopPhase, isRudolph, isBoosting) {
+            const INK = '#241109';
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Pitch torso slightly into the gallop cycle
+            const bodyPitch = Math.cos(gallopPhase) * 0.08;
+            ctx.rotate(bodyPitch);
+
+            const frontStride = Math.sin(gallopPhase);
+            const backStride = Math.sin(gallopPhase + Math.PI * 0.72);
+
+            // Helper for articulated cartoon leg (thigh + knee + hoof)
+            const drawCartoonLeg = (hipX, hipY, angle, isFar) => {
+                ctx.save();
+                ctx.translate(hipX, hipY);
+                ctx.rotate(angle * 0.65);
+
+                // Upper leg
+                ctx.fillStyle = isFar ? '#7c320d' : '#a14312';
+                ctx.strokeStyle = INK;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.roundRect(-2.4, 0, 4.8, 8.5, 2.2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Lower leg & knee joint
+                ctx.translate(0, 7.5);
+                ctx.rotate(Math.max(-0.2, -angle * 0.75 + 0.25));
+                ctx.beginPath();
+                ctx.roundRect(-1.8, 0, 3.6, 8, 1.8);
+                ctx.fill();
+                ctx.stroke();
+
+                // Cartoon Hoof
+                ctx.fillStyle = '#29150c';
+                ctx.beginPath();
+                ctx.roundRect(-2.3, 6.5, 4.8, 3.4, 1.5);
+                ctx.fill();
+                ctx.stroke();
+
+                // Speed smear lines during boost
+                if (isBoosting) {
+                    ctx.strokeStyle = 'rgba(254, 243, 199, 0.45)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(-4, 7);
+                    ctx.lineTo(-11, 7);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            };
+
+            // Far-side legs (drawn behind body)
+            drawCartoonLeg(-10, 3, -backStride, true);
+            drawCartoonLeg(10, 3, -frontStride, true);
+
+            // Fluffy Cartoon Cotton Tail (wags energetically)
+            const tailWag = Math.sin(gallopPhase * 2) * 0.35;
+            ctx.save();
+            ctx.translate(-15, -2);
+            ctx.rotate(tailWag);
+            ctx.fillStyle = '#fef3c7';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-6, -6, -7, -1);
+            ctx.quadraticCurveTo(-5, 3, 0, 2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Muscular Cartoon Reindeer Torso (chest-heavy mid-century silhouette)
+            ctx.fillStyle = '#a84715';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-14, -1);
+            ctx.bezierCurveTo(-15, -8, -4, -8, 4, -7);
+            ctx.bezierCurveTo(13, -7, 17, -3, 15, 3);
+            ctx.bezierCurveTo(12, 8, -2, 7, -12, 5);
+            ctx.quadraticCurveTo(-15, 3, -14, -1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Warm cream belly patch (classic cel-shaded highlight)
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.ellipse(2, 3.8, 9, 2.4, -0.05, 0, Math.PI);
+            ctx.fill();
+
+            // Near-side legs (drawn over body for depth)
+            drawCartoonLeg(-8, 4, backStride, false);
+            drawCartoonLeg(11, 4, frontStride, false);
+
+            // Neck & Expressive Head
+            const headBob = Math.sin(gallopPhase - 0.5) * 0.08;
+            ctx.save();
+            ctx.translate(12, -5);
+            ctx.rotate(headBob);
+
+            // Neck
+            ctx.fillStyle = '#a84715';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-3, 4);
+            ctx.lineTo(1, -9);
+            ctx.lineTo(8, -7);
+            ctx.lineTo(5, 5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Festive Red Leather Harness Collar + Shiny Brass Bell
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.roundRect(-2.5, -2.5, 10.5, 4, 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(6.5, 1.5, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Floppy Expressive Cartoon Ear
+            const earFlop = Math.sin(gallopPhase * 1.5) * 0.25;
+            ctx.save();
+            ctx.translate(0, -11);
+            ctx.rotate(-0.4 + earFlop);
+            ctx.fillStyle = '#923b10';
+            ctx.beginPath();
+            ctx.ellipse(-4, -1, 4.5, 2.2, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Curved Cartoon Antlers
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 2.0;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(2, -13);
+            ctx.quadraticCurveTo(-1, -21, 3, -24);
+            ctx.moveTo(1, -18);
+            ctx.lineTo(5, -20);
+            ctx.moveTo(0, -16);
+            ctx.lineTo(-3, -18);
+            ctx.stroke();
+
+            // Reindeer Head & Big Cartoon Muzzle
+            ctx.fillStyle = '#b4531a';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.ellipse(5, -10, 6.2, 5.2, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Lighter Tan Muzzle & Happy Cartoon Smile
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.ellipse(10.5, -9, 5.2, 3.8, 0.08, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Cheerful open grin
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.arc(10, -8.5, 2.8, 0.2, Math.PI * 0.85);
+            ctx.stroke();
+
+            // Big Expressive 'Tom & Jerry' Pie-Cut Cartoon Eye
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(6.5, -11.5, 2.6, 3.3, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(7.4, -11.5, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye specular glint
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(7.8, -12.2, 0.55, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Nose (Glowing Cherry-Red Beacon for Rudolph!)
+            if (isRudolph) {
+                const pulse = 0.82 + 0.18 * Math.sin(state.time * 10);
+                const noseGlow = ctx.createRadialGradient(15.5, -9.5, 1, 15.5, -9.5, 19 * pulse);
+                noseGlow.addColorStop(0, 'rgba(239, 68, 68, 0.95)');
+                noseGlow.addColorStop(0.5, 'rgba(239, 68, 68, 0.35)');
+                noseGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                ctx.fillStyle = noseGlow;
+                ctx.beginPath();
+                ctx.arc(15.5, -9.5, 19 * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ff2424';
+                ctx.strokeStyle = INK;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(15.5, -9.5, 3.4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Glossy cartoon highlight on Rudolph's nose
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(14.5, -10.6, 1.1, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillStyle = '#29150c';
+                ctx.beginPath();
+                ctx.arc(15, -9.5, 2.3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+            ctx.restore();
+        }
+
+        /**
+         * Golden-Age Cartoon Sleigh, Overflowing Sack, Two Distinct Elves & Jolly Santa
+         */
+        function drawSleighAndCrew() {
+            const INK = '#241109';
+
+            // 1. Overflowing Burlap Sack of Presents at the rear of the sleigh
+            ctx.fillStyle = '#b45309';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.moveTo(-42, -10);
+            ctx.bezierCurveTo(-48, -26, -32, -33, -22, -26);
+            ctx.bezierCurveTo(-14, -20, -16, -8, -26, -6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Tied burlap neck & colorful gift boxes popping out
+            ctx.fillStyle = '#10b981';
+            ctx.fillRect(-39, -32, 11, 11);
+            ctx.strokeRect(-39, -32, 11, 11);
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(-35, -32, 2.5, 11);
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.save();
+            ctx.translate(-27, -33);
+            ctx.rotate(0.18);
+            ctx.fillRect(0, 0, 10, 10);
+            ctx.strokeRect(0, 0, 10, 10);
+            ctx.fillStyle = '#f87171';
+            ctx.fillRect(0, 4, 10, 2.2);
+            ctx.restore();
+
+            // 2. Chubby Cheerful Elf (Rear) juggling/tossing gifts with squash-and-stretch
+            drawChubbyElf(-20, -21);
+
+            // 3. Tall Lanky Energetic Elf (Front) leaning forward with big pointed ears & striped hat
+            drawLankyElf(24, -17);
+
+            // 4. Jolly Mid-Century Cartoon Santa Claus in the center!
+            drawSantaFigure(2, -21);
+
+            // 5. Ornate Hand-Inked Crimson & Gold Sleigh Body with Gouache Shading
+            const sleighGrad = ctx.createLinearGradient(0, -20, 0, 8);
+            sleighGrad.addColorStop(0, '#ef4444');
+            sleighGrad.addColorStop(0.65, '#dc2626');
+            sleighGrad.addColorStop(1, '#991b1b');
+
+            ctx.fillStyle = sleighGrad;
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-48, -20);
+            ctx.bezierCurveTo(-46, 5, -24, 8, -6, 8);
+            ctx.lineTo(28, 8);
+            ctx.bezierCurveTo(44, 8, 45, -10, 41, -13);
+            ctx.bezierCurveTo(34, -15, 31, -6, 25, -6);
+            ctx.lineTo(-16, -6);
+            ctx.bezierCurveTo(-28, -16, -38, -22, -48, -20);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Decorative golden scroll filigree on sleigh side
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-36, -11);
+            ctx.bezierCurveTo(-28, 1, -10, 2, 16, 1);
+            ctx.quadraticCurveTo(28, 1, 33, -5);
+            ctx.stroke();
+
+            // Plush cream-gold top rim cushion
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 3.0;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-47, -20);
+            ctx.bezierCurveTo(-36, -21, -26, -14, -16, -6);
+            ctx.lineTo(25, -6);
+            ctx.stroke();
+
+            // Curved Brass/Gold Sleigh Runners with ink outlines
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 4.2;
+            ctx.beginPath();
+            ctx.moveTo(-50, 14);
+            ctx.lineTo(35, 14);
+            ctx.bezierCurveTo(48, 14, 51, 4, 46, 1);
+            ctx.moveTo(-27, 7);
+            ctx.lineTo(-27, 14);
+            ctx.moveTo(17, 8);
+            ctx.lineTo(17, 14);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+        }
+
+        /**
+         * Chubby, cheerful golden-age cartoon elf at the back of the sleigh.
+         * Reacts with big squash-and-stretch toss motion whenever a gift is dropped!
+         */
+        function drawChubbyElf(x, y) {
+            const INK = '#241109';
+            const bounce = Math.sin(state.time * 7.2) * 1.6;
+            const isTossing = santa.tossTimer > 0;
+            const tossFactor = isTossing ? Math.sin((santa.tossTimer / 0.85) * Math.PI) : 0;
+
+            ctx.save();
+            ctx.translate(x, y + bounce - tossFactor * 4);
+            ctx.rotate(-0.08 - tossFactor * 0.22);
+
+            // Plump Green Tunic with Brass Buttons
+            ctx.fillStyle = '#16a34a';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.ellipse(0, 5, 8.2, 8.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Jagged Red Holiday Collar
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.moveTo(-6, -2);
+            ctx.lineTo(-3, 2);
+            ctx.lineTo(0, -1);
+            ctx.lineTo(3, 2);
+            ctx.lineTo(6, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Expressive Cartoon Head & Big Pointed Ear
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.arc(0, -7, 6.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Pointed Elf Ear
+            ctx.beginPath();
+            ctx.moveTo(-5.5, -7.5);
+            ctx.lineTo(-10.5, -10.5);
+            ctx.lineTo(-5.5, -5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Rosy Cheek & Big Happy Cartoon Eye + Grin
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(2.5, -5.8, 1.7, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(2.6, -8.2, 2.0, 2.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(3.2, -8.2, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Laughing mouth
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath();
+            ctx.arc(2.5, -5.2, 2.4, 0, Math.PI);
+            ctx.fill();
+            ctx.stroke();
+
+            // Floppy Green Elf Cap with Bouncing Gold Bell/Pom-pom
+            const hatLag = Math.sin(state.time * 7.2 - 0.8) * 2.5 + tossFactor * 4;
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.moveTo(-6.5, -10.5);
+            ctx.quadraticCurveTo(-2, -22, -9, -21 + hatLag * 0.4);
+            ctx.quadraticCurveTo(2, -19, 6.5, -10.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Red hat trim & pom-pom
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.roundRect(-7, -12, 14, 3, 1.5);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(-9.5, -21 + hatLag * 0.4, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Expressive White-Gloved Cartoon Arm (tossing or waving!)
+            const armAngle = isTossing ? -1.4 + tossFactor * 1.8 : Math.sin(santa.waveAngle * 1.4) * 0.4 - 0.5;
+            ctx.save();
+            ctx.translate(-3, 0);
+            ctx.rotate(armAngle);
+            ctx.strokeStyle = '#16a34a';
+            ctx.lineWidth = 4.2;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-4, -10);
+            ctx.stroke();
+
+            // Cartoon Mitten
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(-4, -11, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        /**
+         * Tall, lanky, energetic golden-age cartoon elf at the front of the sleigh.
+         * Leans eagerly forward scouting chimneys with animated posture and pointed ears!
+         */
+        function drawLankyElf(x, y) {
+            const INK = '#241109';
+            const bob = Math.cos(state.time * 7.2) * 1.8;
+
+            ctx.save();
+            ctx.translate(x, y + bob);
+            ctx.rotate(0.18); // Eager forward lean
+
+            // Lanky Green Tunic with Gold Belt
+            ctx.fillStyle = '#15803d';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.roundRect(-5.5, -3, 11, 15, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // Gold belt buckle
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(-5.5, 5, 11, 2.5);
+
+            // Long Expressive Cartoon Head & Prominent Nose
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.ellipse(1, -10, 5.5, 6.8, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Classic cartoon button-point nose
+            ctx.beginPath();
+            ctx.ellipse(6.8, -9.5, 2.6, 1.8, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Large Pointed Elf Ear
+            ctx.beginPath();
+            ctx.moveTo(-4, -10);
+            ctx.lineTo(-10, -14);
+            ctx.lineTo(-3.5, -7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Wide Expressive Cartoon Eye & Raised Eyebrow
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(3.5, -11.8, 2.2, 2.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(4.3, -11.8, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Raised expressive eyebrow
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(3.5, -14.8, 2.4, Math.PI * 1.1, Math.PI * 1.85);
+            ctx.stroke();
+
+            // Tall Striped Cone Hat
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.moveTo(-5.5, -15);
+            ctx.lineTo(6.5, -15);
+            ctx.quadraticCurveTo(2, -26, -4, -30);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Green stripe & pom-pom
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath();
+            ctx.moveTo(-4.5, -19);
+            ctx.lineTo(4.5, -19);
+            ctx.lineTo(2.5, -23);
+            ctx.lineTo(-4.2, -23);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(-4.5, -30.5, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Forward-pointing gloved arm scouting rooftops
+            ctx.strokeStyle = '#15803d';
+            ctx.lineWidth = 3.8;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(2, 0);
+            ctx.lineTo(11, -3);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(12, -3, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        /**
+         * Iconic 1940s/1950s Golden-Age Theatrical Cartoon Santa Claus:
+         * - Rotund, bouncy red velvet torso with black leather belt & brass buckle
+         * - Sculpted flowing white beard with overlapping bounce physics
+         * - Rosy button nose, big pie-cut cartoon eyes, expressive bouncing white eyebrows
+         * - Dynamic gloved hands: one holding the reins with tension, one waving heartily!
+         */
+        function drawSantaFigure(x, y) {
+            const INK = '#241109';
+            const bellyBounce = Math.sin(state.time * 6.8) * 1.5;
+            const beardLag = Math.sin(state.time * 6.8 - 0.7) * 0.12;
+            const isExcited = santa.tossTimer > 0 || santa.boostTimer > 0;
+
+            ctx.save();
+            ctx.translate(x, y + bellyBounce);
+
+            // 1. Rotund Red Velvet Coat Torso with Gouache Shading
+            const coatGrad = ctx.createRadialGradient(-2, 2, 2, 0, 5, 15);
+            coatGrad.addColorStop(0, '#ef4444');
+            coatGrad.addColorStop(0.7, '#dc2626');
+            coatGrad.addColorStop(1, '#991b1b');
+
+            ctx.fillStyle = coatGrad;
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.ellipse(0, 6, 12.5, 11.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Plush White Fur Coat Trim down front
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(2.5, -4, 4.2, 16, 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Black Leather Belt & Shiny Brass Buckle
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-11.5, 6, 23, 3.8);
+            ctx.strokeRect(-11.5, 6, 23, 3.8);
+
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(1.5, 5.2, 5.5, 5.4);
+            ctx.strokeRect(1.5, 5.2, 5.5, 5.4);
+
+            // 2. Forward Arm Holding the Leather Reins
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 5.2;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(6, 1);
+            ctx.lineTo(14, 4);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(15, 4.5, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. Expressive Jolly Cartoon Head
+            ctx.fillStyle = '#fed7aa';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.arc(1, -10, 7.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Big Expressive 'Tom & Jerry' Cartoon Eye
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(4.8, -12, 2.5, 3.3, -0.05, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = INK;
+            ctx.beginPath();
+            ctx.arc(5.6, -12, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye glint
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(6.0, -12.8, 0.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Fluffy White Eyebrow (bounces excitedly!)
+            const browLift = isExcited ? -2.2 : Math.sin(state.time * 4) * 0.6;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.ellipse(4.5, -15.8 + browLift, 3.2, 1.4, -0.15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Rosy Glow Cheek
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(3.5, -8.5, 2.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 4. Sculpted Flowing White Beard & Big Curly Mustache (with secondary bounce!)
+            ctx.save();
+            ctx.translate(2, -6);
+            ctx.rotate(beardLag);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-7.5, -2);
+            ctx.bezierCurveTo(-10, 6, -3, 13, 3.5, 11.5);
+            ctx.bezierCurveTo(9, 10, 10.5, 3, 7, -1);
+            ctx.quadraticCurveTo(1, 2, -7.5, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Big Jolly "Ho-Ho-Ho" Laughing Mouth
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath();
+            ctx.ellipse(4.5, 1.5, 2.8, isExcited ? 3.2 : 2.1, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Curly Handlebar Mustache
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(4, -2);
+            ctx.quadraticCurveTo(9.5, -3.5, 10.5, 0);
+            ctx.quadraticCurveTo(7.5, 1.5, 3.5, -0.5);
+            ctx.quadraticCurveTo(0, 1.5, -3, 0);
+            ctx.quadraticCurveTo(-2, -3.5, 4, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+
+            // Big Cherry Button Nose (drawn over mustache bridge)
+            ctx.fillStyle = '#f87171';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(7.8, -9.8, 2.7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(7.1, -10.6, 0.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 5. Iconic Plush Santa Hat with Bouncing Pom-Pom
+            const pomBounce = Math.sin(state.time * 6.8 - 1.1) * 2.5;
+            ctx.fillStyle = '#dc2626';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.moveTo(-6.5, -14.5);
+            ctx.lineTo(8.5, -14.5);
+            ctx.bezierCurveTo(6, -26, -4, -28, -11, -23 + pomBounce * 0.4);
+            ctx.quadraticCurveTo(-9, -18, -6.5, -14.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Thick White Fur Hat Band
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(-7.5, -16.8, 17, 4.4, 2.2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Fluffy Pom-Pom
+            ctx.beginPath();
+            ctx.arc(-11.5, -23 + pomBounce * 0.4, 3.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 6. Santa's Hearty Waving Arm (layered in front for dynamic silhouette)
+            const armSwing = Math.sin(santa.waveAngle) * 0.48 - (isExcited ? 0.35 : 0);
+            ctx.save();
+            ctx.translate(-5, 0);
+            ctx.rotate(-0.55 + armSwing);
+
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 7.4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-9, -12);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 4.6;
+            ctx.stroke();
+
+            // Plush White Cuff
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.roundRect(-11.5, -12, 6, 3.6, 1.8);
+            ctx.fill();
+            ctx.stroke();
+
+            // Expressive White Cartoon Mitten with Thumb
+            ctx.beginPath();
+            ctx.arc(-9.5, -14.5, 3.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(-6.2, -13.5, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+            ctx.restore();
+        }
+
+        // ============================================================================
+        // PARACHUTING GIFTS & FALLING SNOW
+        // ============================================================================
+        function updateAndDrawGifts(dt) {
+            for (let i = fallingGifts.length - 1; i >= 0; i--) {
+                const g = fallingGifts[i];
+                g.swayPhase += dt * 3.5;
+                g.y += g.vy * dt;
+
+                // Track live scrolling chimney coordinates so gifts never miss moving rooftops
+                const liveTargetX = g.chimney ? g.chimney.x : g.fallbackX;
+                const liveTargetY = g.chimney ? g.chimney.y : g.fallbackY;
+
+                const sway = Math.sin(g.swayPhase) * 11;
+                g.x += (liveTargetX + sway - g.x) * Math.min(1, dt * 2.4);
+
+                // Check chimney landing
+                if (g.y >= liveTargetY) {
+                    if (g.chimney) {
+                        g.chimney.glowTimer = 1.6;
+                    }
+                    onGiftDelivered();
+                    // Sparkle burst on chimney delivery
+                    for (let k = 0; k < 14; k++) {
+                        const a = (Math.PI * 2 * k) / 14;
+                        stardustParticles.push({
+                            x: liveTargetX,
+                            y: liveTargetY,
+                            vx: Math.cos(a) * 45,
+                            vy: Math.sin(a) * 45 - 20,
+                            size: 2.5,
+                            life: 1,
+                            decay: 1.2,
+                            color: '#fde047'
+                        });
+                    }
+                    fallingGifts.splice(i, 1);
+                    continue;
+                }
+
+                // Draw Festive Parachute + Glowing Gift Box
+                ctx.save();
+                ctx.translate(g.x, g.y);
+
+                // Parachute cords
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(-11, -18);
+                ctx.lineTo(-4, -5);
+                ctx.moveTo(11, -18);
+                ctx.lineTo(4, -5);
+                ctx.stroke();
+
+                // Parachute canopy
+                ctx.fillStyle = 'rgba(254, 243, 199, 0.94)';
+                ctx.beginPath();
+                ctx.arc(0, -18, 12, Math.PI, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // Soft golden aura around gift
+                const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 18);
+                aura.addColorStop(0, 'rgba(253, 224, 71, 0.48)');
+                aura.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, 0, 18, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Gift box
+                ctx.fillStyle = g.color;
+                ctx.fillRect(-6, -6, 12, 12);
+
+                // Ribbon cross
+                ctx.fillStyle = g.ribbon;
+                ctx.fillRect(-1.5, -6, 3, 12);
+                ctx.fillRect(-6, -1.5, 12, 3);
+
+                ctx.restore();
+            }
+        }
+
+        function updateAndDrawSnow(dt) {
+            const snowMult = SNOW_CONFIGS[state.snowLevel].speedMult;
+            const windForce = WIND_CONFIGS[state.windLevel].force;
+
+            for (const f of snowflakes) {
+                f.phase += dt * 1.8;
+                f.y += f.vy * snowMult * dt;
+                f.x += (f.vxDrift + windForce * 32 + Math.sin(f.phase) * 12) * dt;
+
+                if (f.y > state.height + 5) {
+                    f.y = -5;
+                    f.x = Math.random() * state.width;
+                }
+                if (f.x > state.width + 5) f.x = -5;
+                if (f.x < -5) f.x = state.width + 5;
+
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+
+        // ============================================================================
+        // SAPA TV INTEGRATION: loop control, controls, gift counter
+        // ============================================================================
+        const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const claimEl = document.getElementById('skyClaim');
+        const giftN = document.getElementById('giftN');
+        let delivered = 0;
+        function onGiftDelivered() {
+            delivered++;
+            giftN.textContent = delivered;
+            claimEl.hidden = false;
+        }
+        const GIFT_MSGS = ['🎁 Santa dropped a gift!', '📺 A gift for the SAPA TV family!', '✨ Krismasi Njema!', '🎄 Heri ya Krismasi from SAPA TV!'];
+        let giftMsgIdx = 0;
+        function nextGiftMsg() { return GIFT_MSGS[giftMsgIdx++ % GIFT_MSGS.length]; }
+
+        function frame(now) {
+            const dt = Math.min((now - state.lastFrameTime) / 1000, 0.1);
+            state.lastFrameTime = now;
+            state.time += dt;
+            drawSkyAndAurora(dt);
+            drawCityAndSnowyRooftops(dt);
+            updateAndDrawGifts(dt);
+            updateAndDrawSantaTeam(dt);
+            updateAndDrawSnow(dt);
+        }
+        let running = false, raf = 0, inView = true;
+        function tick(now) { if (!running) return; frame(now); raf = requestAnimationFrame(tick); }
+        function start() { if (running || rm) return; running = true; state.lastFrameTime = performance.now(); raf = requestAnimationFrame(tick); }
+        function stop() { running = false; cancelAnimationFrame(raf); }
+        function sync() { (inView && !document.hidden) ? start() : stop(); }
+        function renderStatic() {
+            santa.x = state.width * 0.42;
+            state.time = 2;
+            state.lastFrameTime = performance.now();
+            frame(state.lastFrameTime + 16);
+        }
+
+        document.getElementById('btnGiftDrop').addEventListener('click', (e) => {
+            e.stopPropagation();
+            santa.boostTimer = 1.5;
+            triggerGiftDrop();
+            showToast('🎁 Gift drop + sleigh boost!');
+        });
+        document.getElementById('btnSnow').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.snowLevel = (state.snowLevel + 1) % SNOW_CONFIGS.length;
+            document.getElementById('snowLabel').textContent = SNOW_CONFIGS[state.snowLevel].label;
+            adjustSnowflakes();
+        });
+        document.getElementById('btnWind').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.windLevel = (state.windLevel + 1) % WIND_CONFIGS.length;
+            document.getElementById('windLabel').textContent = WIND_CONFIGS[state.windLevel].label;
+            e.currentTarget.classList.toggle('active', state.windLevel > 0);
+        });
+        document.getElementById('btnAudio').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const playing = audioEngine.toggle();
+            state.audioEnabled = playing;
+            document.getElementById('audioIcon').textContent = playing ? '🔔' : '🔇';
+            document.getElementById('audioLabel').textContent = playing ? 'Sleigh bells' : 'Sound off';
+            e.currentTarget.classList.toggle('active', playing);
+            if (playing) showToast('🔔 Sleigh bells on!');
+        });
+
+        resizeCanvas();
+        santa.x = -120;
+        if (rm) {
+            document.querySelector('.skydock').hidden = true;
+            document.querySelector('.skyhint').hidden = true;
+            renderStatic();
+        }
+        let rzT;
+        new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(() => { resizeCanvas(); if (rm) renderStatic(); }, 120); }).observe(host);
+        new IntersectionObserver((es) => { inView = es[0].isIntersecting; sync(); }, { threshold: 0 }).observe(host);
+        document.addEventListener('visibilitychange', sync);
+        sync();
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('nav.top');
+  function tint(){nav.classList.toggle('solid',(window.scrollY||0)>60)}tint();addEventListener('scroll',tint,{passive:true});
+  document.querySelectorAll('.rowwrap').forEach(function(w){
+    var r=w.querySelector('.row'),l=w.querySelector('.rowbtn.l'),n=w.querySelector('.rowbtn.r');if(!r||!l||!n)return;
+    function upd(){var max=r.scrollWidth-r.clientWidth-2;l.hidden=r.scrollLeft<=2;n.hidden=max<=0||r.scrollLeft>=max}
+    l.addEventListener('click',function(){r.scrollBy({left:-r.clientWidth*.85,behavior:'smooth'})});
+    n.addEventListener('click',function(){r.scrollBy({left:r.clientWidth*.85,behavior:'smooth'})});
+    r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+    if('MutationObserver' in window)new MutationObserver(upd).observe(r,{childList:true});
+    upd();setTimeout(upd,600);
+  });
+  var links=[].slice.call(document.querySelectorAll('nav.top ul a')),map={};
+  links.forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);if(id&&document.getElementById(id))(map[id]=map[id]||[]).push(a)});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});(map[e.target.id]||[]).forEach(function(a){a.classList.add('on')})}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
+  }
+})();
+</script>
+</body>
+</html>
